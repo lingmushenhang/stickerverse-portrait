@@ -4,6 +4,12 @@ REPORTED_AT: 2026-08-19T21:37:55Z
 REPORTED_BY: CLAUDE_CODE_BUILDER (Mac local session)
 PACKAGE: GDM_CONSUMPTION_BOUNDARY_REMEDIATION_v0.5
 
+CORRECTION: GDM_CONSUMPTION_BOUNDARY_V05_PRETRANSPORT_INTEGRITY_CORRECTION_01
+CORRECTED_AT: 2026-08-20T06:06:10Z
+CORRECTION_SCOPE: pre-transport integrity only; no implementation behaviour,
+  no test case, no counter value, and no live authority state was changed.
+CORRECTION_ITEMS: defect 4 (unmeasured transport counters withdrawn).
+
 ## Live authority state — UNCHANGED by this remediation
 
 ```
@@ -17,7 +23,8 @@ above. Specifically, none of the following is authority:
 
 - a green Builder suite (108/108, 21/21, 141/141);
 - `FRESH_FAILED_CASES_RESOLVED = 11/11`;
-- every counter reading zero;
+- every measured counter reading zero (and the two counters marked
+  NOT_MEASURED_PRE_TRANSPORT are not claimed as zero at all);
 - a new package SHA ledger;
 - a completed transport or a READY label;
 - caller flags, public decoys, or temporal records.

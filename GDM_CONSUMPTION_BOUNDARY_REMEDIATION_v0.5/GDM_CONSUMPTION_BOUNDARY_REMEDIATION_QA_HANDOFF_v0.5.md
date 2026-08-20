@@ -5,6 +5,12 @@ PREPARED_AT: 2026-08-19T21:37:55Z
 PREPARED_BY: CLAUDE_CODE_BUILDER (Mac local session)
 ROLE: BUILDER — this document makes no QA judgment and no self-approval.
 
+CORRECTION: GDM_CONSUMPTION_BOUNDARY_V05_PRETRANSPORT_INTEGRITY_CORRECTION_01
+CORRECTED_AT: 2026-08-20T06:06:10Z
+CORRECTION_SCOPE: pre-transport integrity only; no implementation behaviour,
+  no test case, no counter value, and no live authority state was changed.
+CORRECTION_ITEMS: defect 1 (ledger scope), defect 4 (unmeasured counters).
+
 LIVE_GDM_AUTHORITY_BINDING: BLOCKED
 ROOT_AUTHORITY_PROVENANCE_GAP: YES
 P4: FROZEN
@@ -26,7 +32,9 @@ environment variables, no ordering dependence between the two commands.
 ## 2. Package ledger
 
 `GDM_CONSUMPTION_BOUNDARY_REMEDIATION_SHA256SUMS_v0.5.txt` covers every
-file in this package with exact relative paths. Verify with:
+file in this package with exact relative paths, with exactly one exclusion:
+the ledger cannot hash itself. The package contains **22 files**; the
+ledger therefore has **21 entries**. `.gitignore` is included. Verify with:
 
 ```
 cd GDM_CONSUMPTION_BOUNDARY_REMEDIATION_v0.5
@@ -48,8 +56,15 @@ in place.
   audit-event assertions and subsequent-state integrity for the five
   exception vectors.
 - The 141-case QA-owned suite replays at 141/141 with 0 bypass.
-- Every required counter reads 0; the 3 incremental counters are implemented
-  as live instrumentation.
+- Every required counter that this package defines and measures reads 0;
+  the 3 incremental counters are implemented as live instrumentation.
+  **Two exceptions, corrected:** `REMOTE_BRANCH_CREATE_UNDERCOUNT` and
+  `EXTERNAL_WRITE_UNDERCOUNT` are named as required-zero by Codex
+  acceptance item 21 but have **no defined semantics in the Codex
+  authority and no emitting code path in this package**. They are
+  **NOT_MEASURED_PRE_TRANSPORT**, not zero. An earlier revision of this
+  document claimed all required counters read 0; that claim is withdrawn.
+  See section 2 of `GDM_CONSUMPTION_BOUNDARY_CONTRACT_v0.5.md`.
 - TP-01/TP-02 are superseded without rewriting the historical records.
 - Zero mutation of v0.1–v0.4, Codex inputs, GDM canonical data, and
   production. Zero pushes and zero external writes.

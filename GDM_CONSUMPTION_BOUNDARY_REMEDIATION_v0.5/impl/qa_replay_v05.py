@@ -1,20 +1,48 @@
 """v0.5 replay of the Codex QA-owned adversarial suite (141 cases).
 
-VERBATIM PORT of the Codex fixture
+BEHAVIORALLY_EQUIVALENT_REPLAY of the Codex fixture
   mission-codex-gdm-consumption-boundary-v04/qa_owned_adversarial_v04.py
-(sha256 of the Codex original is recorded in the v0.5 test results).
+  sha256 a000b2d804745b00a7fdcfe984b6fc9ed7438b8dc3e33ed44d73a76b058caff0
 
-The ONLY differences from the Codex original are:
-  1. IMPL now points at this directory, so the fixture loads the v0.5
-     implementation instead of the v0.4 one.
-  2. `consumption_boundary_v04` -> `consumption_boundary_v05` and
+This file is NOT a verbatim copy of that fixture and must not be described
+as one. The MEASURED diff against the Codex original has FOUR change
+regions (`diff -u` reports 3 hunks at 3 lines of context; `diff -U0`
+reports 5 hunks):
+
+  1. THIS MODULE DOCSTRING is replaced in full. The Codex original's
+     6-line docstring ("Fresh QA-owned adversarial suite for GDM
+     consumption-boundary v0.4. ...") does not appear anywhere in this
+     file. It is a real textual difference that Independent QA will see in
+     a raw diff, and it is why the earlier "verbatim port" wording was
+     false and has been withdrawn.
+  2. The `IMPL` assignment is retargeted from the v0.4 impl directory to
+     this directory, so the fixture loads the v0.5 implementation
+     (4 source lines in the Codex original, 1 line here).
+  3. `consumption_boundary_v04` -> `consumption_boundary_v05` and
      `write_accounting_v04`     -> `write_accounting_v05`.
-  3. The banner line is relabelled QA_OWNED_ADVERSARIAL_V05_REPLAY.
+  4. The banner string QA_OWNED_ADVERSARIAL_V04 becomes
+     QA_OWNED_ADVERSARIAL_V05_REPLAY.
 
-No case, predicate, hostile object, counter, or bucket is changed. The
-Codex original is NOT modified; it remains the authoritative fixture and
-Independent QA can diff this file against it to confirm the three
-differences above. This is Builder evidence, not Independent QA.
+Regions 2, 3 and 4 are mechanical retargeting. Region 1 is prose only.
+
+BEHAVIORAL EQUIVALENCE IS MEASURED, NOT ASSERTED. Method: drop each file's
+leading module docstring (Codex original lines 1-6; this file lines
+1-46), reverse regions 2, 3 and 4 in this file, then compare the
+remaining bytes. Measured result: BYTE-IDENTICAL. Therefore no case, no
+predicate, no hostile object, no counter and no bucket differs from the
+Codex original. That is the whole of what is claimed; it is NOT a claim
+that this file is verbatim.
+
+Primary reproduction, requiring no scripting:
+
+  diff -U0 <codex original> impl/qa_replay_v05.py
+
+and confirm that every reported hunk falls inside regions 1-4 above.
+
+The Codex original is NOT modified; it remains the authoritative fixture.
+Per section 4 of the v0.5 QA handoff, Independent QA should run the Codex
+ORIGINAL against the v0.5 implementation rather than trusting this replay.
+This is Builder evidence, not Independent QA.
 """
 
 from collections.abc import Mapping

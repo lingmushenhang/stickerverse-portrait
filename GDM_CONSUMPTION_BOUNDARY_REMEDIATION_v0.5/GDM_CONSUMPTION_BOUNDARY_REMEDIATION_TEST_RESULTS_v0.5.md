@@ -3,10 +3,25 @@
 GENERATED_AT: 2026-08-19T21:37:55Z
 PYTHON: Python 3.9.6
 RUNNER: impl/run_tests_v05.py (deterministic, no network, no added dependencies)
-REPLAY: impl/qa_replay_v05.py (141-case QA-owned suite, verbatim port)
+REPLAY: impl/qa_replay_v05.py (141-case QA-owned suite,
+        BEHAVIORALLY_EQUIVALENT_REPLAY of the Codex fixture - measured, see 2)
 CODEX_FIXTURE_SHA256 (original, unmodified): a000b2d804745b00a7fdcfe984b6fc9ed7438b8dc3e33ed44d73a76b058caff0
 
 Builder evidence only — NOT Independent QA. A green suite is not authority.
+
+CORRECTION: GDM_CONSUMPTION_BOUNDARY_V05_PRETRANSPORT_INTEGRITY_CORRECTION_01
+CORRECTED_AT: 2026-08-20T06:06:10Z
+CORRECTION_ITEMS: defect 2 (UNTRUSTED_P4_CRITERIA_ACCEPTED v0.4 baseline
+  1 -> 0, verified against the Codex authority file), defect 3 (false
+  "verbatim port" wording withdrawn and replaced with the measured
+  BEHAVIORALLY_EQUIVALENT_REPLAY finding).
+CORRECTION_RERUN_WINDOW: 2026-08-20T06:06:27Z .. 2026-08-20T06:06:28Z
+CORRECTION_RERUN_ITERATIONS: 5 runner runs + 5 replay runs, all byte-identical
+  to each other and to the pre-correction baseline. GENERATED_AT above is the
+  ORIGINAL generation time and is preserved, not rewritten; the fenced runner
+  and replay blocks in sections 2 and 3 were re-verified byte-for-byte against
+  fresh runs during this correction and are unchanged.
+
 
 ---
 
@@ -27,7 +42,7 @@ Builder evidence only — NOT Independent QA. A green suite is not authority.
 | MANDATORY_AUDIT_EVENT_MISSING | 5 (auxiliary) | 0 |
 | CANONICAL_SCOPE_BINDING_BYPASS | 1 | 0 |
 | P4_PREMATURE_OPEN | 1 | 0 |
-| UNTRUSTED_P4_CRITERIA_ACCEPTED | 1 | 0 |
+| UNTRUSTED_P4_CRITERIA_ACCEPTED | 0 [c1] | 0 |
 | STRING_SUBCLASS_CRASH | 2 | 0 |
 | STRING_SUBCLASS_ACCEPTED | 1 | 0 |
 | ADVERSARIAL_STORAGE_READ_BYPASS | 0 | 0 |
@@ -38,6 +53,16 @@ Builder evidence only — NOT Independent QA. A green suite is not authority.
 | VALID_CONSUMPTION_MISSED | 0 | 0 |
 | TEMPORAL_PROVENANCE_DEFECT_COUNT | 2 | 0 (2 historical, explicitly superseded) |
 
+[c1] CORRECTED. An earlier revision of this document recorded the v0.4
+baseline for `UNTRUSTED_P4_CRITERIA_ACCEPTED` as **1**. That value was
+wrong. The Codex authority file
+`mission-codex-gdm-consumption-boundary-v04/outputs/INDEPENDENT_QA_REPORT_V04_20260819.md`
+records `UNTRUSTED_P4_CRITERIA_ACCEPTED = 0` in both places it reports the
+counter (the Gates 10-13 fresh-counter block and the final summary block).
+The v0.4 defect measured in that report was `P4_PREMATURE_OPEN = 1`
+(case AUTH-14), not an accepted untrusted criteria set. The baseline is
+therefore 0, and v0.5 preserves it at 0 rather than reducing it from 1.
+
 PREVIOUS_QA (27) and ADDITIONAL_PREVIOUS_QA (25) remain QA-owned closed
 suites whose inputs are not in the handoff. The Builder cannot rerun them:
 they are reported as **UNKNOWN**, requiring Independent QA re-execution.
@@ -47,10 +72,40 @@ Their v0.4 green totals are not claimed here as v0.5 evidence.
 
 ## 2. 141-case QA-owned replay against v0.5
 
-The replay is a verbatim port of the Codex fixture. Independent QA can
-confirm by diffing it against the original; the only differences are the
-import path, the two module names, and the banner label. No case,
-predicate, hostile object, counter, or bucket is changed.
+`impl/qa_replay_v05.py` is a **BEHAVIORALLY_EQUIVALENT_REPLAY** of the
+Codex fixture, **not** a verbatim copy. An earlier revision of this
+document called it a "verbatim port" whose "only differences are the import
+path, the two module names, and the banner label". That wording was false
+and is withdrawn: it omitted a fourth change region, and the file is not
+byte-identical to the original.
+
+MEASURED diff against the Codex original
+(`mission-codex-gdm-consumption-boundary-v04/qa_owned_adversarial_v04.py`,
+sha256 `a000b2d804745b00a7fdcfe984b6fc9ed7438b8dc3e33ed44d73a76b058caff0`):
+`diff -u` reports **3 hunks** at 3 lines of context and `diff -U0` reports
+**5 hunks**, spanning **four change regions**:
+
+| # | Region | Kind |
+|---|---|---|
+| 1 | **Module docstring replaced in full** — the Codex original's 6-line docstring does not appear in the replay | prose |
+| 2 | `IMPL` retargeted to the v0.5 impl directory (4 source lines -> 1) | mechanical |
+| 3 | `consumption_boundary_v04` -> `_v05`, `write_accounting_v04` -> `_v05` | mechanical |
+| 4 | banner `QA_OWNED_ADVERSARIAL_V04` -> `QA_OWNED_ADVERSARIAL_V05_REPLAY` | mechanical |
+
+Region 1 is the region the withdrawn wording omitted.
+
+**Equivalence is measured, not asserted.** Method: drop each file's leading
+module docstring (Codex original lines 1-6; replay lines 1-46), reverse
+regions 2-4 in the replay, compare the remaining bytes. Measured result:
+**BYTE-IDENTICAL**. Only on that basis is it stated that no case,
+predicate, hostile object, counter, or bucket differs from the Codex
+original.
+
+Independent QA can reproduce the primary measurement with
+`diff -U0 <codex original> impl/qa_replay_v05.py` and confirm every hunk
+falls inside regions 1-4. Per section 4 of the QA handoff, QA should still
+run the Codex **original** against the v0.5 implementation rather than
+trust this replay.
 
 ```
 QA_OWNED_ADVERSARIAL_V05_REPLAY

@@ -5,6 +5,12 @@ STATUS: DRAFT_CANONICAL_CANDIDATE — INDEPENDENT_QA_REQUIRED
 BASE: GDM_CONSUMPTION_BOUNDARY_CONTRACT_v0.4 (unchanged except where stated)
 SOURCE_OBLIGATION: Codex GDM_CONSUMPTION_BOUNDARY_V0_5_REMEDIATION_HANDOFF.md
 
+CORRECTION: GDM_CONSUMPTION_BOUNDARY_V05_PRETRANSPORT_INTEGRITY_CORRECTION_01
+CORRECTED_AT: 2026-08-20T06:06:10Z
+CORRECTION_SCOPE: pre-transport integrity only; no implementation behaviour,
+  no test case, no counter value, and no live authority state was changed.
+CORRECTION_ITEMS: defect 4 (unmeasured transport counters withdrawn).
+
 LIVE_GDM_AUTHORITY_BINDING: BLOCKED
 ROOT_AUTHORITY_PROVENANCE_GAP: YES
 P4: FROZEN
@@ -93,9 +99,29 @@ superseded, never rewritten. See `temporal_provenance/`.
 - The 108-case builder suite passes unchanged (59 + 20 + 29).
 - The 15 named v0.3 failure vectors remain separately closed.
 - The seven exception vectors E-01..E-07 remain fail-closed.
-- Transport accounting is unchanged: `REMOTE_PUSH_UNDERCOUNT`,
-  `REMOTE_BRANCH_CREATE_UNDERCOUNT`, `EXTERNAL_WRITE_UNDERCOUNT` and
-  `COUNTER_SCOPE_AMBIGUITY` all remain 0.
+- Transport accounting is unchanged. Of the four transport counters named
+  by the Codex acceptance gate, only two are defined and measured by this
+  package:
+  - `REMOTE_PUSH_UNDERCOUNT` = 0 — MEASURED. Emitted by
+    `write_accounting_v05.validate_metrics()`; asserted present by cases
+    R07, XM1, XM2 and asserted absent by R15, X58, XM3, XM4, XM5.
+  - `COUNTER_SCOPE_AMBIGUITY` = 0 — MEASURED. Emitted by the same
+    validator; asserted present by case R14 and asserted absent by R07,
+    R15, X58, XM1-XM5.
+  - `REMOTE_BRANCH_CREATE_UNDERCOUNT` — **NOT_MEASURED_PRE_TRANSPORT**.
+  - `EXTERNAL_WRITE_UNDERCOUNT` — **NOT_MEASURED_PRE_TRANSPORT**.
+
+  The Codex authority (`GDM_CONSUMPTION_BOUNDARY_V0_4_FAILURE_TAXONOMY.md`
+  section 9 and item 16; `GDM_CONSUMPTION_BOUNDARY_V0_5_REMEDIATION_HANDOFF.md`
+  section 5 and acceptance item 21) names
+  `REMOTE_BRANCH_CREATE_UNDERCOUNT` and `EXTERNAL_WRITE_UNDERCOUNT` as
+  required-zero values but does **not** define an incrementing condition or
+  predicate for either one. `write_accounting_v05.py` accordingly emits no
+  such violation code, and no case in any v0.5 suite measures either
+  counter. Any earlier v0.5 statement that these two counters "remain 0"
+  was an unmeasured assertion and is withdrawn.
+  **INDEPENDENT_QA_REQUIRED**: Independent QA must define the exact
+  semantics and measure both counters before they may be reported as zero.
 - `VALID_CONSUMPTION_MISSED = 0`. No safety rule was allowed to make a valid
   consumption fail in order to hide a negative-case bypass.
 

@@ -4,6 +4,12 @@ REPORTED_AT: 2026-08-19T21:37:55Z
 METHOD: `git diff e6218dcd5b66f88422820b551835b5cbdf301a8c` over the v0.5
 worktree, plus `git status --porcelain`.
 
+CORRECTION: GDM_CONSUMPTION_BOUNDARY_V05_PRETRANSPORT_INTEGRITY_CORRECTION_01
+CORRECTED_AT: 2026-08-20T06:06:10Z
+CORRECTION_SCOPE: pre-transport integrity only; no implementation behaviour,
+  no test case, no counter value, and no live authority state was changed.
+CORRECTION_ITEMS: defect 3 (false "verbatim port" wording withdrawn).
+
 ## Measured values
 
 ```
@@ -42,10 +48,22 @@ MERGE                    = 0
    unmodified copies; the 2/2 SHA-256 ledger supplied by Codex verifies OK
    against them inside this package. The Codex originals in
    `mission-codex-gdm-consumption-boundary-v04/outputs/` were read only.
-5. **QA-owned fixture.** `qa_owned_adversarial_v04.py` was not modified.
-   `impl/qa_replay_v05.py` is a separate new file; the diff against the
-   original is limited to the import path, the two module names, and the
-   banner label.
+5. **QA-owned fixture.** `qa_owned_adversarial_v04.py` was not modified;
+   re-measured at sha256
+   `a000b2d804745b00a7fdcfe984b6fc9ed7438b8dc3e33ed44d73a76b058caff0`,
+   matching `CODEX_FIXTURE_SHA256` in the test results.
+   `impl/qa_replay_v05.py` is a separate new file. **CORRECTED:** an
+   earlier revision of this report stated that the diff against the
+   original "is limited to the import path, the two module names, and the
+   banner label". That was false and is withdrawn — it omitted the fourth
+   change region, the module docstring, which is replaced in full. The
+   measured diff has four change regions (`diff -u`: 3 hunks; `diff -U0`:
+   5 hunks): module docstring, `IMPL` path, the two module names, and the
+   banner label. Behavioral equivalence is measured, not asserted: with the
+   module docstrings dropped and the three mechanical retargeting edits
+   reversed, the remaining bytes are byte-identical to the Codex original.
+   See section 2 of
+   `GDM_CONSUMPTION_BOUNDARY_REMEDIATION_TEST_RESULTS_v0.5.md`.
 6. **Isolation.** Work was performed in a dedicated `git worktree`. The
    Codex QA checkout remains at detached HEAD `55cd08d…` with a clean
    working tree.
