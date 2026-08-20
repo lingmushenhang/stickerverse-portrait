@@ -1,0 +1,69 @@
+GDM_V07_ARTIFACT_INVENTORY
+GENERATED_AT: 2026-08-20T10:59:13Z
+PACKAGE_ROOT: GDM_CONSUMPTION_BOUNDARY_REMEDIATION_v0.7
+
+PACKAGE_FILE_COUNT: 37
+SHA_LEDGER: GDM_CONSUMPTION_BOUNDARY_REMEDIATION_SHA256SUMS_v0.7.txt
+SHA_LEDGER_ENTRY_COUNT: 36
+SELF_EXCLUSION: the SHA ledger is the only file not listed in the SHA
+  ledger. Every other file is covered, including .gitignore, the Codex
+  input, and the persisted transport ledger artifacts.
+
+FILES
+  .gitignore
+  GDM_AUTHORITY_STATE_REPORT_v0.7.md
+  GDM_CONSUMPTION_BOUNDARY_CONTRACT_v0.7.md
+  GDM_IMMUTABILITY_REPORT_v0.7.md
+  GDM_V07_ARTIFACT_INVENTORY.txt
+  GDM_V07_BUILDER_REPORT.md
+  GDM_V07_FAILURE_TO_FIX_MAPPING.md
+  GDM_V07_QA_HANDOFF.md
+  GDM_V07_TEST_RESULTS.md
+  GDM_V07_TRANSPORT_EVENT_SCHEMA.md
+  GDM_V07_TRUST_STATE_DECISION_SCHEMA.md
+  codex_inputs/GDM_CONSUMPTION_BOUNDARY_V07_ARCHITECTURE_HANDOFF.md
+  impl/consumption_boundary_v07.py
+  impl/qa_replay_v07.py
+  impl/run_preserved_suite_v07.py
+  impl/run_tests_v07.py
+  impl/temporal_provenance_v07.py
+  impl/test_cases_v07.py
+  impl/transport_events_v07.py
+  impl/transport_history_v07.py
+  impl/trust_transport_protocol_v07.py
+  impl/v06_adversarial_cases.py
+  impl/v06_failure_regression_cases.py
+  impl/v06_regression_cases.py
+  impl/v07_adversarial_cases.py
+  impl/v07_failure_regression_cases.py
+  impl/write_accounting_v07.py
+  qa_harness/run_fresh_qa_against_v07.py
+  qa_harness/run_prior_qa_against_v07.py
+  qa_harness/run_v04_fixture_against_v07.py
+  transport_ledger/v05_incident/TRANSPORT_LEDGER_MANIFEST.json
+  transport_ledger/v05_incident/TRANSPORT_LEDGER_SHA256SUMS.txt
+  transport_ledger/v05_incident/transport_events.jsonl
+  transport_ledger/v06_transport/TRANSPORT_LEDGER_MANIFEST.json
+  transport_ledger/v06_transport/TRANSPORT_LEDGER_SHA256SUMS.txt
+  transport_ledger/v06_transport/transport_events.jsonl
+  GDM_CONSUMPTION_BOUNDARY_REMEDIATION_SHA256SUMS_v0.7.txt
+
+COMPONENT ROLES
+  impl/consumption_boundary_v07.py   sealed engine + audit commitment store
+                                     (V07-TS-001) + guarded internal surface
+  impl/transport_events_v07.py       immutable, persistable, target-bound
+                                     event ledger (V07-TR-001/002/003/004)
+  impl/trust_transport_protocol_v07.py  joint protocol; authority effect NONE
+  impl/transport_history_v07.py      both known histories, v0.7 schema,
+                                     persisted to transport_ledger/
+  impl/v07_failure_regression_cases.py  5 dedicated Codex-failure regressions
+  impl/v07_adversarial_cases.py      27-case red team over the attack matrix
+  impl/run_tests_v07.py              full runner (preserved + v0.6 + v0.7)
+  impl/* (remaining)                 preserved v0.5/v0.6 suites, ported
+  qa_harness/                        Codex fixtures run unmodified
+  transport_ledger/                  durable ledger artifacts (output 3)
+  codex_inputs/                      the v0.7 handoff, byte-identical
+
+NON_AUTHORITY_STATEMENT
+  Package evidence only. Not GDM authority, not Independent QA, not
+  provenance closure, not authorization to transport, merge or open P4.
