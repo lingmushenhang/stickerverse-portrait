@@ -1,0 +1,78 @@
+GDM_V08_ARTIFACT_INVENTORY
+GENERATED_AT: 2026-08-20T11:51:01Z
+PACKAGE_ROOT: GDM_CONSUMPTION_BOUNDARY_REMEDIATION_v0.8
+
+PACKAGE_FILE_COUNT: 39
+SHA_LEDGER: GDM_CONSUMPTION_BOUNDARY_REMEDIATION_SHA256SUMS_v0.8.txt
+SHA_LEDGER_ENTRY_COUNT: 38
+SELF_EXCLUSION: the SHA ledger is the only file not listed in the SHA ledger.
+  Every other file is covered, including .gitignore, the Codex v0.8 handoff,
+  and the persisted authenticated reference ledger artifacts.
+
+FILES
+  .gitignore
+  GDM_AUTHORITY_STATE_REPORT_v0.8.md
+  GDM_CONSUMPTION_BOUNDARY_CONTRACT_v0.8.md
+  GDM_CONSUMPTION_BOUNDARY_REMEDIATION_SHA256SUMS_v0.8.txt
+  GDM_IMMUTABILITY_REPORT_v0.8.md
+  GDM_V08_ARCHITECTURE_CONFORMANCE_REPORT.md
+  GDM_V08_ARTIFACT_INVENTORY.txt
+  GDM_V08_EVENT_SCHEMA.md
+  GDM_V08_LEDGER_SCHEMA.md
+  GDM_V08_QA_HANDOFF.md
+  GDM_V08_TEST_RESULTS.md
+  GDM_V08_TRANSPORT_MODEL.md
+  codex_inputs/CODEX_GDM_CONSUMPTION_BOUNDARY_V08_ARCHITECTURE_HANDOFF.md
+  impl/consumption_boundary_v08.py
+  impl/ledger_v08.py
+  impl/qa_replay_v08.py
+  impl/run_preserved_suite_v08.py
+  impl/run_tests_v08.py
+  impl/temporal_provenance_v08.py
+  impl/test_cases_v08.py
+  impl/transport_events_v07.py
+  impl/transport_history_v07.py
+  impl/transport_history_v08.py
+  impl/transport_v08.py
+  impl/trust_transport_protocol_v07.py
+  impl/v06_adversarial_cases.py
+  impl/v06_failure_regression_cases.py
+  impl/v06_regression_cases.py
+  impl/v07_adversarial_cases.py
+  impl/v07_failure_regression_cases.py
+  impl/v08_adversarial_cases.py
+  impl/v08_failure_regression_cases.py
+  impl/write_accounting_v08.py
+  qa_harness/run_fresh_qa_against_v08.py
+  qa_harness/run_prior_qa_against_v08.py
+  qa_harness/run_v04_fixture_against_v08.py
+  reference_ledger/ANCHOR.jsonl
+  reference_ledger/CHECKPOINT.json
+  reference_ledger/events.jsonl
+
+COMPONENT ROLES
+  impl/ledger_v08.py                  v0.8 TRUST CORE: authenticated
+                                      append-only event ledger, owner-signed
+                                      anchored checkpoints, complete mandatory
+                                      binding envelope, fail-closed verifier
+  impl/transport_v08.py               lifecycle + joint protocol;
+                                      AUTHORITY_EFFECT is the constant NONE
+  impl/transport_history_v08.py       synthetic authenticated reference
+                                      ledger, persisted to reference_ledger/
+  impl/v08_failure_regression_cases.py  V08-LEDGER-001 / BIND-001 / REPLAY-001
+  impl/v08_adversarial_cases.py       red team over the V08-AC-01..12 matrix
+  impl/consumption_boundary_v08.py    sealed engine + audit commitment store
+  impl/transport_events_v07.py        LEGACY v0.7 trust core, carried
+  impl/trust_transport_protocol_v07.py  unmodified as regression targets only
+  impl/transport_history_v07.py       (headed as superseded; do not extend)
+  impl/run_tests_v08.py               full runner across all versions
+  impl/* (remaining)                  preserved v0.5/v0.6/v0.7 suites
+  qa_harness/                         Codex fixtures run unmodified
+  reference_ledger/                   persisted authenticated v0.8 artifact
+                                      (events.jsonl, CHECKPOINT.json,
+                                       ANCHOR.jsonl) — byte-stable
+  codex_inputs/                       Codex v0.8 handoff, byte-identical
+
+NON_AUTHORITY_STATEMENT
+  Package evidence only. Not GDM authority, not Independent QA, not
+  provenance closure, not authorization to transport, merge or open P4.
