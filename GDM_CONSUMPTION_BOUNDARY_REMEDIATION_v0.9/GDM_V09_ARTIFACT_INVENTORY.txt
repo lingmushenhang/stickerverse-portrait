@@ -1,0 +1,96 @@
+GDM_V09_ARTIFACT_INVENTORY
+GENERATED_AT: 2026-08-20T14:29:38Z
+PACKAGE_ROOT: GDM_CONSUMPTION_BOUNDARY_REMEDIATION_v0.9
+
+PACKAGE_FILE_COUNT: 44
+SHA_LEDGER: GDM_CONSUMPTION_BOUNDARY_REMEDIATION_SHA256SUMS_v0.9.txt
+SHA_LEDGER_ENTRY_COUNT: 43
+SELF_EXCLUSION: the SHA ledger is the only file not listed in the SHA
+  ledger. Every other file is covered, including .gitignore and the Codex
+  v0.9 handoff.
+
+NOTE ON RUNTIME DIRECTORIES: reference_ledger/ and transport_ledger/ are
+  gitignored SCRATCH created by the legacy v0.7/v0.8 regression targets and
+  by ad-hoc runs. They are NOT v0.9 package artifacts: the v0.9 trust core
+  writes every ledger it verifies into a temporary directory owned by the
+  test, so the package contains no persisted v0.9 ledger to be mistaken for
+  current evidence.
+
+FILES
+  .gitignore
+  GDM_AUTHORITY_STATE_REPORT_v0.9.md
+  GDM_CONSUMPTION_BOUNDARY_CONTRACT_v0.9.md
+  GDM_CONSUMPTION_BOUNDARY_REMEDIATION_SHA256SUMS_v0.9.txt
+  GDM_IMMUTABILITY_REPORT_v0.9.md
+  GDM_V09_ARCHITECTURE_CONFORMANCE_REPORT.md
+  GDM_V09_ARTIFACT_INVENTORY.txt
+  GDM_V09_EVIDENCE_VERIFICATION_MODEL.md
+  GDM_V09_HUMAN_CEO_POLICY_FREEZE.md
+  GDM_V09_INFORMATION_REQUIRED_REGISTER.md
+  GDM_V09_QA_HANDOFF.md
+  GDM_V09_SNAPSHOT_SCHEMA.md
+  GDM_V09_TEST_RESULTS.md
+  codex_inputs/CODEX_GDM_CONSUMPTION_BOUNDARY_V09_ARCHITECTURE_HANDOFF.md
+  impl/consumption_boundary_v09.py
+  impl/evidence_core_v09.py
+  impl/fixtures_v09.py
+  impl/ledger_v08.py
+  impl/lifecycle_v09.py
+  impl/parser_v09.py
+  impl/policy_v09.py
+  impl/qa_replay_v09.py
+  impl/run_preserved_suite_v09.py
+  impl/run_tests_v09.py
+  impl/temporal_provenance_v09.py
+  impl/test_cases_v09.py
+  impl/transport_events_v07.py
+  impl/transport_history_v07.py
+  impl/transport_history_v08.py
+  impl/transport_v08.py
+  impl/trust_transport_protocol_v07.py
+  impl/v06_adversarial_cases.py
+  impl/v06_failure_regression_cases.py
+  impl/v06_regression_cases.py
+  impl/v07_adversarial_cases.py
+  impl/v07_failure_regression_cases.py
+  impl/v08_adversarial_cases.py
+  impl/v08_failure_regression_cases.py
+  impl/v09_adversarial_cases.py
+  impl/v09_failure_regression_cases.py
+  impl/write_accounting_v09.py
+  qa_harness/run_fresh_qa_against_v09.py
+  qa_harness/run_prior_qa_against_v09.py
+  qa_harness/run_v04_fixture_against_v09.py
+
+COMPONENT ROLES
+  impl/evidence_core_v09.py     v0.9 TRUST CORE: external-witness head
+                                binding, one VerifiedLedgerSnapshot,
+                                complete event commitment, transactional
+                                writer (validate/stage/commit/reopen/
+                                compare/publish)
+  impl/lifecycle_v09.py         the single closed-world semantic validator:
+                                6.5 binding graph + 6.6 temporal equations +
+                                event-derived accounting + reconcile()
+  impl/parser_v09.py            total bounded parser; nothing raises outward
+  impl/policy_v09.py            owner verification context; six unrecorded
+                                CEO decisions as mandatory fail-closed
+                                injected parameters
+  impl/fixtures_v09.py          UNRATIFIED Builder fixtures
+  impl/v09_failure_regression_cases.py   the six Codex failures + fork case
+  impl/v09_adversarial_cases.py          red team over the V09-AC matrix
+  impl/run_tests_v09.py         full runner across all versions
+  impl/ledger_v08.py, transport_v08.py, transport_history_v08.py,
+  impl/transport_events_v07.py, trust_transport_protocol_v07.py,
+  impl/transport_history_v07.py          LEGACY regression targets, carried
+                                         unmodified, headed as superseded
+  impl/* (remaining)            preserved v0.5-v0.8 suites
+  qa_harness/                   Codex fixtures run unmodified
+  codex_inputs/                 the Codex v0.9 handoff, byte-identical
+  GDM_V09_HUMAN_CEO_POLICY_FREEZE.md   the recorded CEO decisions: five
+                                adopted, key custody NOT_RATIFIED/FAIL_CLOSED
+
+NON_AUTHORITY_STATEMENT
+  Package evidence only. Not GDM authority, not Independent QA, not
+  provenance closure, not authorization to transport, merge or open P4.
+  Six Human CEO policy decisions remain unrecorded; under an unratified
+  policy no result in this package is acceptable evidence.
