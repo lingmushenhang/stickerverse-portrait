@@ -1,0 +1,93 @@
+GDM CONSUMPTION BOUNDARY REMEDIATION v0.10 - ARTIFACT INVENTORY
+======================================================================
+
+MISSION : CLOUD-CODE-GDM-CONSUMPTION-BOUNDARY-V10-TRUST-ROOT-IMMUTABILITY-REDESIGN-01
+ROLE    : BUILDER
+STATUS  : BUILDER_EVIDENCE_ONLY - INDEPENDENT_QA_REQUIRED
+
+FILES INVENTORIED : 25  (this file included)
+SHA LEDGER ENTRIES: 25  (ledger excludes only itself)
+
+DOCUMENTS
+----------------------------------------------------------------------
+  .gitignore
+  GDM_AUTHORITY_STATE_REPORT_v0.10.md
+  GDM_CONSUMPTION_BOUNDARY_CONTRACT_v0.10.md
+  GDM_IMMUTABILITY_REPORT_v0.10.md
+  GDM_V10_ARCHITECTURE_CONFORMANCE_REPORT.md
+  GDM_V10_ARTIFACT_INVENTORY.txt
+  GDM_V10_INFORMATION_REQUIRED_REGISTER.md
+  GDM_V10_MUTATION_EVIDENCE.md
+  GDM_V10_QA_HANDOFF.md
+  GDM_V10_SNAPSHOT_SCHEMA.md
+  GDM_V10_TEST_RESULTS.md
+
+IMPLEMENTATION (impl/)
+----------------------------------------------------------------------
+  impl/bundle_store_v10.py
+  impl/evidence_core_v10.py
+  impl/fixtures_v10.py
+  impl/lifecycle_v10.py
+  impl/owner_capability_v10.py
+  impl/parser_v10.py
+  impl/policy_v10.py
+  impl/run_tests_v10.py
+  impl/snapshot_v10.py
+  impl/v10_failure_regression_cases.py
+  impl/v10_red_team_cases.py
+  impl/witness_v10.py
+
+QA HARNESS (qa_harness/)
+----------------------------------------------------------------------
+  qa_harness/mutation_probe_v10.py
+
+CODEX INPUT (VERBATIM) (codex_inputs/)
+----------------------------------------------------------------------
+  codex_inputs/CODEX_GDM_CONSUMPTION_BOUNDARY_V10_ARCHITECTURE_HANDOFF.md
+
+IMPLEMENTATION LINE COUNTS
+----------------------------------------------------------------------
+  impl/bundle_store_v10.py                         358
+  impl/evidence_core_v10.py                        463
+  impl/fixtures_v10.py                             107
+  impl/lifecycle_v10.py                            134
+  impl/owner_capability_v10.py                     336
+  impl/parser_v10.py                               175
+  impl/policy_v10.py                               191
+  impl/run_tests_v10.py                            258
+  impl/snapshot_v10.py                             127
+  impl/v10_failure_regression_cases.py             987
+  impl/v10_red_team_cases.py                       665
+  impl/witness_v10.py                              256
+  TOTAL                                           4057
+
+EVIDENCE SUMMARY
+----------------------------------------------------------------------
+  PRESERVED_SUITE (CORE)            : 108/108
+  V04..V09 REGRESSION BANDS         : all green (see test results)
+  V10_FAILURE_REGRESSION            : 28/28
+  V10_BUILDER_RED_TEAM              : 19/19
+  UNHANDLED_INPUT_CRASH             : 0
+  MUTATIONS_APPLIED / KILLED        : 23 / 23
+  MUTATIONS_SURVIVED                : 0
+  EQUIVALENT_MUTANTS (documented)   : 1
+  PRESERVED_BOUNDARIES              : HELD
+  PRIOR_PACKAGES_UNMODIFIED         : YES (v0.1..v0.9, 0 FAILED)
+
+AUTHORITY STATE
+----------------------------------------------------------------------
+  LIVE_GDM_AUTHORITY_BINDING        : BLOCKED
+  ROOT_AUTHORITY_PROVENANCE_GAP     : YES
+  P4                                : FROZEN
+  KEY_CUSTODY_MODEL                 : NOT_RATIFIED
+  WITNESS_PRODUCTION_AUTHORITY      : NO
+  ACCEPTANCE_REACHABLE              : NO
+
+NOT PERFORMED
+----------------------------------------------------------------------
+  push / merge / transport / external write : NONE
+  authority promotion / provenance closure  : NONE
+  P4 open / key custody ratification        : NONE
+
+SHA LEDGER: GDM_CONSUMPTION_BOUNDARY_REMEDIATION_SHA256SUMS_v0.10.txt
+            generated LAST, self-excluded
