@@ -1,0 +1,87 @@
+GDM_V06_ARTIFACT_INVENTORY
+GENERATED_AT: 2026-08-20T09:55:49Z
+PACKAGE_ROOT: GDM_CONSUMPTION_BOUNDARY_REMEDIATION_v0.6
+
+PACKAGE_FILE_COUNT: 31
+SHA_LEDGER: GDM_CONSUMPTION_BOUNDARY_REMEDIATION_SHA256SUMS_v0.6.txt
+SHA_LEDGER_ENTRY_COUNT: 30
+SELF_EXCLUSION: the SHA ledger is the only file not listed in the SHA ledger,
+  because a ledger cannot contain its own hash. Every other file, including
+  .gitignore and every Codex input, is covered.
+
+FILES
+  .gitignore
+  GDM_AUTHORITY_STATE_REPORT_v0.6.md
+  GDM_CONSUMPTION_BOUNDARY_CONTRACT_v0.6.md
+  GDM_CONSUMPTION_BOUNDARY_REMEDIATION_SHA256SUMS_v0.6.txt
+  GDM_IMMUTABILITY_REPORT_v0.6.md
+  GDM_V06_ARCHITECTURE_CONFORMANCE_REPORT.md
+  GDM_V06_ARTIFACT_INVENTORY.txt
+  GDM_V06_BUILDER_RED_TEAM_REPORT.md
+  GDM_V06_FAILURE_TO_FIX_MAPPING.md
+  GDM_V06_QA_HANDOFF.md
+  GDM_V06_TEST_RESULTS.md
+  GDM_V06_TRANSPORT_AUTHORITY_MODEL.md
+  GDM_V06_TRANSPORT_EVENT_AND_ACCOUNTING_SPEC.md
+  codex_inputs/GDM_CONSUMPTION_BOUNDARY_V0_5_FAILURE_HANDOFF_SHA256SUMS.txt
+  codex_inputs/GDM_CONSUMPTION_BOUNDARY_V0_5_FAILURE_TAXONOMY.md
+  codex_inputs/GDM_CONSUMPTION_BOUNDARY_V0_6_ARCHITECTURE_HANDOFF.md
+  impl/consumption_boundary_v06.py
+  impl/qa_replay_v06.py
+  impl/run_preserved_suite_v06.py
+  impl/run_tests_v06.py
+  impl/temporal_provenance_v06.py
+  impl/test_cases_v06.py
+  impl/transport_events_v06.py
+  impl/transport_history_v06.py
+  impl/v06_adversarial_cases.py
+  impl/v06_failure_regression_cases.py
+  impl/v06_regression_cases.py
+  impl/write_accounting_v06.py
+  qa_harness/run_fresh_qa_against_v06.py
+  qa_harness/run_prior_qa_against_v06.py
+  qa_harness/run_v04_fixture_against_v06.py
+
+ROLE OF EACH COMPONENT
+
+  impl/consumption_boundary_v06.py
+      Sealed decision engine. All authority readers, policies, validators and
+      dispatch live inside _seal(); module names are decoys watched by the
+      integrity surface.
+  impl/write_accounting_v06.py
+      Transport write accounting and type-exact authorization normalization
+      (closes AUTHZ-05). Independent of the engine by design.
+  impl/transport_events_v06.py
+      Append-only, hash-linked transport event ledger; eight phases, nine
+      invariants, event-derived accounting.
+  impl/transport_history_v06.py
+      Replay of the real v0.5 transport incident. Reproduces the required
+      aggregate and preserves the missing-reauthorization defect.
+  impl/temporal_provenance_v06.py
+      Temporal provenance measurement carried forward from v0.5 unchanged.
+  impl/test_cases_v06.py, impl/run_preserved_suite_v06.py
+      The preserved 108-case suite and its fixtures.
+  impl/v06_regression_cases.py
+      The 21 v0.5 regression cases and the 11 v0.4 fresh-failure probes.
+  impl/v06_failure_regression_cases.py
+      One dedicated regression per fresh v0.5 QA failure (16).
+  impl/v06_adversarial_cases.py
+      Builder red team, 42 cases across every Gate 10 category.
+  impl/qa_replay_v06.py
+      In-package replay of the Codex v0.4 141-case fixture.
+  impl/run_tests_v06.py
+      Full runner: preserved suite, fresh cases, regressions, red team,
+      transport model, required counters, state evidence.
+  qa_harness/run_fresh_qa_against_v06.py
+      Executes the Codex 317-case fresh fixture UNMODIFIED against v0.6.
+  qa_harness/run_prior_qa_against_v06.py
+      Executes the prior 27 + additional 25 QA fixture against v0.6.
+  qa_harness/run_v04_fixture_against_v06.py
+      Executes the Codex ORIGINAL v0.4 141-case fixture against v0.6.
+  codex_inputs/
+      The three Codex authoritative inputs, unmodified, with their own ledger.
+
+NON_AUTHORITY_STATEMENT
+  This inventory is package evidence. It is not GDM authority, not Independent
+  QA, not provenance closure, and not authorization to merge, transport,
+  promote authority, or open P4.
