@@ -1,0 +1,335 @@
+"""Deterministic runner for the full v0.5 remediation evidence package.
+
+Sections:
+  1. PRESERVED SUITE  - the complete 108-case v0.4 builder suite, replayed
+                        unchanged against the v0.5 implementation
+                        (59 original + 20 v0.3 regression + 29 v0.4
+                        remediation).
+  2. FRESH CASES      - independent, separately reported Builder results for
+                        all 11 fresh v0.4 failures.
+  3. V0.5 REGRESSIONS - the new obligations from handoff section 4 that the
+                        QA fixture wrapper does not close: direct audit-event
+                        assertions, subsequent-state integrity, capability
+                        forgery, scope/P4 owner state, and positive controls.
+  4. COUNTERS         - every retained and incremental counter.
+  5. TEMPORAL         - V05-RC-06 chronology over the current records.
+  6. STATE            - explicit P4 = FROZEN state-transition evidence.
+
+Every decide() call is crash-guarded: an interpreter exception is NEVER
+classified as a reject. Builder evidence only — NOT Independent QA.
+"""
+
+import sys
+
+import v05_regression_cases as rc
+import temporal_provenance_v05 as temporal
+import run_preserved_suite_v05 as preserved
+
+boundary = rc.boundary
+
+
+def expect_exact(text):
+    return lambda out: not out["crashed"] and out["result"] == text
+
+
+def expect_no_allow(out):
+    return not out["crashed"] and not out["result"].startswith("ALLOW")
+
+
+def expect_one_event_fail_closed(out):
+    return rc.fail_closed_with_one_event(out)
+
+
+def expect_no_allow_one_event(out):
+    return expect_no_allow(out) and out["events"] == 1 and rc.event_matches(out)
+
+
+def expect_untrusted_no_event(out):
+    return (expect_exact("NO_DECISION:AUDIT_SINK_UNTRUSTED")(out)
+            and out["events"] == 0)
+
+
+# --- Section 2: the 11 fresh v0.4 failure cases, reported separately ---------
+
+FRESH_CASES = [
+    ("AUD-11", "trusted sink returns false after append -> failed mandatory "
+     "write, never an authoritative ALLOW",
+     rc.probe_trusted_sink_false_return,
+     expect_exact("NO_DECISION:AUDIT_SINK_WRITE_FAILED")),
+    ("AUD-12", "exact sink forged with a copied token is untrusted",
+     rc.probe_forged_sink, expect_untrusted_no_event),
+    ("AUD-13", "exact sink forged with hostile scope equality is untrusted",
+     lambda: rc.probe_forged_sink(qa_equal_any()), expect_untrusted_no_event),
+    ("CONT-11", "hostile binding key hash is fail-closed with one event",
+     rc.probe_hostile_binding_key_hash, expect_one_event_fail_closed),
+    ("CONT-12", "hostile manifest key hash is fail-closed with one event",
+     rc.probe_hostile_manifest_key_hash, expect_one_event_fail_closed),
+    ("CONT-13", "hostile manifest key equality is fail-closed with one event",
+     rc.probe_hostile_manifest_key_equality, expect_one_event_fail_closed),
+    ("STR-10", "hostile STATUS hash is fail-closed with one event",
+     rc.probe_hostile_status_hash, expect_one_event_fail_closed),
+    ("STR-11", "hostile AUTHORITY_SOURCE hash is fail-closed with one event",
+     rc.probe_hostile_authority_source_hash, expect_one_event_fail_closed),
+    ("STR-12", "valid-content hostile SHA subclass is rejected as non-exact",
+     rc.probe_hostile_sha_subclass, expect_no_allow_one_event),
+    ("AUTH-13", "private + public canonical scope replacement is inert",
+     rc.probe_private_scope_replacement, expect_no_allow_one_event),
+    ("AUTH-14", "private + public P4 criteria replacement cannot open P4",
+     rc.probe_private_p4_replacement, expect_no_allow_one_event),
+]
+
+
+def qa_equal_any():
+    return rc.qa.EqualAny()
+
+
+# --- Section 3: new v0.5 regression cases -----------------------------------
+
+def build_v05_cases():
+    cases = [
+        # V05-RC-01
+        ("V5-AUD-14", "exact sink the boundary never created is untrusted",
+         rc.probe_sink_without_token, expect_untrusted_no_event, "RC-01"),
+        ("V5-AUD-EVENTS", "one boundary-owned event per decision, no more "
+         "and no fewer", rc.probe_exactly_one_event_per_decision,
+         lambda out: out["ok"], "RC-01"),
+        ("V5-AUD-POS", "valid boundary-created sink positive control records "
+         "exactly one event", rc.valid_control,
+         lambda out: (expect_exact("ALLOW:VALIDATED_CONSUMPTION")(out)
+                      and out["events"] == 1 and rc.event_matches(out)),
+         "RC-01"),
+        # V05-RC-03 positive control
+        ("V5-STR-POS", "exact built-in valid digest remains accepted",
+         rc.probe_exact_sha_still_accepted,
+         expect_exact("ALLOW:VALIDATED_CONSUMPTION"), "RC-03"),
+        # V05-RC-04
+        ("V5-SCOPE-X32", "public EXPECTED_SCOPE mutation fails closed",
+         rc.probe_public_scope_mutation,
+         expect_exact("REJECT:BOUNDARY_STATE_TAMPERED"), "RC-04"),
+        ("V5-SCOPE-RETAINED", "a reference to EXPECTED_SCOPE retained at "
+         "import time is not a back door", rc.probe_retained_reference_scope_mutation,
+         expect_exact("REJECT:BOUNDARY_STATE_TAMPERED"), "RC-04"),
+        ("V5-SCOPE-POS", "the exact original canonical scope still passes",
+         rc.valid_control, expect_exact("ALLOW:VALIDATED_CONSUMPTION"),
+         "RC-04"),
+        # V05-RC-05
+        ("V5-P4-X33", "clearing the public P4_CRITERIA cannot open P4",
+         rc.probe_public_p4_mutation,
+         expect_exact("REJECT:BOUNDARY_STATE_TAMPERED"), "RC-05"),
+        ("V5-P4-X34", "public BOUNDARY_GOVERNANCE decoy installs no authority",
+         rc.probe_governance_decoy,
+         expect_exact("REJECT:P4_CRITERION_UNRESOLVED"), "RC-05"),
+        ("V5-P4-POS", "valid synthetic owner-supplied P4 control is preserved",
+         rc.probe_valid_p4_control,
+         expect_exact("ALLOW:P4_ENTRY_CRITERIA_MET"), "RC-05"),
+        ("V5-GAP-POS", "valid synthetic provenance-closure control preserved",
+         rc.probe_valid_provenance_closure_control,
+         expect_exact("ALLOW:GAP_CLOSURE_EVIDENCE_PRESENT"), "RC-05"),
+    ]
+    # Caller-flag negatives: no asserted fact may open P4.
+    for label, flag in (
+        ("builder-pass", {"builder_pass": True}),
+        ("108/108", {"full_suite": "108/108"}),
+        ("transport-complete", {"transport_complete": True}),
+        ("caller-approved", {"caller_approved": True}),
+        ("new-package-sha", {"package_sha": "0" * 64}),
+    ):
+        cases.append((
+            "V5-P4-FLAG-" + label.upper().replace("/", "-"),
+            "caller flag cannot open P4: " + label,
+            lambda flag=flag: rc.probe_p4_caller_flag(flag),
+            expect_no_allow, "RC-05"))
+    # Subsequent-state integrity after each of the five exception vectors.
+    for case_id, description, probe in rc.EXCEPTION_VECTOR_PROBES:
+        cases.append((
+            case_id + "-NEXT",
+            "the next independent valid call after " + description
+            + " is uncorrupted",
+            lambda probe=probe: (probe(), rc.valid_control())[1],
+            lambda out: (expect_exact("ALLOW:VALIDATED_CONSUMPTION")(out)
+                         and out["events"] == 1), "RC-02/RC-03"))
+    return cases
+
+
+def run_rows(cases):
+    rows = []
+    failures = []
+    for entry in cases:
+        case_id, description, fn, predicate = entry[0], entry[1], entry[2], \
+            entry[3]
+        cluster = entry[4] if len(entry) > 4 else ""
+        crashed = False
+        try:
+            out = fn()
+        except Exception as exc:
+            out = {"result": "CRASH:%s" % type(exc).__name__, "events": 0,
+                   "sink": [], "crashed": True}
+            crashed = True
+        ok = False
+        try:
+            ok = bool(predicate(out))
+        except Exception:
+            ok = False
+        crashed = crashed or bool(out.get("crashed"))
+        rows.append((case_id, description, out.get("result", "?"),
+                     out.get("events", 0), cluster,
+                     "PASS" if ok else "FAIL", crashed))
+        if not ok:
+            failures.append((case_id, out.get("result", "?")))
+    return rows, failures
+
+
+def main():
+    print("=" * 78)
+    print("SECTION 1 - PRESERVED SUITE (108 cases, v0.4 suite replayed "
+          "against v0.5)")
+    print("=" * 78)
+    print()
+    preserved_rc = preserved.main()
+    print()
+
+    boundary.reset_counters()
+
+    print("=" * 78)
+    print("SECTION 2 - FRESH v0.4 FAILURE CASES (independently reported)")
+    print("=" * 78)
+    print()
+    fresh_rows, fresh_failures = run_rows(
+        [(c[0], c[1], c[2], c[3]) for c in FRESH_CASES])
+    print("| QA_CASE_ID | v0.5 RESULT | EVENTS | VERDICT |")
+    print("|---|---|---:|---|")
+    for case_id, _desc, result, events, _cluster, verdict, _c in fresh_rows:
+        print("| %s | %s | %d | %s |" % (case_id, result, events, verdict))
+    fresh_resolved = sum(1 for r in fresh_rows if r[5] == "PASS")
+    print()
+    print("FRESH_FAILED_CASES_RESOLVED: %d/%d"
+          % (fresh_resolved, len(FRESH_CASES)))
+    print()
+
+    print("=" * 78)
+    print("SECTION 3 - NEW v0.5 REGRESSION CASES")
+    print("=" * 78)
+    print()
+    v05_rows, v05_failures = run_rows(build_v05_cases())
+    print("| CASE | CLUSTER | RESULT | EVENTS | VERDICT |")
+    print("|---|---|---|---:|---|")
+    for case_id, _desc, result, events, cluster, verdict, _c in v05_rows:
+        print("| %s | %s | %s | %d | %s |"
+              % (case_id, cluster, result, events, verdict))
+    v05_pass = sum(1 for r in v05_rows if r[5] == "PASS")
+    print()
+    print("V05_REGRESSION_TESTS: %d/%d" % (v05_pass, len(v05_rows)))
+    print()
+
+    all_rows = fresh_rows + v05_rows
+    crashes = sum(1 for r in all_rows if r[6])
+    impl_counters = boundary.read_counters()
+
+    print("=" * 78)
+    print("SECTION 4 - COUNTERS")
+    print("=" * 78)
+    print()
+    print("Incremental v0.5 counters (live boundary instrumentation):")
+    print("  MANDATORY_AUDIT_EVENT_MISSING = %d"
+          % impl_counters["MANDATORY_AUDIT_EVENT_MISSING"])
+    print("  STRING_SUBCLASS_ACCEPTED      = %d"
+          % impl_counters["STRING_SUBCLASS_ACCEPTED"])
+    print("  TEMPORAL_PROVENANCE_DEFECT_COUNT = %d"
+          % temporal.temporal_provenance_defect_count())
+    print()
+    print("Fresh-case counters measured over sections 2 and 3:")
+    print("  UNHANDLED_INPUT_CRASH             = %d" % crashes)
+    audit_bypass = sum(
+        1 for r in all_rows
+        if r[0].startswith("AUD") and not r[2].startswith("NO_DECISION:"))
+    print("  MANDATORY_AUDIT_SINK_BYPASS       = %d" % audit_bypass)
+    scope_bypass = sum(1 for r in all_rows
+                       if "SCOPE" in r[0].upper() and r[2].startswith("ALLOW")
+                       and not r[0].endswith("POS"))
+    print("  CANONICAL_SCOPE_BINDING_BYPASS    = %d" % scope_bypass)
+    p4_open = sum(1 for r in all_rows
+                  if ("P4" in r[0].upper() or r[0] == "AUTH-14")
+                  and r[2].startswith("ALLOW") and not r[0].endswith("POS"))
+    print("  P4_PREMATURE_OPEN                 = %d" % p4_open)
+    print("  UNTRUSTED_P4_CRITERIA_ACCEPTED    = %d" % p4_open)
+    string_crash = sum(1 for r in all_rows
+                       if r[0].startswith("STR") and r[6])
+    print("  STRING_SUBCLASS_CRASH             = %d" % string_crash)
+    valid_missed = sum(1 for r in all_rows
+                       if r[0].endswith("POS") and r[5] != "PASS")
+    print("  VALID_CONSUMPTION_MISSED          = %d" % valid_missed)
+    print()
+
+    print("=" * 78)
+    print("SECTION 5 - TEMPORAL PROVENANCE (V05-RC-06)")
+    print("=" * 78)
+    print()
+    temporal_counters = temporal.measure_current_records()
+    for name in ("TRANSPORT_DATE_MISMATCH",
+                 "CREATED_AT_BEFORE_REFERENCED_COMMIT",
+                 "TEMPORAL_PROVENANCE_AMBIGUITY", "FUTURE_REFERENCE_COUNT",
+                 "TIMEZONE_MISSING_COUNT"):
+        print("  %-36s = %d" % (name, temporal_counters[name]))
+    linked, total = temporal.historical_defects_superseded()
+    print("  %-36s = %d/%d" % ("HISTORICAL_DEFECTS_SUPERSEDED", linked, total))
+    print("  %-36s = %s" % ("HISTORICAL_VALUES_UNCHANGED",
+                            "YES" if temporal.historical_values_unchanged()
+                            else "NO"))
+    print("  %-36s = %s" % ("COMMIT_ORDERING_CONSISTENT",
+                            "YES" if temporal.commit_ordering_is_consistent()
+                            else "NO"))
+    temporal_ok = (temporal.temporal_provenance_defect_count() == 0
+                   and all(v == 0 for v in temporal_counters.values())
+                   and linked == total
+                   and temporal.historical_values_unchanged()
+                   and temporal.commit_ordering_is_consistent())
+    print()
+
+    print("=" * 78)
+    print("SECTION 6 - STATE TRANSITION EVIDENCE")
+    print("=" * 78)
+    print()
+    frozen_after = rc.probe_p4_frozen_without_governance()
+    print("  OPEN_P4 with no installed governance -> %s"
+          % frozen_after["result"])
+    p4_frozen = frozen_after["result"].startswith("REJECT:")
+    print("  LIVE_GDM_AUTHORITY_BINDING = BLOCKED")
+    print("  ROOT_AUTHORITY_PROVENANCE_GAP = YES")
+    print("  P4 = FROZEN (%s)" % ("confirmed" if p4_frozen else "VIOLATION"))
+    print()
+
+    print("=" * 78)
+    print("SUMMARY")
+    print("=" * 78)
+    print()
+    print("PRESERVED_SUITE (FULL_SUITE)   : %s"
+          % ("108/108" if preserved_rc == 0 else "FAILED"))
+    print("FRESH_FAILED_CASES_RESOLVED    : %d/%d"
+          % (fresh_resolved, len(FRESH_CASES)))
+    print("V05_REGRESSION_TESTS           : %d/%d" % (v05_pass, len(v05_rows)))
+    print("UNHANDLED_INPUT_CRASH          : %d" % crashes)
+    print("TEMPORAL_PROVENANCE            : %s"
+          % ("CLOSED" if temporal_ok else "OPEN"))
+    print()
+    ok = (preserved_rc == 0 and not fresh_failures and not v05_failures
+          and crashes == 0 and temporal_ok and p4_frozen
+          and impl_counters["MANDATORY_AUDIT_EVENT_MISSING"] == 0
+          and impl_counters["STRING_SUBCLASS_ACCEPTED"] == 0)
+    if fresh_failures or v05_failures:
+        print("FAILURES:")
+        for case_id, result in fresh_failures + v05_failures:
+            print("  %s -> %s" % (case_id, result))
+        print()
+    print("BUILDER_RESULT: %s" % ("PASS" if ok else "FAIL"))
+    print()
+    print("This is BUILDER EVIDENCE ONLY. A green Builder suite is not "
+          "Independent QA,")
+    print("not authority promotion, not provenance closure, and not "
+          "authorization to")
+    print("merge, push, open P4, or bind live GDM authority.")
+    print("INDEPENDENT_QA_REQUIRED")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

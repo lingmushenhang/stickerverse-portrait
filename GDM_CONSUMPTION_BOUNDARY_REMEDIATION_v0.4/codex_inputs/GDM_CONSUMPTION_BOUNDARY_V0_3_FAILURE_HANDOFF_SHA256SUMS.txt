@@ -1,0 +1,4 @@
+# SHA-256 checksums for the local v0.3 failure taxonomy and v0.4 remediation handoff.
+# The checksum file is self-excluded to avoid a circular digest.
+2f23ffdaf495db5ba112c496e8eff86cdd6a0aa5d26c3dbed9d668aba5f99345  GDM_CONSUMPTION_BOUNDARY_V0_3_FAILURE_TAXONOMY.md
+0c27682a41d32567a46c45fcc732af13a7a68620319990a66922d76e7c45b078  GDM_CONSUMPTION_BOUNDARY_V0_4_REMEDIATION_HANDOFF.md
