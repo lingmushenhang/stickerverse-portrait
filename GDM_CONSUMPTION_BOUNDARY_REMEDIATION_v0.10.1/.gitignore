@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+reference_ledger/
+transport_ledger/
+owner_state/
+owner_witness_state/
+artifact_store_epoch_*/

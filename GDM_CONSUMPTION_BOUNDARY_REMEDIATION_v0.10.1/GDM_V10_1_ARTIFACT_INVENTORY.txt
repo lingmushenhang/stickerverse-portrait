@@ -1,0 +1,124 @@
+GDM CONSUMPTION BOUNDARY REMEDIATION v0.10.1 - ARTIFACT INVENTORY
+========================================================================
+
+GENERATED_AT              : 2026-08-21T00:53:51Z
+REPORTED_AT               : 2026-08-21T00:53:51Z
+PACKAGE_ROOT              : GDM_CONSUMPTION_BOUNDARY_REMEDIATION_v0.10.1
+MISSION                   : CLOUD-CODE-GDM-CONSUMPTION-BOUNDARY-V10_1-AUDIT-REMEDIATION-01
+ROLE                      : SCOPED CORRECTION BUILDER
+BASE_FAILED_CANDIDATE     : f8acc0da7cb59b28cbf691e622f4a9e776f8946d (preserved)
+STATUS                    : BUILDER_EVIDENCE_ONLY - INDEPENDENT_QA_REQUIRED
+
+COUNTS (measured separately; the ledger excludes only itself)
+------------------------------------------------------------------------
+ACTUAL_PACKAGE_FILE_COUNT : 29   (every file, ledger included)
+SHA_LEDGER_ENTRY_COUNT    : 28   (every file except the ledger)
+COMMIT_PATH_COUNT         : 29   (all package files are committed)
+
+v0.10 stated one number for all three and was wrong (findings F05/F28/F32);
+they are three different measurements and are reported as three numbers.
+
+DOCUMENTS
+------------------------------------------------------------------------
+  .gitignore
+  GDM_AUTHORITY_STATE_REPORT_v0.10.1.md
+  GDM_CONSUMPTION_BOUNDARY_CONTRACT_v0.10.1.md
+  GDM_IMMUTABILITY_REPORT_v0.10.1.md
+  GDM_V10_1_ARTIFACT_INVENTORY.txt
+  GDM_V10_1_AUTHORITY_BOUNDARY_CORRECTION_REPORT.md
+  GDM_V10_1_BLOCKER_REMEDIATION_MATRIX.md
+  GDM_V10_1_FINDING_DISPOSITION_LEDGER.md
+  GDM_V10_1_INFORMATION_REQUIRED_REGISTER.md
+  GDM_V10_1_MUTATION_EVIDENCE.md
+  GDM_V10_1_QA_HANDOFF.md
+  GDM_V10_1_SNAPSHOT_SCHEMA.md
+  GDM_V10_1_TEST_RESULTS.md
+
+IMPLEMENTATION (impl/)
+------------------------------------------------------------------------
+  impl/bundle_store_v101.py
+  impl/evidence_core_v101.py
+  impl/fixtures_v101.py
+  impl/lifecycle_v101.py
+  impl/owner_capability_v101.py
+  impl/parser_v101.py
+  impl/policy_v101.py
+  impl/run_tests_v101.py
+  impl/snapshot_v101.py
+  impl/v101_blocker_regression_cases.py
+  impl/v101_failure_regression_cases.py
+  impl/v101_red_team_cases.py
+  impl/witness_v101.py
+
+QA HARNESS (qa_harness/)
+------------------------------------------------------------------------
+  qa_harness/mutation_probe_v101.py
+
+CODEX INPUT (verbatim, byte-identical to source)
+------------------------------------------------------------------------
+  codex_inputs/CODEX_GDM_CONSUMPTION_BOUNDARY_V10_ARCHITECTURE_HANDOFF.md
+
+PYTHON LINE COUNTS
+------------------------------------------------------------------------
+  impl/bundle_store_v101.py                              366
+  impl/evidence_core_v101.py                             534
+  impl/fixtures_v101.py                                  107
+  impl/lifecycle_v101.py                                 160
+  impl/owner_capability_v101.py                          524
+  impl/parser_v101.py                                    182
+  impl/policy_v101.py                                    235
+  impl/run_tests_v101.py                                 455
+  impl/snapshot_v101.py                                  140
+  impl/v101_blocker_regression_cases.py                 1086
+  impl/v101_failure_regression_cases.py                  991
+  impl/v101_red_team_cases.py                            665
+  impl/witness_v101.py                                   258
+  qa_harness/mutation_probe_v101.py                      359
+  TOTAL                                                 6062
+
+EVIDENCE SUMMARY
+------------------------------------------------------------------------
+  PRESERVED_SUITE (CORE)             : 108/108
+  V04_FRESH_FAILURE_BAND             : 11/11
+  V05..V09 REGRESSION BANDS          : all green
+  V10_FAILURE_REGRESSION             : 28/28
+  V10_BUILDER_RED_TEAM               : 19/19
+  V101_BLOCKER_REGRESSION            : 28/28
+  FAIL / SKIP / ERROR                : 0 / 0 / 0
+  UNHANDLED_INPUT_CRASH              : 0 (493 independent boundary probes)
+  DETERMINISTIC_REPLAY               : PASS (3 clean-state runs)
+  MUTATION_EXECUTION_COUNT           : 35
+  MUTATION_ID_UNIQUE_COUNT           : 35
+  MUTATION_DUPLICATE_ID_COUNT        : 0
+  MUTATIONS_KILLED                   : 35
+  MUTATIONS_SURVIVED                 : 0
+  EQUIVALENT_MUTANTS                 : 4 (documented)
+
+AUDIT CLOSURE
+------------------------------------------------------------------------
+  TOTAL_FINDINGS                     : 37/37
+  BLOCKING_FINDINGS_MAPPED           : 8/8
+  BLOCKING_FINDINGS_REMEDIATED       : 8/8
+  SURVIVING_FINDINGS_FINAL           : 0
+  UNRESOLVED_FINDINGS_FINAL          : 0
+
+AUTHORITY STATE
+------------------------------------------------------------------------
+  LIVE_GDM_AUTHORITY_BINDING         : BLOCKED
+  ROOT_AUTHORITY_PROVENANCE_GAP      : YES
+  P4                                 : FROZEN
+  KEY_CUSTODY_MODEL                  : NOT_RATIFIED
+  ACCEPTANCE_REACHABLE               : NO (measured, not asserted)
+  UNRATIFIED_ACCEPTANCE_BYPASS       : 0
+  MODULE_REBINDING_ACCEPTANCE_BYPASS : 0
+  CALLER_CONTEXT_ACCEPTANCE_BYPASS   : 0
+
+NOT PERFORMED
+------------------------------------------------------------------------
+  push / merge / transport / external write : NONE
+  authority promotion / provenance closure  : NONE
+  P4 open / key custody ratification        : NONE
+  modification of v0.1 .. v0.10             : NONE
+
+SHA LEDGER: GDM_CONSUMPTION_BOUNDARY_REMEDIATION_SHA256SUMS_v0.10.1.txt
+            generated LAST, self-excluded
