@@ -1,0 +1,30 @@
+{
+  "SCHEMA": "GDM_V0_11_TRANSPORT_LEDGER/1",
+  "NOTE": "Fact classes are kept separate. A remote observation is not a local attempt count, and an authorization constraint is not telemetry. Source: Codex taxonomy Task 8.",
+  "FACTS": [
+    {
+      "FACT_CLASS": "REMOTE_SUCCESS_FACT",
+      "OBSERVED": "Remote branch head observed at 94b07a2a8a65a22378b71a1841a356b79fb68d7c",
+      "SOURCE": "GDM_CONSUMPTION_BOUNDARY_V0_10_1_FAILURE_TAXONOMY.md Task 8",
+      "IMPLIES_GDM_AUTHORITY": false
+    },
+    {
+      "FACT_CLASS": "REMOTE_BRANCH_CREATION_FACT",
+      "OBSERVED": "One remote branch creation event for gdm/consumption-boundary-remediation-v10-1",
+      "SOURCE": "GDM_CONSUMPTION_BOUNDARY_V0_10_1_FAILURE_TAXONOMY.md Task 8",
+      "IMPLIES_GDM_AUTHORITY": false
+    },
+    {
+      "FACT_CLASS": "EXTERNAL_WRITE_SCOPE",
+      "SCOPE": "QA_TRANSPORT_ONLY",
+      "OBSERVED": "One observed remote external write, scope QA_TRANSPORT_ONLY",
+      "SOURCE": "GDM_CONSUMPTION_BOUNDARY_V0_10_1_FAILURE_TAXONOMY.md Task 8",
+      "IMPLIES_GDM_AUTHORITY": false
+    }
+  ],
+  "LOCAL_ATTEMPT_LEDGER": "UNKNOWN",
+  "LOCAL_ATTEMPT_LEDGER_NOTE": "The complete local attempt log is not present in the transport artifact. UNKNOWN is the measured result, not a placeholder for zero. REMOTE_PUSH_LIMIT=1 and NO_RETRY_STOP_ON_FAILURE are authorization constraints and prove nothing about attempt history.",
+  "V0_11_EXTERNAL_WRITE_COUNT": 0,
+  "V0_11_EXTERNAL_WRITE_NOTE": "v0.11 performed no push, merge, transport, or external write of any kind. This package is local only.",
+  "TRANSPORT_EVIDENCE_IS_GDM_AUTHORITY": false
+}

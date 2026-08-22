@@ -1,0 +1,374 @@
+{
+  "BASELINE": {
+    "V011-A-01": true,
+    "V011-A-10": true,
+    "V011-A-11": true,
+    "V011-A-12": true,
+    "V011-A-13": true,
+    "V011-A-14": true,
+    "V011-A-16": true,
+    "V011-A-19": true,
+    "V011-E-02": true,
+    "V011-E-05": true,
+    "V011-E-07": true,
+    "V011-E-08": true,
+    "V011-E-09": true,
+    "V011-I-02": true,
+    "V011-I-04": true,
+    "V011-I-05": true,
+    "V011-I-08": true,
+    "V011-I-10": true,
+    "V011-T-01": true,
+    "V011-T-02": true,
+    "V011-T-04": true,
+    "V011-T-05": true,
+    "V011-T-07": true,
+    "V011-T-09": true,
+    "V011-X-01": true,
+    "V011-X-12": true,
+    "V011-X-13": true,
+    "V011-X-14": true,
+    "V011-X-18": true,
+    "V011-X-24": true,
+    "V011-X-25": true,
+    "V011-X-27": true
+  },
+  "BASELINE_CASE_COUNT": 32,
+  "FINDINGS": [],
+  "MUTATIONS": {
+    "M-V011-01": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-A-10"
+      ],
+      "KILL_CASES": [
+        "V011-A-10"
+      ]
+    },
+    "M-V011-02": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-A-11"
+      ],
+      "KILL_CASES": [
+        "V011-A-11"
+      ]
+    },
+    "M-V011-03": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-A-13"
+      ],
+      "KILL_CASES": [
+        "V011-A-13"
+      ]
+    },
+    "M-V011-04": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-T-07"
+      ],
+      "KILL_CASES": [
+        "V011-T-07"
+      ]
+    },
+    "M-V011-05": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-A-16"
+      ],
+      "KILL_CASES": [
+        "V011-A-16"
+      ]
+    },
+    "M-V011-06": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-X-01"
+      ],
+      "KILL_CASES": [
+        "V011-X-01"
+      ]
+    },
+    "M-V011-07": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-A-19"
+      ],
+      "KILL_CASES": [
+        "V011-A-01",
+        "V011-A-19"
+      ]
+    },
+    "M-V011-08": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-A-13"
+      ],
+      "KILL_CASES": [
+        "V011-A-13"
+      ]
+    },
+    "M-V011-09": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-A-14"
+      ],
+      "KILL_CASES": [
+        "V011-A-14"
+      ]
+    },
+    "M-V011-10": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-A-12"
+      ],
+      "KILL_CASES": [
+        "V011-A-12"
+      ]
+    },
+    "M-V011-11": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-A-12"
+      ],
+      "KILL_CASES": [
+        "V011-A-12"
+      ]
+    },
+    "M-V011-12": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-T-05"
+      ],
+      "KILL_CASES": [
+        "V011-T-05"
+      ]
+    },
+    "M-V011-13": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-T-05"
+      ],
+      "KILL_CASES": [
+        "V011-T-05"
+      ]
+    },
+    "M-V011-14": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-T-05"
+      ],
+      "KILL_CASES": [
+        "V011-T-05"
+      ]
+    },
+    "M-V011-15": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-T-01"
+      ],
+      "KILL_CASES": [
+        "V011-T-01"
+      ]
+    },
+    "M-V011-16": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-T-02"
+      ],
+      "KILL_CASES": [
+        "V011-T-02"
+      ]
+    },
+    "M-V011-17": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-T-04"
+      ],
+      "KILL_CASES": [
+        "V011-T-04"
+      ]
+    },
+    "M-V011-18": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-X-14"
+      ],
+      "KILL_CASES": [
+        "V011-X-14"
+      ]
+    },
+    "M-V011-19": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-X-12"
+      ],
+      "KILL_CASES": [
+        "V011-X-12"
+      ]
+    },
+    "M-V011-20": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-X-18"
+      ],
+      "KILL_CASES": [
+        "V011-X-18"
+      ]
+    },
+    "M-V011-21": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-X-13"
+      ],
+      "KILL_CASES": [
+        "V011-X-13"
+      ]
+    },
+    "M-V011-22": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-X-24"
+      ],
+      "KILL_CASES": [
+        "V011-X-24"
+      ]
+    },
+    "M-V011-23": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-A-10"
+      ],
+      "KILL_CASES": [
+        "V011-A-10"
+      ]
+    },
+    "M-V011-24": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-X-25"
+      ],
+      "KILL_CASES": [
+        "V011-X-25"
+      ]
+    },
+    "M-V011-25": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-X-27"
+      ],
+      "KILL_CASES": [
+        "V011-X-27"
+      ]
+    },
+    "M-V011-26": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-T-09"
+      ],
+      "KILL_CASES": [
+        "V011-T-09"
+      ]
+    },
+    "M-V011-27": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-I-02"
+      ],
+      "KILL_CASES": [
+        "V011-I-02"
+      ]
+    },
+    "M-V011-28": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-I-04"
+      ],
+      "KILL_CASES": [
+        "V011-I-04"
+      ]
+    },
+    "M-V011-29": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-I-05"
+      ],
+      "KILL_CASES": [
+        "V011-I-05"
+      ]
+    },
+    "M-V011-30": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-I-08"
+      ],
+      "KILL_CASES": [
+        "V011-I-08"
+      ]
+    },
+    "M-V011-31": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-I-10"
+      ],
+      "KILL_CASES": [
+        "V011-I-10"
+      ]
+    },
+    "M-V011-32": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-E-02"
+      ],
+      "KILL_CASES": [
+        "V011-E-02"
+      ]
+    },
+    "M-V011-33": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-E-02"
+      ],
+      "KILL_CASES": [
+        "V011-E-02"
+      ]
+    },
+    "M-V011-34": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-E-05"
+      ],
+      "KILL_CASES": [
+        "V011-E-05"
+      ]
+    },
+    "M-V011-35": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-E-07"
+      ],
+      "KILL_CASES": [
+        "V011-E-07"
+      ]
+    },
+    "M-V011-36": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-E-08"
+      ],
+      "KILL_CASES": [
+        "V011-E-08"
+      ]
+    },
+    "M-V011-37": {
+      "KILLED": true,
+      "KILLED_BY": [
+        "V011-E-09"
+      ],
+      "KILL_CASES": [
+        "V011-E-09"
+      ]
+    }
+  }
+}

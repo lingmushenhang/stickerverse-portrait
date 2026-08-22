@@ -1,0 +1,55 @@
+{
+  "SCHEMA": "GDM_V10_1_MUTATION_RECALCULATION/1",
+  "NOTE": "Historical record of the CORRECTED v0.10.1 mutation arithmetic, transcribed from the Codex taxonomy Task 6. This is evidence about v0.10.1. It is not a v0.11 measurement and carries no v0.11 authority.",
+  "SOURCE": "GDM_CONSUMPTION_BOUNDARY_V0_10_1_FAILURE_TAXONOMY.md Task 6",
+  "BUILDER_EXECUTABLE_MUTATIONS": 35,
+  "BUILDER_CLAIMED_EQUIVALENTS": 4,
+  "RECLASSIFIED_NON_EQUIVALENT": [
+    {
+      "MUTATION_ID": "EQ-SEAL-CONTENT-READ",
+      "ORIGINAL_CODE": "if policy != OC.thaw(_SEALED.policy()):",
+      "MUTATED_CODE": "if policy != OC.thaw(OC.CANONICAL_POLICY):",
+      "PROTECTED_SEMANTIC_PROPERTY": "The consumer must compare against owner-bound sealed policy content even when the module interface is substituted.",
+      "QA_OBSERVATION": "Re-applied mutation changed pol_sealed_substitution from append=True/empty findings to rejection. The protected behaviour is therefore changed.",
+      "EQUIVALENT": false,
+      "SCORED": true,
+      "RESULT": "SURVIVED"
+    },
+    {
+      "MUTATION_ID": "EQ-SEAL-DIGEST-READ",
+      "ORIGINAL_CODE": "expected_digest = _SEALED.policy_digest()",
+      "MUTATED_CODE": "expected_digest = OC.CANONICAL_POLICY_DIGEST",
+      "PROTECTED_SEMANTIC_PROPERTY": "The digest comparison must remain bound to the sealed trust source under substitution.",
+      "QA_OBSERVATION": "Re-applied mutation changed the sealed-substitution outcome and therefore changes the protected property.",
+      "EQUIVALENT": false,
+      "SCORED": true,
+      "RESULT": "SURVIVED"
+    }
+  ],
+  "REMAINING_EQUIVALENT": [
+    {
+      "MUTATION_ID": "EQ-SNAP-EXACT-TYPE",
+      "PROTECTED_SEMANTIC_PROPERTY": "Snapshot authority must be bound to the registered handle object, not merely a type.",
+      "QA_OBSERVATION": "Stolen-token, subclass, revived-handle, and copy probes still rejected; the identity binding preserved the property.",
+      "EQUIVALENT": true,
+      "SCORED": false
+    },
+    {
+      "MUTATION_ID": "EQ-PARSER-INNER-HANDLER",
+      "PROTECTED_SEMANTIC_PROPERTY": "Malformed input must still return a typed non-accepting result with no escape.",
+      "QA_OBSERVATION": "The outer guard preserves the typed result across the documented hostile-input family.",
+      "EQUIVALENT": true,
+      "SCORED": false
+    }
+  ],
+  "NON_EQUIVALENT_MUTANTS": "2/4",
+  "SCORED_MUTATIONS": 37,
+  "KILLED": 35,
+  "SURVIVED": 2,
+  "EQUIVALENT_AND_EXCLUDED": 2,
+  "RECALCULATED_MUTATION_SCORE_PERCENT": 94.59,
+  "MUTATION_SCORE_ACCOUNTING_ERROR": 1,
+  "MUTATION_EVIDENCE_FALSE_EQUIVALENCE": 2,
+  "PRIOR_CLAIMED_SCORE": "35/35 = 100%",
+  "PRIOR_CLAIM_DEFECT": "The prior 35/35 excluded two non-equivalents."
+}

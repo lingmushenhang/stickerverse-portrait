@@ -1,0 +1,476 @@
+{
+  "BASELINE_CASE_COUNT": null,
+  "EQUIVALENT_MUTATIONS": [
+    {
+      "BODY_DIGEST": "9a024fdd2ec5035a7d308250fe8b4de7e2599f16b2854255b19a30fa57caee3f",
+      "EXCLUSION_REASON": "For an exact `int`, repr() and str() are the same function and emit identical bytes, so the encoder's output is unchanged for every input the branch can receive. The branch is guarded by `_is_exact(node, int)`, so no subclass with a differing __str__ can reach it.",
+      "FILE": "impl/parser_v011.py",
+      "FIND": "            chunks.append(\"i\" + repr(node))",
+      "MUTATION_ID": "EQ-V011-INT-REPR",
+      "PROTECTED_SEMANTIC_PROPERTY": "The canonical encoding of an exact int is deterministic and injective.",
+      "REAPPLICATION_CHANGED_PROTECTED_BEHAVIOUR": false,
+      "REAPPLICATION_RECORD": "Re-applied to a fresh package copy and executed against the authority, totality and transaction suites: byte-identical encoder output and no case changed outcome. The equivalence argument is structural (identical emitted bytes), not merely 'the tests still pass'.",
+      "REPLACE": "            chunks.append(\"i\" + str(node))"
+    },
+    {
+      "BODY_DIGEST": "451588e4b6392fda5347c02b230d2f586bf1c8a72066f3a30e8fcdd5c6882359",
+      "EXCLUSION_REASON": "`str(n)` and `'%d' % n` produce identical ASCII for every non-negative int, and len() cannot return anything else, so the digest input is byte-identical for every reachable value.",
+      "FILE": "impl/bundle_store_v011.py",
+      "FIND": "        hasher.update(str(len(payload)).encode(\"ascii\"))",
+      "MUTATION_ID": "EQ-V011-LEN-FORMAT",
+      "PROTECTED_SEMANTIC_PROPERTY": "The bundle digest commits to each file's exact length as well as its bytes.",
+      "REAPPLICATION_CHANGED_PROTECTED_BEHAVIOUR": false,
+      "REAPPLICATION_RECORD": "Re-applied to a fresh package copy and executed against the transaction suite: identical bundle digests and no case changed outcome. The equivalence argument is structural.",
+      "REPLACE": "        hasher.update((\"%d\" % len(payload)).encode(\"ascii\"))"
+    }
+  ],
+  "NOTE": "Thirty-seven scored mutations, one per protected semantic property. Each declares the regression cases that must fail when it is applied.",
+  "SCHEMA": "GDM_V0_11_MUTATION_MANIFEST/1",
+  "SCORED_MUTATIONS": [
+    {
+      "BODY_DIGEST": "00229136b615260993a58bc139ac2e69013c997bb252235f29045829062459d9",
+      "FILE": "trust_root/trust_root_daemon_v011.py",
+      "FIND": "    return \"refs/heads/\" + branch",
+      "KILL_CASES": [
+        "V011-A-10"
+      ],
+      "MUTATION_ID": "M-V011-01",
+      "PROTECTED_SEMANTIC_PROPERTY": "The canonical ref is derived by the trust root's frozen rule.",
+      "REPLACE": "    return \"refs/tags/\" + branch",
+      "ROOT_CAUSE_ID": "RC-02"
+    },
+    {
+      "BODY_DIGEST": "118f9a62ad4e7d77cbf84525d10c0b58fbf24471e28e02089560c5ff72b27edb",
+      "FILE": "trust_root/trust_root_daemon_v011.py",
+      "FIND": "    if branch.startswith(\"refs/\"):\n        return None",
+      "KILL_CASES": [
+        "V011-A-11"
+      ],
+      "MUTATION_ID": "M-V011-02",
+      "PROTECTED_SEMANTIC_PROPERTY": "A pre-qualified ref is never accepted as a branch name.",
+      "REPLACE": "    if branch.startswith(\"refs/never-matches-this\"):\n        return None",
+      "ROOT_CAUSE_ID": "RC-02"
+    },
+    {
+      "BODY_DIGEST": "d74ef20637ac0a4147d8556c31c7994a42658723a5fa035b57a6f7c6bac069e9",
+      "FILE": "trust_root/trust_root_daemon_v011.py",
+      "FIND": "        if request[\"LEDGER_EPOCH\"] != current:",
+      "KILL_CASES": [
+        "V011-A-13"
+      ],
+      "MUTATION_ID": "M-V011-03",
+      "PROTECTED_SEMANTIC_PROPERTY": "A decision is issued only for the trust root's current epoch.",
+      "REPLACE": "        if request[\"LEDGER_EPOCH\"] != request[\"LEDGER_EPOCH\"]:",
+      "ROOT_CAUSE_ID": "RC-01"
+    },
+    {
+      "BODY_DIGEST": "f7a0a11be39fde1a94501f1aa93965f0a6b23dede1729864fe71cc9d0fa5231a",
+      "FILE": "trust_root/trust_root_daemon_v011.py",
+      "FIND": "                return {\"OK\": False, \"FINDINGS\": [UNKNOWN_OP], \"RESULT\": None}",
+      "KILL_CASES": [
+        "V011-T-07"
+      ],
+      "MUTATION_ID": "M-V011-04",
+      "PROTECTED_SEMANTIC_PROPERTY": "An unknown operation is a typed refusal, never a success.",
+      "REPLACE": "                return {\"OK\": True, \"FINDINGS\": [], \"RESULT\": {}}",
+      "ROOT_CAUSE_ID": "RC-03"
+    },
+    {
+      "BODY_DIGEST": "e79f64c4e396db25e5fce555d47db002d5d7f33150a7d8a67494f837ef860aec",
+      "FILE": "trust_root/trust_root_daemon_v011.py",
+      "FIND": "        if record[\"STATE\"] == \"COMMITTED\":\n            return False, [\"WITNESS_COMMIT_IRREVERSIBLE\"], None",
+      "KILL_CASES": [
+        "V011-A-16"
+      ],
+      "MUTATION_ID": "M-V011-05",
+      "PROTECTED_SEMANTIC_PROPERTY": "A committed witness head can never be aborted.",
+      "REPLACE": "        if record[\"STATE\"] == \"NEVER_MATCHES\":\n            return False, [\"WITNESS_COMMIT_IRREVERSIBLE\"], None",
+      "ROOT_CAUSE_ID": "RC-04"
+    },
+    {
+      "BODY_DIGEST": "9c03325b42e218fbed1f0168b6a9d2140f7c43fb8f4b7a31274e39b475d01890",
+      "FILE": "trust_root/trust_root_daemon_v011.py",
+      "FIND": "        self._state.store_head(body[\"LEDGER_ID\"], body[\"LEDGER_EPOCH\"], head)",
+      "KILL_CASES": [
+        "V011-X-01"
+      ],
+      "MUTATION_ID": "M-V011-06",
+      "PROTECTED_SEMANTIC_PROPERTY": "A witness head is durable before the response leaves the trust root.",
+      "REPLACE": "        pass",
+      "ROOT_CAUSE_ID": "RC-04"
+    },
+    {
+      "BODY_DIGEST": "099fb35093decd294aa1d7d29490f1a4f112d78f2d9365080aeb8e5b94a7536b",
+      "FILE": "trust_root/trust_root_state_v011.py",
+      "FIND": "        return CUSTODY_NOT_RATIFIED\n\n    def custody_record_tampered(self):",
+      "KILL_CASES": [
+        "V011-A-01",
+        "V011-A-19"
+      ],
+      "MUTATION_ID": "M-V011-07",
+      "PROTECTED_SEMANTIC_PROPERTY": "The custody verdict is a constant, never RATIFIED in v0.11.",
+      "REPLACE": "        return \"RATIFIED\"\n\n    def custody_record_tampered(self):",
+      "ROOT_CAUSE_ID": "RC-01"
+    },
+    {
+      "BODY_DIGEST": "a7f504dc8cc483dcad2bbf5c4fb6993ee4b3534797ee8aba8a8f26ba523ded8f",
+      "FILE": "trust_root/trust_root_state_v011.py",
+      "FIND": "        if record.get(\"LEDGER_EPOCH\") != self.epoch():",
+      "KILL_CASES": [
+        "V011-A-13"
+      ],
+      "MUTATION_ID": "M-V011-08",
+      "PROTECTED_SEMANTIC_PROPERTY": "A decision cannot be spent outside the trust root's current epoch.",
+      "REPLACE": "        if False:",
+      "ROOT_CAUSE_ID": "RC-01"
+    },
+    {
+      "BODY_DIGEST": "76483a00c1e531f039c486c318fe185daab3be64f4c4dbd9d7a36111755b018d",
+      "FILE": "trust_root/trust_root_state_v011.py",
+      "FIND": "        if record.get(\"SPEND_STATE\") == SPEND_SPENT:",
+      "KILL_CASES": [
+        "V011-A-14"
+      ],
+      "MUTATION_ID": "M-V011-09",
+      "PROTECTED_SEMANTIC_PROPERTY": "A decision spends exactly once.",
+      "REPLACE": "        if False:",
+      "ROOT_CAUSE_ID": "RC-01"
+    },
+    {
+      "BODY_DIGEST": "3ea9ca9838d23390f7d3927ba1b8ac15b4573a0c8e76f1734f9235f119a11efc",
+      "FILE": "shared/ed25519_verify_v011.py",
+      "FIND": "        return point_equal(sb, rha)",
+      "KILL_CASES": [
+        "V011-A-12"
+      ],
+      "MUTATION_ID": "M-V011-10",
+      "PROTECTED_SEMANTIC_PROPERTY": "A signature over edited content does not verify.",
+      "REPLACE": "        return True",
+      "ROOT_CAUSE_ID": "RC-01"
+    },
+    {
+      "BODY_DIGEST": "0a05428491e8820978c248f3da81917bfca86ede2139ab8eafe8d0be2badddd4",
+      "FILE": "shared/ed25519_verify_v011.py",
+      "FIND": "        if type(signature) is not bytes or len(signature) != 64:\n            return False",
+      "KILL_CASES": [
+        "V011-A-12"
+      ],
+      "MUTATION_ID": "M-V011-11",
+      "PROTECTED_SEMANTIC_PROPERTY": "A malformed signature is refused before any curve arithmetic.",
+      "REPLACE": "        if False:\n            return False",
+      "ROOT_CAUSE_ID": "RC-03"
+    },
+    {
+      "BODY_DIGEST": "a9f85f1db15524f0f70ca1bcd93b2f06dafbc48517d239a6eeb6a9bdbfb388e2",
+      "FILE": "shared/ipc_frame_v011.py",
+      "FIND": "        if length > MAX_FRAME_BYTES:\n            # Do NOT read the body",
+      "KILL_CASES": [
+        "V011-T-05"
+      ],
+      "MUTATION_ID": "M-V011-12",
+      "PROTECTED_SEMANTIC_PROPERTY": "An oversize frame declaration is refused before allocation.",
+      "REPLACE": "        if False:\n            # Do NOT read the body",
+      "ROOT_CAUSE_ID": "RC-03"
+    },
+    {
+      "BODY_DIGEST": "dc6510348f4aeb585dd6ae03967fbb38a62f83982561fa0039978ea8e9f6703f",
+      "FILE": "shared/ipc_frame_v011.py",
+      "FIND": "        if length == 0:\n            return None, [FRAME_EMPTY]",
+      "KILL_CASES": [
+        "V011-T-05"
+      ],
+      "MUTATION_ID": "M-V011-13",
+      "PROTECTED_SEMANTIC_PROPERTY": "A zero-length frame is a typed refusal.",
+      "REPLACE": "        if False:\n            return None, [FRAME_EMPTY]",
+      "ROOT_CAUSE_ID": "RC-03"
+    },
+    {
+      "BODY_DIGEST": "bf605038269f17b5fd231f4f7dadcc31149b8e75d44d358cca3fdd0f103fe4de",
+      "FILE": "shared/ipc_frame_v011.py",
+      "FIND": "            obj = json.loads(text, parse_constant=_reject_constant)",
+      "KILL_CASES": [
+        "V011-T-05"
+      ],
+      "MUTATION_ID": "M-V011-14",
+      "PROTECTED_SEMANTIC_PROPERTY": "JSON constants NaN/Infinity are refused, not silently accepted.",
+      "REPLACE": "            obj = json.loads(text)",
+      "ROOT_CAUSE_ID": "RC-03"
+    },
+    {
+      "BODY_DIGEST": "49f8be3f38b4d257e6271af00b0a08253002f71a01ca854239b39085800dd54d",
+      "FILE": "impl/parser_v011.py",
+      "FIND": "    if not _is_exact(envelope, dict):\n        return None, [INPUT_TYPE_REJECTED + \":\" + type(envelope).__name__]",
+      "KILL_CASES": [
+        "V011-T-01"
+      ],
+      "MUTATION_ID": "M-V011-15",
+      "PROTECTED_SEMANTIC_PROPERTY": "event_digest refuses a dict SUBCLASS without invoking its protocol.",
+      "REPLACE": "    if not isinstance(envelope, dict):\n        return None, [INPUT_TYPE_REJECTED + \":\" + type(envelope).__name__]",
+      "ROOT_CAUSE_ID": "RC-03"
+    },
+    {
+      "BODY_DIGEST": "78c21e14900c0df7ffa5d60a0e8a1418693ab761b2a304098a9089a65bce9469",
+      "FILE": "impl/parser_v011.py",
+      "FIND": "        if _is_exact(node, dict):\n            keys = []",
+      "KILL_CASES": [
+        "V011-T-02"
+      ],
+      "MUTATION_ID": "M-V011-16",
+      "PROTECTED_SEMANTIC_PROPERTY": "Nested hostile containers are refused by exact type, not isinstance.",
+      "REPLACE": "        if isinstance(node, dict):\n            keys = []",
+      "ROOT_CAUSE_ID": "RC-03"
+    },
+    {
+      "BODY_DIGEST": "051224ba5c481c6868543ab98630faf3351260e0f58f8fcdc1d7d84397835e93",
+      "FILE": "impl/parser_v011.py",
+      "FIND": "            if node != node or node in (float(\"inf\"), float(\"-inf\")):",
+      "KILL_CASES": [
+        "V011-T-04"
+      ],
+      "MUTATION_ID": "M-V011-17",
+      "PROTECTED_SEMANTIC_PROPERTY": "NaN and Infinity are refused by the canonical encoder.",
+      "REPLACE": "            if False:",
+      "ROOT_CAUSE_ID": "RC-03"
+    },
+    {
+      "BODY_DIGEST": "c6ac19dae26d3d7f1cab1d2d346fcb40b7af75b1e7d3949313bfbaedfcc391e9",
+      "FILE": "impl/txn_journal_v011.py",
+      "FIND": "    WITNESS_COMMITTED: (PROMOTED, QUARANTINED, RECONCILIATION_REQUIRED),",
+      "KILL_CASES": [
+        "V011-X-14"
+      ],
+      "MUTATION_ID": "M-V011-18",
+      "PROTECTED_SEMANTIC_PROPERTY": "There is no journal edge from WITNESS_COMMITTED back to ROLLED_BACK.",
+      "REPLACE": "    WITNESS_COMMITTED: (PROMOTED, QUARANTINED, RECONCILIATION_REQUIRED,\n                       ROLLED_BACK),",
+      "ROOT_CAUSE_ID": "RC-04"
+    },
+    {
+      "BODY_DIGEST": "1217ec99d6c9978c6902a6d94213100543c992d6089b852662159bf886fbdfe0",
+      "FILE": "impl/txn_journal_v011.py",
+      "FIND": "    return ORDER.index(state) >= ORDER.index(IRREVERSIBLE_FROM)",
+      "KILL_CASES": [
+        "V011-X-12"
+      ],
+      "MUTATION_ID": "M-V011-19",
+      "PROTECTED_SEMANTIC_PROPERTY": "States at or after the witness commit are recognised as irreversible.",
+      "REPLACE": "    return False",
+      "ROOT_CAUSE_ID": "RC-04"
+    },
+    {
+      "BODY_DIGEST": "5bd6a8bc03585f09da81ff42738c93cd6e701d6263567cd78510453d95ec18c7",
+      "FILE": "impl/txn_journal_v011.py",
+      "FIND": "        return sorted(txn for txn, state in latest.items()\n                      if state not in TERMINAL)",
+      "KILL_CASES": [
+        "V011-X-18"
+      ],
+      "MUTATION_ID": "M-V011-20",
+      "PROTECTED_SEMANTIC_PROPERTY": "Unfinished transactions are visible to restart reconciliation.",
+      "REPLACE": "        return []",
+      "ROOT_CAUSE_ID": "RC-04"
+    },
+    {
+      "BODY_DIGEST": "2b855f3dffe0fff297d2bf77b10dd9ee80b30d2afabf496aad65a595efeb6953",
+      "FILE": "impl/bundle_store_v011.py",
+      "FIND": "        files = self.committed_files(version)\n        if files is None:\n            return None\n        return bundle_digest_of(files)",
+      "KILL_CASES": [
+        "V011-X-13"
+      ],
+      "MUTATION_ID": "M-V011-21",
+      "PROTECTED_SEMANTIC_PROPERTY": "The bundle digest is recomputed from actual bytes, never from the pointer.",
+      "REPLACE": "        record = self.active()\n        if record is not None \\\n                and record.get(\"ACTIVE_VERSION\") == version:\n            return record.get(\"BUNDLE_DIGEST\")\n        files = self.committed_files(version)\n        if files is None:\n            return None\n        return bundle_digest_of(files)",
+      "ROOT_CAUSE_ID": "RC-04"
+    },
+    {
+      "BODY_DIGEST": "5adb28f03148f4c5d644be40002940dd0a80d7ee2cb91bb54e0acd908d18c63d",
+      "FILE": "impl/bundle_store_v011.py",
+      "FIND": "            return {\"PREPARED_RECORD\": \"UNREADABLE\"}",
+      "KILL_CASES": [
+        "V011-X-24"
+      ],
+      "MUTATION_ID": "M-V011-22",
+      "PROTECTED_SEMANTIC_PROPERTY": "An UNREADABLE prepare record is not the same as an absent one.",
+      "REPLACE": "            return None",
+      "ROOT_CAUSE_ID": "RC-04"
+    },
+    {
+      "BODY_DIGEST": "a638ac9a9c9343428867624da0cc506083b144ce3302d01944d6aaa864981fba",
+      "FILE": "impl/evidence_writer_v011.py",
+      "FIND": "                \"CANONICAL_REF\": decision[\"CANONICAL_REF\"],\n                \"ROOT_KEY_ID\": decision[\"ROOT_KEY_ID\"],",
+      "KILL_CASES": [
+        "V011-A-10"
+      ],
+      "MUTATION_ID": "M-V011-23",
+      "PROTECTED_SEMANTIC_PROPERTY": "The committed ref comes from the signed decision, not the payload.",
+      "REPLACE": "                \"CANONICAL_REF\": payload.get(\"REMOTE_REF\")\n                if type(payload) is dict else None,\n                \"ROOT_KEY_ID\": decision[\"ROOT_KEY_ID\"],",
+      "ROOT_CAUSE_ID": "RC-02"
+    },
+    {
+      "BODY_DIGEST": "a953582f70c3da85a5bf696c502a46b3249565aa853889e7422d1b0dc45eac23",
+      "FILE": "impl/evidence_writer_v011.py",
+      "FIND": "        if self.quarantine_record() is not None:\n            return False, [CONSUMPTION_STOPPED, QUARANTINED]",
+      "KILL_CASES": [
+        "V011-X-25"
+      ],
+      "MUTATION_ID": "M-V011-24",
+      "PROTECTED_SEMANTIC_PROPERTY": "A durable quarantine record stops consumption.",
+      "REPLACE": "        if False:\n            return False, [CONSUMPTION_STOPPED, QUARANTINED]",
+      "ROOT_CAUSE_ID": "RC-04"
+    },
+    {
+      "BODY_DIGEST": "576d10f20883b831ad350bfcfda07a8e1aee6269cb851b4f5ffc0fed3ba82414",
+      "FILE": "impl/evidence_writer_v011.py",
+      "FIND": "                if existing[\"EVENT_ID\"] == event_id:",
+      "KILL_CASES": [
+        "V011-X-27"
+      ],
+      "MUTATION_ID": "M-V011-25",
+      "PROTECTED_SEMANTIC_PROPERTY": "A duplicate event id is refused.",
+      "REPLACE": "                if False:",
+      "ROOT_CAUSE_ID": "RC-04"
+    },
+    {
+      "BODY_DIGEST": "7f3c9b87c321d03a0728a970ba4d915a5f11fc45bf692f70483b6f4d80dd332c",
+      "FILE": "impl/evidence_writer_v011.py",
+      "FIND": "                if type(value) is not str or not value:\n                    return self._rollback(\n                        txn_id, prior, version,\n                        [EVENT_ENVELOPE_INVALID + \":\" + name])",
+      "KILL_CASES": [
+        "V011-T-09"
+      ],
+      "MUTATION_ID": "M-V011-26",
+      "PROTECTED_SEMANTIC_PROPERTY": "Envelope identifiers must be exact non-empty strings.",
+      "REPLACE": "                if False:\n                    return self._rollback(\n                        txn_id, prior, version,\n                        [EVENT_ENVELOPE_INVALID + \":\" + name])",
+      "ROOT_CAUSE_ID": "RC-03"
+    },
+    {
+      "BODY_DIGEST": "2e1488b80f2f25491bcb9379dfd730b4ffc752a30ff9795bf67c906d57958d8f",
+      "FILE": "impl/package_integrity_v011.py",
+      "FIND": "        if remainder in raw_paths:",
+      "KILL_CASES": [
+        "V011-I-02"
+      ],
+      "MUTATION_ID": "M-V011-27",
+      "PROTECTED_SEMANTIC_PROPERTY": "A duplicate raw ledger path is rejected.",
+      "REPLACE": "        if False:",
+      "ROOT_CAUSE_ID": "RC-05"
+    },
+    {
+      "BODY_DIGEST": "9b3b4a23ff5e5cd6cb601a4e01927b425a3f9541e341e4b0771bb0a39f51a648",
+      "FILE": "impl/package_integrity_v011.py",
+      "FIND": "        if key in normalized_keys:",
+      "KILL_CASES": [
+        "V011-I-04"
+      ],
+      "MUTATION_ID": "M-V011-28",
+      "PROTECTED_SEMANTIC_PROPERTY": "Two raw paths sharing one normalized key are rejected.",
+      "REPLACE": "        if False:",
+      "ROOT_CAUSE_ID": "RC-05"
+    },
+    {
+      "BODY_DIGEST": "a064dd836bce1cd2917d949b5331959160b44554af62cefa6f5a28c06174c0ba",
+      "FILE": "impl/package_integrity_v011.py",
+      "FIND": "        subdirs.sort()",
+      "KILL_CASES": [
+        "V011-I-05"
+      ],
+      "MUTATION_ID": "M-V011-29",
+      "PROTECTED_SEMANTIC_PROPERTY": "Runtime scratch is inventoried, never skipped during the walk.",
+      "REPLACE": "        subdirs[:] = sorted(d for d in subdirs if d != \"__pycache__\")",
+      "ROOT_CAUSE_ID": "RC-05"
+    },
+    {
+      "BODY_DIGEST": "e1474159c3ff2b6b79e67c22e0c3ce2d18a275842b60080c8bf62240d1020e3a",
+      "FILE": "impl/package_integrity_v011.py",
+      "FIND": "            report[\"SELF_INCLUSION\"] = True",
+      "KILL_CASES": [
+        "V011-I-08"
+      ],
+      "MUTATION_ID": "M-V011-30",
+      "PROTECTED_SEMANTIC_PROPERTY": "Ledger self-inclusion is a hard error.",
+      "REPLACE": "            report[\"SELF_INCLUSION\"] = False",
+      "ROOT_CAUSE_ID": "RC-05"
+    },
+    {
+      "BODY_DIGEST": "a73adbeab43edbacc1f60ebd675c730ac53767928fb4ffb9d2717e9dcb1a2cf7",
+      "FILE": "impl/package_integrity_v011.py",
+      "FIND": "        if actual_digest != entry[\"DIGEST\"]:",
+      "KILL_CASES": [
+        "V011-I-10"
+      ],
+      "MUTATION_ID": "M-V011-31",
+      "PROTECTED_SEMANTIC_PROPERTY": "Every digest is recompared against the actual bytes.",
+      "REPLACE": "        if False:",
+      "ROOT_CAUSE_ID": "RC-05"
+    },
+    {
+      "BODY_DIGEST": "30d0ba2aab091585704275fe8b07e8c05a0982222d4b5a88430ab14d5079c493",
+      "FILE": "impl/disposition_ledger_v011.py",
+      "FIND": "        if row.get(\"CLAIM_DIGEST\") != claim_digest(str(row.get(\"ORIGINAL_CLAIM\"))):",
+      "KILL_CASES": [
+        "V011-E-02"
+      ],
+      "MUTATION_ID": "M-V011-32",
+      "PROTECTED_SEMANTIC_PROPERTY": "A row's claim digest must match its claim text.",
+      "REPLACE": "        if False:",
+      "ROOT_CAUSE_ID": "RC-06"
+    },
+    {
+      "BODY_DIGEST": "ddc17aa6937c4f9e7178a2d49598b312d60108a2acf49d33d39b4b56af397ec0",
+      "FILE": "impl/disposition_ledger_v011.py",
+      "FIND": "    cycle = _cycle_in(graph)",
+      "KILL_CASES": [
+        "V011-E-02"
+      ],
+      "MUTATION_ID": "M-V011-33",
+      "PROTECTED_SEMANTIC_PROPERTY": "A causal cycle in root-cause references is rejected.",
+      "REPLACE": "    cycle = None",
+      "ROOT_CAUSE_ID": "RC-06"
+    },
+    {
+      "BODY_DIGEST": "c60f58d53779521892cfd32a48c6c5ce5310e8bc0626e851f42a732206e78b0a",
+      "FILE": "impl/mutation_accounting_v011.py",
+      "FIND": "            if digest in seen_bodies:",
+      "KILL_CASES": [
+        "V011-E-05"
+      ],
+      "MUTATION_ID": "M-V011-34",
+      "PROTECTED_SEMANTIC_PROPERTY": "Two byte-identical mutations are one mutation.",
+      "REPLACE": "            if False:",
+      "ROOT_CAUSE_ID": "RC-06"
+    },
+    {
+      "BODY_DIGEST": "9826e7c0e780b157fbaf1f82cabb656d93cc60a1fcf594a1134f85f5184e85e9",
+      "FILE": "impl/mutation_accounting_v011.py",
+      "FIND": "        report[\"MUTATION_SCORE\"] = round(\n            100.0 * report[\"KILLED_COUNT\"] / report[\"SCORED_COUNT\"], 2)",
+      "KILL_CASES": [
+        "V011-E-07"
+      ],
+      "MUTATION_ID": "M-V011-35",
+      "PROTECTED_SEMANTIC_PROPERTY": "The mutation score is computed from populations, not carried.",
+      "REPLACE": "        report[\"MUTATION_SCORE\"] = 100.0",
+      "ROOT_CAUSE_ID": "RC-06"
+    },
+    {
+      "BODY_DIGEST": "ff142b302e1503c08aa8e8ece11fe49bab7012b7137ded0509417641ac43df3b",
+      "FILE": "impl/transport_ledger_v011.py",
+      "FIND": "        report[\"TRANSPORT_LOCAL_FAILED_ATTEMPT_COUNT\"] = UNKNOWN\n        report[\"TRANSPORT_LOCAL_ATTEMPT_EVIDENCE\"] = UNKNOWN",
+      "KILL_CASES": [
+        "V011-E-08"
+      ],
+      "MUTATION_ID": "M-V011-36",
+      "PROTECTED_SEMANTIC_PROPERTY": "An absent local attempt ledger yields UNKNOWN, never zero.",
+      "REPLACE": "        report[\"TRANSPORT_LOCAL_FAILED_ATTEMPT_COUNT\"] = 0\n        report[\"TRANSPORT_LOCAL_ATTEMPT_EVIDENCE\"] = UNKNOWN",
+      "ROOT_CAUSE_ID": "RC-06"
+    },
+    {
+      "BODY_DIGEST": "baf60dda9965b72a0cf23226b402b2d869b79be94539292b790bb32f82c384ae",
+      "FILE": "impl/transport_ledger_v011.py",
+      "FIND": "    return None, UNKNOWN_COERCED_TO_ZERO",
+      "KILL_CASES": [
+        "V011-E-09"
+      ],
+      "MUTATION_ID": "M-V011-37",
+      "PROTECTED_SEMANTIC_PROPERTY": "The UNKNOWN-to-zero coercion is refused, not implemented.",
+      "REPLACE": "    return 0, None",
+      "ROOT_CAUSE_ID": "RC-06"
+    }
+  ]
+}
