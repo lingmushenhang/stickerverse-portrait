@@ -1,0 +1,138 @@
+GDM GUI EXECUTION ADAPTER v0.1 - ARTIFACT INVENTORY
+========================================================================
+
+GENERATED_AT               : 2026-08-22T14:37:29Z
+REPORTED_AT                : 2026-08-22T14:37:29Z
+PACKAGE_ROOT               : GDM_GUI_EXECUTION_ADAPTER_v0.1
+MISSION                    : CLOUD-CODE-GDM-GUI-EXECUTION-ADAPTER-V01-SHADOW-IMPLEMENTATION-01
+CLOSURE_MISSION            : CLOUD-CODE-GDM-GUI-EXECUTION-ADAPTER-V01-SHADOW-CLOSURE-01
+ROLE                       : BUILDER
+EXECUTION_MODE             : SHADOW_ONLY
+STATUS                     : BUILDER_EVIDENCE_ONLY - INDEPENDENT_QA_REQUIRED
+
+COUNTS (three separate measurements; the ledger excludes only itself)
+------------------------------------------------------------------------
+ACTUAL_PACKAGE_FILE_COUNT  : 26   (every file, ledger included)
+SHA_LEDGER_ENTRY_COUNT     : 25   (every file except the ledger)
+COMMIT_PATH_COUNT          : 26   (if committed under a separate authorization)
+
+DOCUMENTS
+------------------------------------------------------------------------
+  .gitignore
+  GUI_ACTION_STATE_MACHINE_v0.1.md
+  GUI_ADAPTER_ARTIFACT_INVENTORY_v0.1.txt
+  GUI_ADAPTER_CONTRACT_v0.1.md
+  GUI_ADAPTER_QA_HANDOFF_v0.1.md
+  GUI_APPROVAL_TOKEN_MODEL_v0.1.md
+  GUI_EVIDENCE_SCHEMA_v0.1.md
+  GUI_MUTATION_EVIDENCE_v0.1.md
+  GUI_TEST_RESULTS_v0.1.md
+
+IMPLEMENTATION (impl/)
+------------------------------------------------------------------------
+  impl/browser_adapter_shadow_v01.py
+  impl/computer_adapter_shadow_v01.py
+  impl/execution_dispatch_v01.py
+  impl/fixtures_v01.py
+  impl/gui_action_v01.py
+  impl/gui_approval_v01.py
+  impl/gui_capability_v01.py
+  impl/gui_evidence_v01.py
+  impl/gui_identity_v01.py
+  impl/gui_state_machine_v01.py
+  impl/parser_v01.py
+  impl/run_tests_v01.py
+  impl/v01_isolation_cases.py
+  impl/v01_red_team_cases.py
+  impl/v01_rule_conformance_cases.py
+
+QA HARNESS (qa_harness/)
+------------------------------------------------------------------------
+  qa_harness/mutation_probe_v01.py
+
+PYTHON LINE COUNTS
+------------------------------------------------------------------------
+  impl/browser_adapter_shadow_v01.py                       99
+  impl/computer_adapter_shadow_v01.py                     106
+  impl/execution_dispatch_v01.py                           83
+  impl/fixtures_v01.py                                    119
+  impl/gui_action_v01.py                                  173
+  impl/gui_approval_v01.py                                128
+  impl/gui_capability_v01.py                              460
+  impl/gui_evidence_v01.py                                123
+  impl/gui_identity_v01.py                                 96
+  impl/gui_state_machine_v01.py                           255
+  impl/parser_v01.py                                      141
+  impl/run_tests_v01.py                                   360
+  impl/v01_isolation_cases.py                             426
+  impl/v01_red_team_cases.py                              411
+  impl/v01_rule_conformance_cases.py                      524
+  qa_harness/mutation_probe_v01.py                        364
+  TOTAL                                                  3868
+
+REQUIRED OUTPUT MAP
+------------------------------------------------------------------------
+  GUI_ADAPTER_CONTRACT_v0.1        -> GUI_ADAPTER_CONTRACT_v0.1.md
+  GUI_ACTION_STATE_MACHINE_v0.1    -> GUI_ACTION_STATE_MACHINE_v0.1.md
+  GUI_APPROVAL_TOKEN_MODEL_v0.1    -> GUI_APPROVAL_TOKEN_MODEL_v0.1.md
+  GUI_EVIDENCE_SCHEMA_v0.1         -> GUI_EVIDENCE_SCHEMA_v0.1.md
+  BROWSER_ADAPTER_SHADOW_v0.1      -> impl/browser_adapter_shadow_v01.py
+  COMPUTER_ADAPTER_SHADOW_v0.1     -> impl/computer_adapter_shadow_v01.py
+  TESTS                            -> impl/v01_rule_conformance_cases.py
+                                      impl/v01_red_team_cases.py
+                                      impl/v01_isolation_cases.py
+                                      impl/run_tests_v01.py
+                                      qa_harness/mutation_probe_v01.py
+  MUTATION_EVIDENCE                -> GUI_MUTATION_EVIDENCE_v0.1.md
+  QA_HANDOFF                       -> GUI_ADAPTER_QA_HANDOFF_v0.1.md
+  ARTIFACT_INVENTORY               -> GUI_ADAPTER_ARTIFACT_INVENTORY_v0.1.txt
+  SHA256_LEDGER                    -> GUI_ADAPTER_SHA256SUMS_v0.1.txt (generated LAST)
+
+EVIDENCE SUMMARY (shadow closure, measured this build)
+------------------------------------------------------------------------
+  RULE_CONFORMANCE                 : 14/14
+  BUILDER_RED_TEAM                 : 11/11
+  ISOLATION_CASES                  : 14/14
+  FAIL / SKIP / ERROR              : 0 / 0 / 0
+  UNHANDLED_INPUT_CRASH            : 0
+  UNHANDLED_INPUT_HANG             : 0
+  DETERMINISTIC_REPLAY             : PASS (3 clean-state runs, byte-identical)
+  EXPECTED_MUTATION_IDS            : 34
+  MUTATION_EXECUTION_COUNT         : 34
+  MUTATION_ID_UNIQUE_COUNT         : 34
+  MUTATION_DUPLICATE_ID_COUNT      : 0
+  MUTATIONS_KILLED                 : 34   (every kill by a NAMED case)
+  MUTATIONS_SURVIVED               : 0
+  BATTERY_ERRORS                   : 0
+  EQUIVALENT_MUTANTS               : 1 (excluded from scored totals)
+
+SHADOW AND BOUNDARY STATE
+------------------------------------------------------------------------
+  EXECUTION_MODE                   : SHADOW_ONLY
+  LIVE_EXECUTION_PERMITTED         : False (sealed)
+  LIVE_ACTION_POLICY               : EXPLICIT_ALLOWLIST_REQUIRED
+  DENYLIST_ONLY_LIVE_EXECUTION     : PROHIBITED
+  LIVE_ACTION_ALLOWLIST            : EMPTY (sealed, digest-covered)
+  LIVE_GUI_ACTION                  : IMPOSSIBLE
+  REAL_GUI_ACTION_COUNT            : 0 (measured)
+  EXTERNAL_WRITE_COUNT             : 0 (measured)
+  REAL_DRIVERS_BOUND               : 0
+  LIVE_CAPABILITIES_ADVERTISED     : 0
+  SUPPORTED_EXECUTION_CLASSES      : 5 (API, MCP, CLI, BROWSER, COMPUTER_GUI)
+  GUI_MODES                        : 4
+  STATE_MACHINE_STATES             : 7
+  PROHIBITED_ACTION_CLASSES        : 8
+  LIVE_GDM_AUTHORITY_BINDING       : BLOCKED
+  ROOT_AUTHORITY_PROVENANCE_GAP    : YES
+  P4                               : FROZEN
+
+NOT PERFORMED
+------------------------------------------------------------------------
+  commit / push / merge / external write   : NONE
+  browser or computer execution enabled    : NONE
+  real post/send/purchase/contract/delete  : NONE
+  payment / account change / public publish: NONE
+  authority promotion / provenance closure : NONE
+
+SHA LEDGER: GUI_ADAPTER_SHA256SUMS_v0.1.txt
+            generated LAST, self-excluded

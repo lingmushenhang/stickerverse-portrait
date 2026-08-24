@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+shadow_state/
+evidence_store/
