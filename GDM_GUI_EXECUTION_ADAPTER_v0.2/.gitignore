@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+last_battery.json
+last_full_run.json
+gdm_gui_v02_store/

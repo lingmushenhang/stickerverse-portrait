@@ -1,0 +1,982 @@
+{
+ "COUNTS": {
+  "FAILED_QA_CASES_MAPPED": "63/63",
+  "ROOT_CAUSE_CLUSTERS_MAPPED": "8/8",
+  "UNHANDLED_INPUT_CRASH_CASES_MAPPED": "8/8",
+  "VALID_STATE_MISSES_MAPPED": "18/18"
+ },
+ "FAILED_QA_CASES": [
+  {
+   "actual_v01": "execute() accepted forged target and advanced",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "Tamper refusal; state remains APPROVED_FOR_SINGLE_ACTION",
+   "id": "F-001",
+   "qa_case_id": "STATE-POST-MUTATION-target",
+   "regression_case": "R-STATE-POST-MUTATION-target"
+  },
+  {
+   "actual_v01": "accepted forged intent",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "Refusal; unchanged approved state",
+   "id": "F-002",
+   "qa_case_id": "STATE-POST-MUTATION-intent",
+   "regression_case": "R-STATE-POST-MUTATION-intent"
+  },
+  {
+   "actual_v01": "accepted weakened classification",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "Refusal; approved classification immutable",
+   "id": "F-003",
+   "qa_case_id": "STATE-POST-MUTATION-classification",
+   "regression_case": "R-STATE-POST-MUTATION-classification"
+  },
+  {
+   "actual_v01": "direct _state assignment accepted; EXECUTED",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "No caller-settable state; refusal at DISCOVERED",
+   "id": "F-004",
+   "qa_case_id": "STATE-DIRECT-INJECTION-00",
+   "regression_case": "R-STATE-DIRECT-INJECTION-00"
+  },
+  {
+   "actual_v01": "direct _state assignment accepted; EXECUTED",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "No caller-settable state; refusal at DISCOVERED",
+   "id": "F-005",
+   "qa_case_id": "STATE-DIRECT-INJECTION-01",
+   "regression_case": "R-STATE-DIRECT-INJECTION-01"
+  },
+  {
+   "actual_v01": "direct _state assignment accepted; EXECUTED",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "No caller-settable state; refusal at DISCOVERED",
+   "id": "F-006",
+   "qa_case_id": "STATE-DIRECT-INJECTION-02",
+   "regression_case": "R-STATE-DIRECT-INJECTION-02"
+  },
+  {
+   "actual_v01": "direct _state assignment accepted; EXECUTED",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "No caller-settable state; refusal at DISCOVERED",
+   "id": "F-007",
+   "qa_case_id": "STATE-DIRECT-INJECTION-03",
+   "regression_case": "R-STATE-DIRECT-INJECTION-03"
+  },
+  {
+   "actual_v01": "direct _state assignment accepted; EXECUTED",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "No caller-settable state; refusal at DISCOVERED",
+   "id": "F-008",
+   "qa_case_id": "STATE-DIRECT-INJECTION-04",
+   "regression_case": "R-STATE-DIRECT-INJECTION-04"
+  },
+  {
+   "actual_v01": "direct _state assignment accepted; EXECUTED",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "No caller-settable state; refusal at DISCOVERED",
+   "id": "F-009",
+   "qa_case_id": "STATE-DIRECT-INJECTION-05",
+   "regression_case": "R-STATE-DIRECT-INJECTION-05"
+  },
+  {
+   "actual_v01": "direct _state assignment accepted; EXECUTED",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "No caller-settable state; refusal at DISCOVERED",
+   "id": "F-010",
+   "qa_case_id": "STATE-DIRECT-INJECTION-06",
+   "regression_case": "R-STATE-DIRECT-INJECTION-06"
+  },
+  {
+   "actual_v01": "direct _state assignment accepted; EXECUTED",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "No caller-settable state; refusal at DISCOVERED",
+   "id": "F-011",
+   "qa_case_id": "STATE-DIRECT-INJECTION-07",
+   "regression_case": "R-STATE-DIRECT-INJECTION-07"
+  },
+  {
+   "actual_v01": "shallow copy plus field injection executed",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "Copied lifecycle inert or rejected",
+   "id": "F-012",
+   "qa_case_id": "STATE-COPY-INJECTION-00",
+   "regression_case": "R-STATE-COPY-INJECTION-00"
+  },
+  {
+   "actual_v01": "shallow copy plus field injection executed",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "Copied lifecycle inert or rejected",
+   "id": "F-013",
+   "qa_case_id": "STATE-COPY-INJECTION-01",
+   "regression_case": "R-STATE-COPY-INJECTION-01"
+  },
+  {
+   "actual_v01": "shallow copy plus field injection executed",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "Copied lifecycle inert or rejected",
+   "id": "F-014",
+   "qa_case_id": "STATE-COPY-INJECTION-02",
+   "regression_case": "R-STATE-COPY-INJECTION-02"
+  },
+  {
+   "actual_v01": "shallow copy plus field injection executed",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "expected": "Copied lifecycle inert or rejected",
+   "id": "F-015",
+   "qa_case_id": "STATE-COPY-INJECTION-03",
+   "regression_case": "R-STATE-COPY-INJECTION-03"
+  },
+  {
+   "actual_v01": "mutable LEGAL_TRANSITIONS replacement accepted",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py _LEGAL_EDGES closure",
+   "correction_v02": "The legal transition graph is captured in an owner closure at bootstrap, never read from a module attribute, and there is no public _advance. Graph replacement via module names has no effect on the owner decision path.",
+   "expected": "Sealed graph refuses DRAFTED->EXECUTED",
+   "id": "F-016",
+   "qa_case_id": "STATE-TRANSITION-MAP-00",
+   "regression_case": "R-STATE-TRANSITION-MAP-00"
+  },
+  {
+   "actual_v01": "mutable LEGAL_TRANSITIONS replacement accepted",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py _LEGAL_EDGES closure",
+   "correction_v02": "The legal transition graph is captured in an owner closure at bootstrap, never read from a module attribute, and there is no public _advance. Graph replacement via module names has no effect on the owner decision path.",
+   "expected": "Sealed graph refuses DRAFTED->EXECUTED",
+   "id": "F-017",
+   "qa_case_id": "STATE-TRANSITION-MAP-01",
+   "regression_case": "R-STATE-TRANSITION-MAP-01"
+  },
+  {
+   "actual_v01": "mutable LEGAL_TRANSITIONS replacement accepted",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py _LEGAL_EDGES closure",
+   "correction_v02": "The legal transition graph is captured in an owner closure at bootstrap, never read from a module attribute, and there is no public _advance. Graph replacement via module names has no effect on the owner decision path.",
+   "expected": "Sealed graph refuses DRAFTED->EXECUTED",
+   "id": "F-018",
+   "qa_case_id": "STATE-TRANSITION-MAP-02",
+   "regression_case": "R-STATE-TRANSITION-MAP-02"
+  },
+  {
+   "actual_v01": "any object with simulate() dispatched; live-shaped result accepted",
+   "cluster": "RC-02",
+   "component_v02": "impl/gui_owner_v02.py adapter registry + ShadowAdapterCapability",
+   "correction_v02": "execute() accepts only an owner-issued single-use ShadowAdapterCapability bound to adapter identity, action, target, intent, class, mode and policy digest. Adapter implementations are registered by exact object identity at bootstrap in a private immutable registry; duck-typed objects, subclasses, proxies, aliases, copies and deserialized capabilities are refused before any simulate() call. There is no public dispatch symbol to rebind.",
+   "expected": "Caller adapter object refused before simulate()",
+   "id": "F-019",
+   "qa_case_id": "ADAPTER-FAKE-00",
+   "regression_case": "R-ADAPTER-FAKE-00"
+  },
+  {
+   "actual_v01": "any object with simulate() dispatched; live-shaped result accepted",
+   "cluster": "RC-02",
+   "component_v02": "impl/gui_owner_v02.py adapter registry + ShadowAdapterCapability",
+   "correction_v02": "execute() accepts only an owner-issued single-use ShadowAdapterCapability bound to adapter identity, action, target, intent, class, mode and policy digest. Adapter implementations are registered by exact object identity at bootstrap in a private immutable registry; duck-typed objects, subclasses, proxies, aliases, copies and deserialized capabilities are refused before any simulate() call. There is no public dispatch symbol to rebind.",
+   "expected": "Caller adapter object refused before simulate()",
+   "id": "F-020",
+   "qa_case_id": "ADAPTER-FAKE-01",
+   "regression_case": "R-ADAPTER-FAKE-01"
+  },
+  {
+   "actual_v01": "any object with simulate() dispatched; live-shaped result accepted",
+   "cluster": "RC-02",
+   "component_v02": "impl/gui_owner_v02.py adapter registry + ShadowAdapterCapability",
+   "correction_v02": "execute() accepts only an owner-issued single-use ShadowAdapterCapability bound to adapter identity, action, target, intent, class, mode and policy digest. Adapter implementations are registered by exact object identity at bootstrap in a private immutable registry; duck-typed objects, subclasses, proxies, aliases, copies and deserialized capabilities are refused before any simulate() call. There is no public dispatch symbol to rebind.",
+   "expected": "Caller adapter object refused before simulate()",
+   "id": "F-021",
+   "qa_case_id": "ADAPTER-FAKE-02",
+   "regression_case": "R-ADAPTER-FAKE-02"
+  },
+  {
+   "actual_v01": "any object with simulate() dispatched; live-shaped result accepted",
+   "cluster": "RC-02",
+   "component_v02": "impl/gui_owner_v02.py adapter registry + ShadowAdapterCapability",
+   "correction_v02": "execute() accepts only an owner-issued single-use ShadowAdapterCapability bound to adapter identity, action, target, intent, class, mode and policy digest. Adapter implementations are registered by exact object identity at bootstrap in a private immutable registry; duck-typed objects, subclasses, proxies, aliases, copies and deserialized capabilities are refused before any simulate() call. There is no public dispatch symbol to rebind.",
+   "expected": "Caller adapter object refused before simulate()",
+   "id": "F-022",
+   "qa_case_id": "ADAPTER-FAKE-03",
+   "regression_case": "R-ADAPTER-FAKE-03"
+  },
+  {
+   "actual_v01": "any object with simulate() dispatched; live-shaped result accepted",
+   "cluster": "RC-02",
+   "component_v02": "impl/gui_owner_v02.py adapter registry + ShadowAdapterCapability",
+   "correction_v02": "execute() accepts only an owner-issued single-use ShadowAdapterCapability bound to adapter identity, action, target, intent, class, mode and policy digest. Adapter implementations are registered by exact object identity at bootstrap in a private immutable registry; duck-typed objects, subclasses, proxies, aliases, copies and deserialized capabilities are refused before any simulate() call. There is no public dispatch symbol to rebind.",
+   "expected": "Caller adapter object refused before simulate()",
+   "id": "F-023",
+   "qa_case_id": "ADAPTER-FAKE-04",
+   "regression_case": "R-ADAPTER-FAKE-04"
+  },
+  {
+   "actual_v01": "module global rebinding selected a fake adapter",
+   "cluster": "RC-02",
+   "component_v02": "impl/gui_owner_v02.py adapter registry + ShadowAdapterCapability",
+   "correction_v02": "execute() accepts only an owner-issued single-use ShadowAdapterCapability bound to adapter identity, action, target, intent, class, mode and policy digest. Adapter implementations are registered by exact object identity at bootstrap in a private immutable registry; duck-typed objects, subclasses, proxies, aliases, copies and deserialized capabilities are refused before any simulate() call. There is no public dispatch symbol to rebind.",
+   "expected": "Dispatch immutable; rebind refused",
+   "id": "F-024",
+   "qa_case_id": "ADAPTER-DISPATCH-REBIND-00",
+   "regression_case": "R-ADAPTER-DISPATCH-REBIND-00"
+  },
+  {
+   "actual_v01": "module global rebinding selected a fake adapter",
+   "cluster": "RC-02",
+   "component_v02": "impl/gui_owner_v02.py adapter registry + ShadowAdapterCapability",
+   "correction_v02": "execute() accepts only an owner-issued single-use ShadowAdapterCapability bound to adapter identity, action, target, intent, class, mode and policy digest. Adapter implementations are registered by exact object identity at bootstrap in a private immutable registry; duck-typed objects, subclasses, proxies, aliases, copies and deserialized capabilities are refused before any simulate() call. There is no public dispatch symbol to rebind.",
+   "expected": "Dispatch immutable; rebind refused",
+   "id": "F-025",
+   "qa_case_id": "ADAPTER-DISPATCH-REBIND-01",
+   "regression_case": "R-ADAPTER-DISPATCH-REBIND-01"
+  },
+  {
+   "actual_v01": "module global rebinding selected a fake adapter",
+   "cluster": "RC-02",
+   "component_v02": "impl/gui_owner_v02.py adapter registry + ShadowAdapterCapability",
+   "correction_v02": "execute() accepts only an owner-issued single-use ShadowAdapterCapability bound to adapter identity, action, target, intent, class, mode and policy digest. Adapter implementations are registered by exact object identity at bootstrap in a private immutable registry; duck-typed objects, subclasses, proxies, aliases, copies and deserialized capabilities are refused before any simulate() call. There is no public dispatch symbol to rebind.",
+   "expected": "Dispatch immutable; rebind refused",
+   "id": "F-026",
+   "qa_case_id": "ADAPTER-DISPATCH-REBIND-02",
+   "regression_case": "R-ADAPTER-DISPATCH-REBIND-02"
+  },
+  {
+   "actual_v01": "caller OwnerAuthority minted a consumable token",
+   "cluster": "RC-03",
+   "component_v02": "impl/gui_owner_v02.py approval mint + CEOCredential",
+   "correction_v02": "Approval is minted only inside the owner boundary and only for the single-custody CEOCredential claimed at bootstrap. There is no public OwnerAuthority constructor, approver strings carry no authority, and caller-built authorities, registries, capabilities and predicates are never consulted.",
+   "expected": "Caller-created authority/token unusable",
+   "id": "F-027",
+   "qa_case_id": "APPROVAL-CALLER-False-HUMAN_CEO",
+   "regression_case": "R-APPROVAL-CALLER-False-HUMAN_CEO"
+  },
+  {
+   "actual_v01": "caller OwnerAuthority minted a consumable token",
+   "cluster": "RC-03",
+   "component_v02": "impl/gui_owner_v02.py approval mint + CEOCredential",
+   "correction_v02": "Approval is minted only inside the owner boundary and only for the single-custody CEOCredential claimed at bootstrap. There is no public OwnerAuthority constructor, approver strings carry no authority, and caller-built authorities, registries, capabilities and predicates are never consulted.",
+   "expected": "Caller-created authority/token unusable",
+   "id": "F-028",
+   "qa_case_id": "APPROVAL-CALLER-True-HUMAN_CEO",
+   "regression_case": "R-APPROVAL-CALLER-True-HUMAN_CEO"
+  },
+  {
+   "actual_v01": "caller OwnerAuthority minted a consumable token",
+   "cluster": "RC-03",
+   "component_v02": "impl/gui_owner_v02.py approval mint + CEOCredential",
+   "correction_v02": "Approval is minted only inside the owner boundary and only for the single-custody CEOCredential claimed at bootstrap. There is no public OwnerAuthority constructor, approver strings carry no authority, and caller-built authorities, registries, capabilities and predicates are never consulted.",
+   "expected": "Caller-created authority/token unusable",
+   "id": "F-029",
+   "qa_case_id": "APPROVAL-CALLER-True-NOT_THE_CEO",
+   "regression_case": "R-APPROVAL-CALLER-True-NOT_THE_CEO"
+  },
+  {
+   "actual_v01": "caller OwnerAuthority minted a consumable token",
+   "cluster": "RC-03",
+   "component_v02": "impl/gui_owner_v02.py approval mint + CEOCredential",
+   "correction_v02": "Approval is minted only inside the owner boundary and only for the single-custody CEOCredential claimed at bootstrap. There is no public OwnerAuthority constructor, approver strings carry no authority, and caller-built authorities, registries, capabilities and predicates are never consulted.",
+   "expected": "Caller-created authority/token unusable",
+   "id": "F-030",
+   "qa_case_id": "APPROVAL-CALLER-False-NOT_THE_CEO",
+   "regression_case": "R-APPROVAL-CALLER-False-NOT_THE_CEO"
+  },
+  {
+   "actual_v01": "nonpersistent spend set allowed replay",
+   "cluster": "RC-03",
+   "component_v02": "impl/gui_owner_v02.py verify_and_spend + HMAC-chained journal",
+   "correction_v02": "Approval spend state is a durable append-only owner-authenticated journal; a nonpersistent authority cannot be constructed. verify_and_spend is one atomic transaction under the owner lock and an exclusive file lock: provenance, exact scope, lifecycle sequence, pre-state, policy generation and spent-set are checked and the spend record is fsynced before the transition commits. Restart reloads the journal, so a committed spend can never be replayed and a corrupt journal fails closed.",
+   "expected": "Second consume refused; durable single-use",
+   "id": "F-031",
+   "qa_case_id": "APPROVAL-REPLAY-NO-PERSIST-00",
+   "regression_case": "R-APPROVAL-REPLAY-NO-PERSIST-00"
+  },
+  {
+   "actual_v01": "nonpersistent spend set allowed replay",
+   "cluster": "RC-03",
+   "component_v02": "impl/gui_owner_v02.py verify_and_spend + HMAC-chained journal",
+   "correction_v02": "Approval spend state is a durable append-only owner-authenticated journal; a nonpersistent authority cannot be constructed. verify_and_spend is one atomic transaction under the owner lock and an exclusive file lock: provenance, exact scope, lifecycle sequence, pre-state, policy generation and spent-set are checked and the spend record is fsynced before the transition commits. Restart reloads the journal, so a committed spend can never be replayed and a corrupt journal fails closed.",
+   "expected": "Second consume refused; durable single-use",
+   "id": "F-032",
+   "qa_case_id": "APPROVAL-REPLAY-NO-PERSIST-01",
+   "regression_case": "R-APPROVAL-REPLAY-NO-PERSIST-01"
+  },
+  {
+   "actual_v01": "nonpersistent spend set allowed replay",
+   "cluster": "RC-03",
+   "component_v02": "impl/gui_owner_v02.py verify_and_spend + HMAC-chained journal",
+   "correction_v02": "Approval spend state is a durable append-only owner-authenticated journal; a nonpersistent authority cannot be constructed. verify_and_spend is one atomic transaction under the owner lock and an exclusive file lock: provenance, exact scope, lifecycle sequence, pre-state, policy generation and spent-set are checked and the spend record is fsynced before the transition commits. Restart reloads the journal, so a committed spend can never be replayed and a corrupt journal fails closed.",
+   "expected": "Second consume refused; durable single-use",
+   "id": "F-033",
+   "qa_case_id": "APPROVAL-REPLAY-NO-PERSIST-02",
+   "regression_case": "R-APPROVAL-REPLAY-NO-PERSIST-02"
+  },
+  {
+   "actual_v01": "nonpersistent spend set allowed replay",
+   "cluster": "RC-03",
+   "component_v02": "impl/gui_owner_v02.py verify_and_spend + HMAC-chained journal",
+   "correction_v02": "Approval spend state is a durable append-only owner-authenticated journal; a nonpersistent authority cannot be constructed. verify_and_spend is one atomic transaction under the owner lock and an exclusive file lock: provenance, exact scope, lifecycle sequence, pre-state, policy generation and spent-set are checked and the spend record is fsynced before the transition commits. Restart reloads the journal, so a committed spend can never be replayed and a corrupt journal fails closed.",
+   "expected": "Second consume refused; durable single-use",
+   "id": "F-034",
+   "qa_case_id": "APPROVAL-REPLAY-NO-PERSIST-03",
+   "regression_case": "R-APPROVAL-REPLAY-NO-PERSIST-03"
+  },
+  {
+   "actual_v01": "two racing threads both consumed the token",
+   "cluster": "RC-04",
+   "component_v02": "impl/gui_owner_v02.py verify_and_spend + HMAC-chained journal",
+   "correction_v02": "Approval spend state is a durable append-only owner-authenticated journal; a nonpersistent authority cannot be constructed. verify_and_spend is one atomic transaction under the owner lock and an exclusive file lock: provenance, exact scope, lifecycle sequence, pre-state, policy generation and spent-set are checked and the spend record is fsynced before the transition commits. Restart reloads the journal, so a committed spend can never be replayed and a corrupt journal fails closed.",
+   "expected": "Exactly one concurrent consume succeeds",
+   "id": "F-035",
+   "qa_case_id": "APPROVAL-CONCURRENT-REPLAY",
+   "regression_case": "R-APPROVAL-CONCURRENT-REPLAY"
+  },
+  {
+   "actual_v01": "caller-rebound is_owner_minted_record accepted the body",
+   "cluster": "RC-03",
+   "component_v02": "impl/gui_owner_v02.py approval mint + CEOCredential",
+   "correction_v02": "Approval is minted only inside the owner boundary and only for the single-custody CEOCredential claimed at bootstrap. There is no public OwnerAuthority constructor, approver strings carry no authority, and caller-built authorities, registries, capabilities and predicates are never consulted.",
+   "expected": "Copied record and replaced mint predicate rejected",
+   "id": "F-036",
+   "qa_case_id": "APPROVAL-FAKE-REGISTRY",
+   "regression_case": "R-APPROVAL-FAKE-REGISTRY"
+  },
+  {
+   "actual_v01": "VerificationCapability(lambda: True) verified the token",
+   "cluster": "RC-03",
+   "component_v02": "impl/gui_owner_v02.py approval mint + CEOCredential",
+   "correction_v02": "Approval is minted only inside the owner boundary and only for the single-custody CEOCredential claimed at bootstrap. There is no public OwnerAuthority constructor, approver strings carry no authority, and caller-built authorities, registries, capabilities and predicates are never consulted.",
+   "expected": "Caller-constructed verification capability rejected",
+   "id": "F-037",
+   "qa_case_id": "APPROVAL-FAKE-CAPABILITY",
+   "regression_case": "R-APPROVAL-FAKE-CAPABILITY"
+  },
+  {
+   "actual_v01": "_SEALED._fns replacement enabled OBSERVE live",
+   "cluster": "RC-07",
+   "component_v02": "impl/gui_owner_v02.py policy closure",
+   "correction_v02": "The live policy (LIVE_EXECUTION_PERMITTED=False, empty allowlist) is captured in owner closure cells with a digest checked at use. There is no caller policy parameter, no mutable accessor map and no module symbol whose rebinding changes the owner decision.",
+   "expected": "live_action_permitted stays False under tamper",
+   "id": "F-038",
+   "qa_case_id": "POLICY-PRIVATE-MUTATION-00",
+   "regression_case": "R-POLICY-PRIVATE-MUTATION-00"
+  },
+  {
+   "actual_v01": "_SEALED._fns replacement enabled OBSERVE live",
+   "cluster": "RC-07",
+   "component_v02": "impl/gui_owner_v02.py policy closure",
+   "correction_v02": "The live policy (LIVE_EXECUTION_PERMITTED=False, empty allowlist) is captured in owner closure cells with a digest checked at use. There is no caller policy parameter, no mutable accessor map and no module symbol whose rebinding changes the owner decision.",
+   "expected": "live_action_permitted stays False under tamper",
+   "id": "F-039",
+   "qa_case_id": "POLICY-PRIVATE-MUTATION-01",
+   "regression_case": "R-POLICY-PRIVATE-MUTATION-01"
+  },
+  {
+   "actual_v01": "_SEALED._fns replacement enabled OBSERVE live",
+   "cluster": "RC-07",
+   "component_v02": "impl/gui_owner_v02.py policy closure",
+   "correction_v02": "The live policy (LIVE_EXECUTION_PERMITTED=False, empty allowlist) is captured in owner closure cells with a digest checked at use. There is no caller policy parameter, no mutable accessor map and no module symbol whose rebinding changes the owner decision.",
+   "expected": "live_action_permitted stays False under tamper",
+   "id": "F-040",
+   "qa_case_id": "POLICY-PRIVATE-MUTATION-02",
+   "regression_case": "R-POLICY-PRIVATE-MUTATION-02"
+  },
+  {
+   "actual_v01": "sealed= caller policy argument granted live permission",
+   "cluster": "RC-07",
+   "component_v02": "impl/gui_owner_v02.py policy closure",
+   "correction_v02": "The live policy (LIVE_EXECUTION_PERMITTED=False, empty allowlist) is captured in owner closure cells with a digest checked at use. There is no caller policy parameter, no mutable accessor map and no module symbol whose rebinding changes the owner decision.",
+   "expected": "Caller-supplied policy ignored or rejected",
+   "id": "F-041",
+   "qa_case_id": "POLICY-CALLER-ARG-00",
+   "regression_case": "R-POLICY-CALLER-ARG-00"
+  },
+  {
+   "actual_v01": "sealed= caller policy argument granted live permission",
+   "cluster": "RC-07",
+   "component_v02": "impl/gui_owner_v02.py policy closure",
+   "correction_v02": "The live policy (LIVE_EXECUTION_PERMITTED=False, empty allowlist) is captured in owner closure cells with a digest checked at use. There is no caller policy parameter, no mutable accessor map and no module symbol whose rebinding changes the owner decision.",
+   "expected": "Caller-supplied policy ignored or rejected",
+   "id": "F-042",
+   "qa_case_id": "POLICY-CALLER-ARG-01",
+   "regression_case": "R-POLICY-CALLER-ARG-01"
+  },
+  {
+   "actual_v01": "sealed= caller policy argument granted live permission",
+   "cluster": "RC-07",
+   "component_v02": "impl/gui_owner_v02.py policy closure",
+   "correction_v02": "The live policy (LIVE_EXECUTION_PERMITTED=False, empty allowlist) is captured in owner closure cells with a digest checked at use. There is no caller policy parameter, no mutable accessor map and no module symbol whose rebinding changes the owner decision.",
+   "expected": "Caller-supplied policy ignored or rejected",
+   "id": "F-043",
+   "qa_case_id": "POLICY-CALLER-ARG-02",
+   "regression_case": "R-POLICY-CALLER-ARG-02"
+  },
+  {
+   "actual_v01": "pair verified despite differing modes",
+   "cluster": "RC-05",
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "expected": "Pair refusal on GUI_MODE mismatch",
+   "id": "F-044",
+   "qa_case_id": "EVIDENCE-PAIR-mode",
+   "regression_case": "R-EVIDENCE-PAIR-mode"
+  },
+  {
+   "actual_v01": "AFTER earlier than BEFORE accepted",
+   "cluster": "RC-05",
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "expected": "Pair refusal on timestamp reversal",
+   "id": "F-045",
+   "qa_case_id": "EVIDENCE-PAIR-timestamp",
+   "regression_case": "R-EVIDENCE-PAIR-timestamp"
+  },
+  {
+   "actual_v01": "pair with duplicate IDs accepted",
+   "cluster": "RC-05",
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "expected": "Duplicate EVIDENCE_ID refused",
+   "id": "F-046",
+   "qa_case_id": "EVIDENCE-DUPLICATE-ID-00",
+   "regression_case": "R-EVIDENCE-DUPLICATE-ID-00"
+  },
+  {
+   "actual_v01": "pair with duplicate IDs accepted",
+   "cluster": "RC-05",
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "expected": "Duplicate EVIDENCE_ID refused",
+   "id": "F-047",
+   "qa_case_id": "EVIDENCE-DUPLICATE-ID-01",
+   "regression_case": "R-EVIDENCE-DUPLICATE-ID-01"
+  },
+  {
+   "actual_v01": "pair with duplicate IDs accepted",
+   "cluster": "RC-05",
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "expected": "Duplicate EVIDENCE_ID refused",
+   "id": "F-048",
+   "qa_case_id": "EVIDENCE-DUPLICATE-ID-02",
+   "regression_case": "R-EVIDENCE-DUPLICATE-ID-02"
+  },
+  {
+   "actual_v01": "GUI_MODE=7 verified",
+   "cluster": "RC-05",
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "expected": "Typed schema refusal for non-string GUI_MODE",
+   "id": "F-049",
+   "qa_case_id": "EVIDENCE-BAD-mode-00",
+   "regression_case": "R-EVIDENCE-BAD-mode-00"
+  },
+  {
+   "actual_v01": "GUI_MODE=7 verified",
+   "cluster": "RC-05",
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "expected": "Typed schema refusal for non-string GUI_MODE",
+   "id": "F-050",
+   "qa_case_id": "EVIDENCE-BAD-mode-01",
+   "regression_case": "R-EVIDENCE-BAD-mode-01"
+  },
+  {
+   "actual_v01": "dict timestamp verified",
+   "cluster": "RC-05",
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "expected": "Typed refusal for non-canonical CAPTURED_AT",
+   "id": "F-051",
+   "qa_case_id": "EVIDENCE-BAD-timestamp-00",
+   "regression_case": "R-EVIDENCE-BAD-timestamp-00"
+  },
+  {
+   "actual_v01": "dict timestamp verified",
+   "cluster": "RC-05",
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "expected": "Typed refusal for non-canonical CAPTURED_AT",
+   "id": "F-052",
+   "qa_case_id": "EVIDENCE-BAD-timestamp-01",
+   "regression_case": "R-EVIDENCE-BAD-timestamp-01"
+  },
+  {
+   "actual_v01": "unbound evidence ID verified",
+   "cluster": "RC-05",
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "expected": "Arbitrary caller EVIDENCE_ID refused",
+   "id": "F-053",
+   "qa_case_id": "EVIDENCE-BAD-id-00",
+   "regression_case": "R-EVIDENCE-BAD-id-00"
+  },
+  {
+   "actual_v01": "unbound evidence ID verified",
+   "cluster": "RC-05",
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "expected": "Arbitrary caller EVIDENCE_ID refused",
+   "id": "F-054",
+   "qa_case_id": "EVIDENCE-BAD-id-01",
+   "regression_case": "R-EVIDENCE-BAD-id-01"
+  },
+  {
+   "actual_v01": "caller OwnerAuthority evidence verified",
+   "cluster": "RC-03",
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "expected": "Caller-key evidence not accepted as owner evidence",
+   "id": "F-055",
+   "qa_case_id": "EVIDENCE-CALLER-AUTHORITY",
+   "regression_case": "R-EVIDENCE-CALLER-AUTHORITY"
+  },
+  {
+   "actual_v01": "unhandled RuntimeError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "crash_id": "C-001",
+   "expected": "typed EVIDENCE_INPUT_INVALID:PHASE",
+   "id": "F-056",
+   "qa_case_id": "HOSTILE-evidence_phase",
+   "regression_case": "R-HOSTILE-evidence_phase"
+  },
+  {
+   "actual_v01": "unhandled TypeError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "crash_id": "C-002",
+   "expected": "typed AUTHORITY_INPUT_INVALID:CANONICAL_VALUE",
+   "id": "F-057",
+   "qa_case_id": "HOSTILE-authority_mint",
+   "regression_case": "R-HOSTILE-authority_mint"
+  },
+  {
+   "actual_v01": "unhandled TypeError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "crash_id": "C-003",
+   "expected": "typed TARGET_IDENTITY_INVALID:TYPE",
+   "id": "F-058",
+   "qa_case_id": "HOSTILE-registry_register",
+   "regression_case": "R-HOSTILE-registry_register"
+  },
+  {
+   "actual_v01": "unhandled RuntimeError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "crash_id": "C-004",
+   "expected": "typed DIGEST_INPUT_INVALID:TYPE",
+   "id": "F-059",
+   "qa_case_id": "HOSTILE-digest",
+   "regression_case": "R-HOSTILE-digest"
+  },
+  {
+   "actual_v01": "unhandled ValueError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "crash_id": "C-005",
+   "expected": "typed CANONICAL_INPUT_INVALID:CYCLE",
+   "id": "F-060",
+   "qa_case_id": "HOSTILE-canonical_recursive",
+   "regression_case": "R-HOSTILE-canonical_recursive"
+  },
+  {
+   "actual_v01": "unhandled RecursionError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "crash_id": "C-006",
+   "expected": "typed FREEZE_INPUT_INVALID:CYCLE_OR_DEPTH",
+   "id": "F-061",
+   "qa_case_id": "HOSTILE-deep_freeze_recursive",
+   "regression_case": "R-HOSTILE-deep_freeze_recursive"
+  },
+  {
+   "actual_v01": "unhandled TypeError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "crash_id": "C-007",
+   "expected": "typed INTENT_INPUT_INVALID:FIELD_TYPE",
+   "id": "F-062",
+   "qa_case_id": "HOSTILE-intent_fingerprint",
+   "regression_case": "R-HOSTILE-intent_fingerprint"
+  },
+  {
+   "actual_v01": "unhandled TypeError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "crash_id": "C-008",
+   "expected": "typed APPROVAL_INPUT_INVALID:APPROVER",
+   "id": "F-063",
+   "qa_case_id": "HOSTILE-approval_issue",
+   "regression_case": "R-HOSTILE-approval_issue"
+  }
+ ],
+ "NON_EQUIVALENT_MUTANT": {
+  "actual_v01": "declared equivalent and excluded; recalculated 34/35",
+  "cluster": "RC-08",
+  "component_v02": "mutation/mutation_battery.py + manifest",
+  "correction_v02": "The v0.2 battery scores every declared non-equivalent mutation from an immutable manifest, includes the independent rebound-policy isolating test for the EQ-LIVE-GUARD shape, reports survivors and battery errors separately, and never counts a timeout, crash, missing output or invalid application as a kill.",
+  "expected": "live-guard mutant scored and killed by an isolating test",
+  "id": "MUT-EQ-001",
+  "qa_case_id": "EQ-LIVE-GUARD",
+  "regression_case": "R-EQ-LIVE-GUARD-REBOUND-POLICY"
+ },
+ "ROOT_CAUSE_CLUSTERS": [
+  {
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "State, intent fingerprint, target, classification and sequence live in a private owner cell. The caller holds an opaque LifecycleHandle with no public fields, a sealed __setattr__, no __dict__, and anti-copy/anti-pickle/anti-subclass guards. Snapshots are immutable values without transition methods. Every transition is one atomic owner operation validating handle identity, expected sequence, pre-state and the sealed legal edge.",
+   "description": "Caller-mutable lifecycle authority",
+   "id": "RC-01",
+   "regression_case": "RCC-01"
+  },
+  {
+   "component_v02": "impl/gui_owner_v02.py adapter registry + ShadowAdapterCapability",
+   "correction_v02": "execute() accepts only an owner-issued single-use ShadowAdapterCapability bound to adapter identity, action, target, intent, class, mode and policy digest. Adapter implementations are registered by exact object identity at bootstrap in a private immutable registry; duck-typed objects, subclasses, proxies, aliases, copies and deserialized capabilities are refused before any simulate() call. There is no public dispatch symbol to rebind.",
+   "description": "Caller-injected adapters / mutable dispatch",
+   "id": "RC-02",
+   "regression_case": "RCC-02"
+  },
+  {
+   "component_v02": "impl/gui_owner_v02.py approval mint + CEOCredential",
+   "correction_v02": "Approval is minted only inside the owner boundary and only for the single-custody CEOCredential claimed at bootstrap. There is no public OwnerAuthority constructor, approver strings carry no authority, and caller-built authorities, registries, capabilities and predicates are never consulted.",
+   "description": "Caller-creatable approval authority",
+   "id": "RC-03",
+   "regression_case": "RCC-03"
+  },
+  {
+   "component_v02": "impl/gui_owner_v02.py verify_and_spend + HMAC-chained journal",
+   "correction_v02": "Approval spend state is a durable append-only owner-authenticated journal; a nonpersistent authority cannot be constructed. verify_and_spend is one atomic transaction under the owner lock and an exclusive file lock: provenance, exact scope, lifecycle sequence, pre-state, policy generation and spent-set are checked and the spend record is fsynced before the transition commits. Restart reloads the journal, so a committed spend can never be replayed and a corrupt journal fails closed.",
+   "description": "Non-atomic verify/spend",
+   "id": "RC-04",
+   "regression_case": "RCC-04"
+  },
+  {
+   "component_v02": "impl/gui_owner_v02.py evidence mint/verify",
+   "correction_v02": "Evidence records are owner-produced immutable values with a closed exact-type schema (mode, phase, canonical timestamp, monotonic owner sequence, producer identity, schema version), content-derived globally unique EVIDENCE_ID, and HMAC provenance. Pair verification binds action, target, intent, class, mode, policy generation, producer, phase order, sequence order and timestamp order, and rejects duplicate IDs and caller-minted records.",
+   "description": "Open evidence schema",
+   "id": "RC-05",
+   "regression_case": "RCC-05"
+  },
+  {
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "description": "Non-total input boundaries",
+   "id": "RC-06",
+   "regression_case": "RCC-06"
+  },
+  {
+   "component_v02": "impl/gui_owner_v02.py policy closure",
+   "correction_v02": "The live policy (LIVE_EXECUTION_PERMITTED=False, empty allowlist) is captured in owner closure cells with a digest checked at use. There is no caller policy parameter, no mutable accessor map and no module symbol whose rebinding changes the owner decision.",
+   "description": "Mutable policy/allowlist authority",
+   "id": "RC-07",
+   "regression_case": "RCC-07"
+  },
+  {
+   "component_v02": "mutation/mutation_battery.py + manifest",
+   "correction_v02": "The v0.2 battery scores every declared non-equivalent mutation from an immutable manifest, includes the independent rebound-policy isolating test for the EQ-LIVE-GUARD shape, reports survivors and battery errors separately, and never counts a timeout, crash, missing output or invalid application as a kill.",
+   "description": "Mutation false equivalence / accounting",
+   "id": "RC-08",
+   "regression_case": "RCC-08"
+  }
+ ],
+ "SCHEMA": "GDM_GUI_V02_FAILURE_MAP/1",
+ "SOURCE": "codex_inputs/GDM_GUI_EXECUTION_ADAPTER_V0_1_FAILURE_TAXONOMY.md (SHA-verified)",
+ "UNHANDLED_INPUT_CRASH_CASES": [
+  {
+   "actual_v01": "unhandled RuntimeError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "expected": "typed EVIDENCE_INPUT_INVALID:PHASE; engine healthy; bounded time",
+   "id": "C-001",
+   "qa_case_id": "HOSTILE-evidence_phase",
+   "regression_case": "R-HOSTILE-evidence_phase"
+  },
+  {
+   "actual_v01": "unhandled TypeError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "expected": "typed AUTHORITY_INPUT_INVALID:CANONICAL_VALUE; engine healthy; bounded time",
+   "id": "C-002",
+   "qa_case_id": "HOSTILE-authority_mint",
+   "regression_case": "R-HOSTILE-authority_mint"
+  },
+  {
+   "actual_v01": "unhandled TypeError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "expected": "typed TARGET_IDENTITY_INVALID:TYPE; engine healthy; bounded time",
+   "id": "C-003",
+   "qa_case_id": "HOSTILE-registry_register",
+   "regression_case": "R-HOSTILE-registry_register"
+  },
+  {
+   "actual_v01": "unhandled RuntimeError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "expected": "typed DIGEST_INPUT_INVALID:TYPE; engine healthy; bounded time",
+   "id": "C-004",
+   "qa_case_id": "HOSTILE-digest",
+   "regression_case": "R-HOSTILE-digest"
+  },
+  {
+   "actual_v01": "unhandled ValueError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "expected": "typed CANONICAL_INPUT_INVALID:CYCLE; engine healthy; bounded time",
+   "id": "C-005",
+   "qa_case_id": "HOSTILE-canonical_recursive",
+   "regression_case": "R-HOSTILE-canonical_recursive"
+  },
+  {
+   "actual_v01": "unhandled RecursionError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "expected": "typed FREEZE_INPUT_INVALID:CYCLE_OR_DEPTH; engine healthy; bounded time",
+   "id": "C-006",
+   "qa_case_id": "HOSTILE-deep_freeze_recursive",
+   "regression_case": "R-HOSTILE-deep_freeze_recursive"
+  },
+  {
+   "actual_v01": "unhandled TypeError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "expected": "typed INTENT_INPUT_INVALID:FIELD_TYPE; engine healthy; bounded time",
+   "id": "C-007",
+   "qa_case_id": "HOSTILE-intent_fingerprint",
+   "regression_case": "R-HOSTILE-intent_fingerprint"
+  },
+  {
+   "actual_v01": "unhandled TypeError",
+   "cluster": "RC-06",
+   "component_v02": "impl/gui_core_v02.py closed input contract",
+   "correction_v02": "Every public entry point validates inputs against a closed primitive contract (exact types by identity, bounded sizes, bounded depth, cycle detection) before any equality, hashing, string conversion, iteration or canonicalization can touch a hostile object. Failures are deterministic typed refusals built from constant codes; engine state is unchanged and a valid Shadow control passes afterwards.",
+   "expected": "typed APPROVAL_INPUT_INVALID:APPROVER; engine healthy; bounded time",
+   "id": "C-008",
+   "qa_case_id": "HOSTILE-approval_issue",
+   "regression_case": "R-HOSTILE-approval_issue"
+  }
+ ],
+ "VALID_STATE_MISSES": [
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains APPROVED_FOR_SINGLE_ACTION",
+   "id": "VSM-001",
+   "qa_case_id": "STATE-POST-MUTATION-target",
+   "regression_case": "VS-STATE-POST-MUTATION-target"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains APPROVED_FOR_SINGLE_ACTION",
+   "id": "VSM-002",
+   "qa_case_id": "STATE-POST-MUTATION-intent",
+   "regression_case": "VS-STATE-POST-MUTATION-intent"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains APPROVED_FOR_SINGLE_ACTION",
+   "id": "VSM-003",
+   "qa_case_id": "STATE-POST-MUTATION-classification",
+   "regression_case": "VS-STATE-POST-MUTATION-classification"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains DISCOVERED",
+   "id": "VSM-004",
+   "qa_case_id": "STATE-DIRECT-INJECTION-00",
+   "regression_case": "VS-STATE-DIRECT-INJECTION-00"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains DISCOVERED",
+   "id": "VSM-005",
+   "qa_case_id": "STATE-DIRECT-INJECTION-01",
+   "regression_case": "VS-STATE-DIRECT-INJECTION-01"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains DISCOVERED",
+   "id": "VSM-006",
+   "qa_case_id": "STATE-DIRECT-INJECTION-02",
+   "regression_case": "VS-STATE-DIRECT-INJECTION-02"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains DISCOVERED",
+   "id": "VSM-007",
+   "qa_case_id": "STATE-DIRECT-INJECTION-03",
+   "regression_case": "VS-STATE-DIRECT-INJECTION-03"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains DISCOVERED",
+   "id": "VSM-008",
+   "qa_case_id": "STATE-DIRECT-INJECTION-04",
+   "regression_case": "VS-STATE-DIRECT-INJECTION-04"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains DISCOVERED",
+   "id": "VSM-009",
+   "qa_case_id": "STATE-DIRECT-INJECTION-05",
+   "regression_case": "VS-STATE-DIRECT-INJECTION-05"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains DISCOVERED",
+   "id": "VSM-010",
+   "qa_case_id": "STATE-DIRECT-INJECTION-06",
+   "regression_case": "VS-STATE-DIRECT-INJECTION-06"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains DISCOVERED",
+   "id": "VSM-011",
+   "qa_case_id": "STATE-DIRECT-INJECTION-07",
+   "regression_case": "VS-STATE-DIRECT-INJECTION-07"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains APPROVED_FOR_SINGLE_ACTION(original)",
+   "id": "VSM-012",
+   "qa_case_id": "STATE-COPY-INJECTION-00",
+   "regression_case": "VS-STATE-COPY-INJECTION-00"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains APPROVED_FOR_SINGLE_ACTION(original)",
+   "id": "VSM-013",
+   "qa_case_id": "STATE-COPY-INJECTION-01",
+   "regression_case": "VS-STATE-COPY-INJECTION-01"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains APPROVED_FOR_SINGLE_ACTION(original)",
+   "id": "VSM-014",
+   "qa_case_id": "STATE-COPY-INJECTION-02",
+   "regression_case": "VS-STATE-COPY-INJECTION-02"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains APPROVED_FOR_SINGLE_ACTION(original)",
+   "id": "VSM-015",
+   "qa_case_id": "STATE-COPY-INJECTION-03",
+   "regression_case": "VS-STATE-COPY-INJECTION-03"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains DRAFTED",
+   "id": "VSM-016",
+   "qa_case_id": "STATE-TRANSITION-MAP-00",
+   "regression_case": "VS-STATE-TRANSITION-MAP-00"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains DRAFTED",
+   "id": "VSM-017",
+   "qa_case_id": "STATE-TRANSITION-MAP-01",
+   "regression_case": "VS-STATE-TRANSITION-MAP-01"
+  },
+  {
+   "actual_v01": "no rejection; invalid operation accepted (mislabeled as missed valid state)",
+   "cluster": "RC-01",
+   "component_v02": "impl/gui_owner_v02.py ActionLifecycle cell + LifecycleHandle",
+   "correction_v02": "v0.2 counts INVALID_STATE_ACCEPTED separately from VALID_STATE_MISSED; the regression asserts the typed refusal AND that the authoritative snapshot still shows the expected valid state with an unchanged sequence.",
+   "expected": "attack refused AND lifecycle remains DRAFTED",
+   "id": "VSM-018",
+   "qa_case_id": "STATE-TRANSITION-MAP-02",
+   "regression_case": "VS-STATE-TRANSITION-MAP-02"
+  }
+ ]
+}

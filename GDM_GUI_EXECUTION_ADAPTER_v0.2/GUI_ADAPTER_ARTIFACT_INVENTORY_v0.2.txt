@@ -1,0 +1,35 @@
+GDM GUI Execution Adapter v0.2 — Artifact Inventory
+
+PACKAGE = GDM_GUI_EXECUTION_ADAPTER_v0.2/
+ARTIFACT_INVENTORY_ENTRY_COUNT = 29
+
+      87  .gitignore
+    1319  GUI_ADAPTER_ARTIFACT_INVENTORY_v0.2.txt
+    3791  GUI_ADAPTER_QA_HANDOFF_v0.2.md
+    1959  README_v0.2.md
+     238  codex_inputs/GDM_GUI_EXECUTION_ADAPTER_V0_1_FAILURE_HANDOFF_SHA256SUMS.txt
+   48033  codex_inputs/GDM_GUI_EXECUTION_ADAPTER_V0_1_FAILURE_TAXONOMY.md
+   25088  codex_inputs/GDM_GUI_EXECUTION_ADAPTER_V0_2_ARCHITECTURE_HANDOFF.md
+   71563  failure_map_v02.json
+    7500  impl/gui_api_v02.py
+   11089  impl/gui_core_v02.py
+   56075  impl/gui_owner_v02.py
+    3668  impl/shadow_adapters_v02.py
+   15774  mutation/mutation_battery.py
+   58101  reports/FAILURE_MAPPING_v0.2.md
+    6696  reports/MUTATION_EVIDENCE_v0.2.md
+    1979  reports/QA_TEST_RESULTS_v0.2.md
+    4773  reports/RED_TEAM_REPORT_v0.2.md
+    1669  reports/STRUCTURAL_SHADOW_GUARANTEE_v0.2.md
+    2837  specs/GUI_V02_ADAPTER_IDENTITY_SPEC.md
+    3193  specs/GUI_V02_APPROVAL_AUTHORITY_SPEC.md
+    2404  specs/GUI_V02_EVIDENCE_MODEL_SPEC.md
+    2340  specs/GUI_V02_POLICY_ALLOWLIST_SPEC.md
+    3175  specs/GUI_V02_STATE_LIFECYCLE_SPEC.md
+    2451  specs/GUI_V02_TOTALITY_SPEC.md
+   49026  tests/qa_harness_v02.py
+    6163  tests/run_all_v02.py
+    5569  tests/structural_shadow_v02.py
+   20385  tools/gen_failure_map.py
+    6254  tools/gen_ledger.py
+
