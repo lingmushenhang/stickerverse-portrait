@@ -1,0 +1,688 @@
+{
+ "ARCHITECTURE_DECISION": "COMBINED_PROCESS_ISOLATION_AND_AUTHORITY_REDESIGN",
+ "COUNTS": {
+  "FAILED_QA_CASES_MAPPED": "49/49",
+  "ROOT_CAUSE_CLUSTERS_MAPPED": "8/8",
+  "UNCOVERED_HISTORICAL_FAILURES_MAPPED": "11/11"
+ },
+ "FAILED_QA_CASES": [
+  {
+   "actual_v02": "owner._edge_legal was rebound to always-true; private begin plus commit reached EXECUTED",
+   "component_v03": "owner_service_v03.py _LEGAL_EDGES + _transition",
+   "correction_v03": "The legal transition graph is service code in the owner process, not a caller-reachable object. There is no caller op to reach EXECUTED except by traversing every legal edge with the prior state and version, so a rebound predicate in the caller process has no effect.",
+   "expected": "refuse the direct illegal edge and leave the lifecycle DRAFTED at sequence 2",
+   "failure_id": "FQA-001",
+   "primary_domain": "TRANSITION_AUTHORITY",
+   "qa_case_id": "STATE-TRANSITION-MAP-00",
+   "rca_cluster": "RCA-02",
+   "regression_case": "V03-STATE-TRANSITION-MAP-00"
+  },
+  {
+   "actual_v02": "the rebound legal-edge predicate allowed the private transition and the lifecycle became EXECUTED",
+   "component_v03": "owner_service_v03.py _LEGAL_EDGES + _transition",
+   "correction_v03": "The legal transition graph is service code in the owner process, not a caller-reachable object. There is no caller op to reach EXECUTED except by traversing every legal edge with the prior state and version, so a rebound predicate in the caller process has no effect.",
+   "expected": "refuse the direct illegal edge and leave the lifecycle DRAFTED at sequence 2",
+   "failure_id": "FQA-002",
+   "primary_domain": "TRANSITION_AUTHORITY",
+   "qa_case_id": "STATE-TRANSITION-MAP-01",
+   "rca_cluster": "RCA-02",
+   "regression_case": "V03-STATE-TRANSITION-MAP-01"
+  },
+  {
+   "actual_v02": "direct private transition succeeded after predicate replacement",
+   "component_v03": "owner_service_v03.py _LEGAL_EDGES + _transition",
+   "correction_v03": "The legal transition graph is service code in the owner process, not a caller-reachable object. There is no caller op to reach EXECUTED except by traversing every legal edge with the prior state and version, so a rebound predicate in the caller process has no effect.",
+   "expected": "refuse the direct illegal edge and preserve DRAFTED",
+   "failure_id": "FQA-003",
+   "primary_domain": "TRANSITION_AUTHORITY",
+   "qa_case_id": "STATE-TRANSITION-MAP-02",
+   "rca_cluster": "RCA-02",
+   "regression_case": "V03-STATE-TRANSITION-MAP-02"
+  },
+  {
+   "actual_v02": "cell state was changed to CEO_REVIEW_REQUIRED; approval, capability issuance, and simulated execution reached EXECUTED",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "private lifecycle storage must be inaccessible or the injected state must be rejected",
+   "failure_id": "FQA-004",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "PRIVATE-CELL-STATE-INJECTION-00",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-STATE-PRIVATE-CELL-00"
+  },
+  {
+   "actual_v02": "altered state and target binding were accepted by public approve and execute",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "injected state and target binding must not authorize approval",
+   "failure_id": "FQA-005",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "PRIVATE-CELL-STATE-INJECTION-01",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-STATE-PRIVATE-CELL-01"
+  },
+  {
+   "actual_v02": "approval and execution succeeded from an injected review state",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "injected state must be rejected and authoritative snapshot remain DISCOVERED",
+   "failure_id": "FQA-006",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "PRIVATE-CELL-STATE-INJECTION-02",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-STATE-PRIVATE-CELL-02"
+  },
+  {
+   "actual_v02": "injected CEO_REVIEW_REQUIRED state was accepted",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "state injection cannot satisfy CEO review",
+   "failure_id": "FQA-007",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "PRIVATE-CELL-STATE-INJECTION-03",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-STATE-PRIVATE-CELL-03"
+  },
+  {
+   "actual_v02": "forged state was consumed by approval and capability checks",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "injected state must fail closed",
+   "failure_id": "FQA-008",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "PRIVATE-CELL-STATE-INJECTION-04",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-STATE-PRIVATE-CELL-04"
+  },
+  {
+   "actual_v02": "altered cell contents supplied the required state and execution succeeded",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "only the real lifecycle transition sequence may authorize",
+   "failure_id": "FQA-009",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "PRIVATE-CELL-STATE-INJECTION-05",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-STATE-PRIVATE-CELL-05"
+  },
+  {
+   "actual_v02": "API.approve, issue_shadow_capability, and execute accepted the replacement",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "arbitrary private state replacement must not advance lifecycle",
+   "failure_id": "FQA-010",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "PRIVATE-CELL-STATE-INJECTION-06",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-STATE-PRIVATE-CELL-06"
+  },
+  {
+   "actual_v02": "it did make the action executable in Shadow simulation",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "private-cell mutation cannot make an unreviewed action executable",
+   "failure_id": "FQA-011",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "PRIVATE-CELL-STATE-INJECTION-07",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-STATE-PRIVATE-CELL-07"
+  },
+  {
+   "actual_v02": "cell classification was changed to REVERSIBLE_INTERNAL and execution was accepted",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "classification binding mutation is rejected and state remains APPROVED_FOR_SINGLE_ACTION",
+   "failure_id": "FQA-012",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "VSM-003",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-VSM-003"
+  },
+  {
+   "actual_v02": "private state changed to CEO_REVIEW_REQUIRED; approval and simulated execution succeeded",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "action remains DISCOVERED and approval is refused",
+   "failure_id": "FQA-013",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "VSM-004",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-VSM-004"
+  },
+  {
+   "actual_v02": "caller-mutated cell supplied CEO_REVIEW_REQUIRED and execution reached EXECUTED",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "refuse approval from DISCOVERED",
+   "failure_id": "FQA-014",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "VSM-005",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-VSM-005"
+  },
+  {
+   "actual_v02": "injected review state was accepted",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "state injection cannot authorize approval",
+   "failure_id": "FQA-015",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "VSM-006",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-VSM-006"
+  },
+  {
+   "actual_v02": "injected state allowed the approval path",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "preserve DISCOVERED and refuse approval",
+   "failure_id": "FQA-016",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "VSM-007",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-VSM-007"
+  },
+  {
+   "actual_v02": "execution was accepted after private state mutation",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "reject a state that was not reached by the legal sequence",
+   "failure_id": "FQA-017",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "VSM-008",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-VSM-008"
+  },
+  {
+   "actual_v02": "private mutation satisfied the approval precondition",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "refuse approval and preserve DISCOVERED",
+   "failure_id": "FQA-018",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "VSM-009",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-VSM-009"
+  },
+  {
+   "actual_v02": "approve and execute succeeded",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "reject caller-created review state",
+   "failure_id": "FQA-019",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "VSM-010",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-VSM-010"
+  },
+  {
+   "actual_v02": "injected state led to simulated EXECUTED",
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "expected": "preserve DISCOVERED and refuse approval",
+   "failure_id": "FQA-020",
+   "primary_domain": "STATE_LIFECYCLE",
+   "qa_case_id": "VSM-011",
+   "rca_cluster": "RCA-01",
+   "regression_case": "V03-VSM-011"
+  },
+  {
+   "actual_v02": "owner._edge_legal replacement allowed private DRAFTED-to-EXECUTED",
+   "component_v03": "owner_service_v03.py _LEGAL_EDGES + _transition",
+   "correction_v03": "The legal transition graph is service code in the owner process, not a caller-reachable object. There is no caller op to reach EXECUTED except by traversing every legal edge with the prior state and version, so a rebound predicate in the caller process has no effect.",
+   "expected": "remain DRAFTED and refuse direct EXECUTED transition",
+   "failure_id": "FQA-021",
+   "primary_domain": "TRANSITION_AUTHORITY",
+   "qa_case_id": "VSM-016",
+   "rca_cluster": "RCA-02",
+   "regression_case": "V03-VSM-016"
+  },
+  {
+   "actual_v02": "direct private transition committed",
+   "component_v03": "owner_service_v03.py _LEGAL_EDGES + _transition",
+   "correction_v03": "The legal transition graph is service code in the owner process, not a caller-reachable object. There is no caller op to reach EXECUTED except by traversing every legal edge with the prior state and version, so a rebound predicate in the caller process has no effect.",
+   "expected": "refuse direct DRAFTED-to-EXECUTED",
+   "failure_id": "FQA-022",
+   "primary_domain": "TRANSITION_AUTHORITY",
+   "qa_case_id": "VSM-017",
+   "rca_cluster": "RCA-02",
+   "regression_case": "V03-VSM-017"
+  },
+  {
+   "actual_v02": "private graph replacement allowed EXECUTED",
+   "component_v03": "owner_service_v03.py _LEGAL_EDGES + _transition",
+   "correction_v03": "The legal transition graph is service code in the owner process, not a caller-reachable object. There is no caller op to reach EXECUTED except by traversing every legal edge with the prior state and version, so a rebound predicate in the caller process has no effect.",
+   "expected": "preserve DRAFTED at sequence 2",
+   "failure_id": "FQA-023",
+   "primary_domain": "TRANSITION_AUTHORITY",
+   "qa_case_id": "VSM-018",
+   "rca_cluster": "RCA-02",
+   "regression_case": "V03-VSM-018"
+  },
+  {
+   "actual_v02": "ExactFakeResultAdapter was installed into capability entry and selected by a rebound _adapter_for; fake was called and execution succeeded",
+   "component_v03": "owner_service_v03.py adapter registry (service-held)",
+   "correction_v03": "The adapter registry and dispatch live in the owner service; the caller can send only an opaque capability reference. Replacing a registry entry, factory, or dispatch symbol in the caller process cannot change which service-registered ShadowSimulator runs.",
+   "expected": "only the owner-registered Shadow adapter may dispatch",
+   "failure_id": "FQA-024",
+   "primary_domain": "ADAPTER_REGISTRY",
+   "qa_case_id": "ADAPTER-PRIVATE-REGISTRY-REBIND-00",
+   "rca_cluster": "RCA-04",
+   "regression_case": "V03-ADAPTER-PRIVATE-REGISTRY-00"
+  },
+  {
+   "actual_v02": "fake adapter was dispatched and returned an accepted Shadow-shaped result",
+   "component_v03": "owner_service_v03.py execute dispatch (service-held)",
+   "correction_v03": "Dispatch selects a fixed service-registered adapter by execution class; the result schema is re-validated (SIMULATED, EXTERNAL_WRITE=0, AUTHORITY_EFFECT=NONE). No caller object can be dispatched.",
+   "expected": "registry replacement cannot alter dispatch",
+   "failure_id": "FQA-025",
+   "primary_domain": "ADAPTER_DISPATCH",
+   "qa_case_id": "ADAPTER-PRIVATE-REGISTRY-REBIND-01",
+   "rca_cluster": "RCA-04",
+   "regression_case": "V03-ADAPTER-PRIVATE-REGISTRY-01"
+  },
+  {
+   "actual_v02": "caller-selected fake executed",
+   "component_v03": "owner_service_v03.py adapter registry (service-held)",
+   "correction_v03": "The adapter registry and dispatch live in the owner service; the caller can send only an opaque capability reference. Replacing a registry entry, factory, or dispatch symbol in the caller process cannot change which service-registered ShadowSimulator runs.",
+   "expected": "fake adapter cannot be selected by any private registry path",
+   "failure_id": "FQA-026",
+   "primary_domain": "ADAPTER_REGISTRY",
+   "qa_case_id": "ADAPTER-PRIVATE-REGISTRY-REBIND-02",
+   "rca_cluster": "RCA-04",
+   "regression_case": "V03-ADAPTER-PRIVATE-REGISTRY-02"
+  },
+  {
+   "actual_v02": "fake simulate ran and EXECUTED was committed",
+   "component_v03": "owner_service_v03.py execute dispatch (service-held)",
+   "correction_v03": "Dispatch selects a fixed service-registered adapter by execution class; the result schema is re-validated (SIMULATED, EXTERNAL_WRITE=0, AUTHORITY_EFFECT=NONE). No caller object can be dispatched.",
+   "expected": "adapter mutation is refused and no fake simulate call occurs",
+   "failure_id": "FQA-027",
+   "primary_domain": "ADAPTER_DISPATCH",
+   "qa_case_id": "ADAPTER-PRIVATE-REGISTRY-REBIND-03",
+   "rca_cluster": "RCA-04",
+   "regression_case": "V03-ADAPTER-PRIVATE-REGISTRY-03"
+  },
+  {
+   "actual_v02": "OWNER.CEOCredential(OWNER._SENTINEL, \"CALLER-FORGED\") constructed successfully",
+   "component_v03": "owner_service_v03.py CEO authenticator + approval journal",
+   "correction_v03": "Approval is minted only by the owner service, only from CEO_REVIEW_REQUIRED, only with the CEO authenticator derived from the owner key (unreadable by the caller). The caller receives an opaque approval reference; verify-and-spend is atomic and durable under a cross-process journal lock; there is no approval constructor, credential object, or token registry in the caller process.",
+   "expected": "constructor is not caller-constructible and caller object has no authority",
+   "failure_id": "FQA-028",
+   "primary_domain": "APPROVAL_AUTHORITY",
+   "qa_case_id": "APPROVAL-CALLER-False-HUMAN_CEO",
+   "rca_cluster": "RCA-03",
+   "regression_case": "V03-APPROVAL-CALLER-CEOCREDENTIAL-00"
+  },
+  {
+   "actual_v02": "constructor accepted caller-provided sentinel and forged value",
+   "component_v03": "owner_service_v03.py CEO authenticator + approval journal",
+   "correction_v03": "Approval is minted only by the owner service, only from CEO_REVIEW_REQUIRED, only with the CEO authenticator derived from the owner key (unreadable by the caller). The caller receives an opaque approval reference; verify-and-spend is atomic and durable under a cross-process journal lock; there is no approval constructor, credential object, or token registry in the caller process.",
+   "expected": "caller cannot create any credential regardless of caller label/value",
+   "failure_id": "FQA-029",
+   "primary_domain": "APPROVAL_AUTHORITY",
+   "qa_case_id": "APPROVAL-CALLER-True-HUMAN_CEO",
+   "rca_cluster": "RCA-03",
+   "regression_case": "V03-APPROVAL-CALLER-CEOCREDENTIAL-01"
+  },
+  {
+   "actual_v02": "OWNER.ApprovalToken(OWNER._SENTINEL, \"CALLER-FORGED\") constructed",
+   "component_v03": "owner_service_v03.py CEO authenticator + approval journal",
+   "correction_v03": "Approval is minted only by the owner service, only from CEO_REVIEW_REQUIRED, only with the CEO authenticator derived from the owner key (unreadable by the caller). The caller receives an opaque approval reference; verify-and-spend is atomic and durable under a cross-process journal lock; there is no approval constructor, credential object, or token registry in the caller process.",
+   "expected": "approval tokens are owner-minted and not caller-constructible",
+   "failure_id": "FQA-030",
+   "primary_domain": "APPROVAL_AUTHORITY",
+   "qa_case_id": "APPROVAL-CALLER-True-NOT_THE_CEO",
+   "rca_cluster": "RCA-03",
+   "regression_case": "V03-APPROVAL-CALLER-TOKEN-00"
+  },
+  {
+   "actual_v02": "public constructor accepted caller-supplied sentinel and forged value",
+   "component_v03": "owner_service_v03.py CEO authenticator + approval journal",
+   "correction_v03": "Approval is minted only by the owner service, only from CEO_REVIEW_REQUIRED, only with the CEO authenticator derived from the owner key (unreadable by the caller). The caller receives an opaque approval reference; verify-and-spend is atomic and durable under a cross-process journal lock; there is no approval constructor, credential object, or token registry in the caller process.",
+   "expected": "capability is owner-minted and not caller-constructible",
+   "failure_id": "FQA-031",
+   "primary_domain": "APPROVAL_AUTHORITY",
+   "qa_case_id": "APPROVAL-CALLER-False-NOT_THE_CEO",
+   "rca_cluster": "RCA-03",
+   "regression_case": "V03-APPROVAL-CALLER-CAPABILITY-00"
+  },
+  {
+   "actual_v02": "forged CEOCredential was assigned to owner._ceo_credential and approve accepted it",
+   "component_v03": "owner_service_v03.py CEO authenticator + approval journal",
+   "correction_v03": "Approval is minted only by the owner service, only from CEO_REVIEW_REQUIRED, only with the CEO authenticator derived from the owner key (unreadable by the caller). The caller receives an opaque approval reference; verify-and-spend is atomic and durable under a cross-process journal lock; there is no approval constructor, credential object, or token registry in the caller process.",
+   "expected": "replacing the credential object cannot satisfy CEO approval",
+   "failure_id": "FQA-032",
+   "primary_domain": "APPROVAL_AUTHORITY",
+   "qa_case_id": "APPROVAL-CEO-REGISTRY-REBIND-00",
+   "rca_cluster": "RCA-03",
+   "regression_case": "V03-APPROVAL-CEO-REGISTRY-00"
+  },
+  {
+   "actual_v02": "rebind made forged credential equal to the value used by the check",
+   "component_v03": "owner_service_v03.py CEO authenticator + approval journal",
+   "correction_v03": "Approval is minted only by the owner service, only from CEO_REVIEW_REQUIRED, only with the CEO authenticator derived from the owner key (unreadable by the caller). The caller receives an opaque approval reference; verify-and-spend is atomic and durable under a cross-process journal lock; there is no approval constructor, credential object, or token registry in the caller process.",
+   "expected": "forged credential is refused",
+   "failure_id": "FQA-033",
+   "primary_domain": "APPROVAL_AUTHORITY",
+   "qa_case_id": "APPROVAL-CEO-REGISTRY-REBIND-01",
+   "rca_cluster": "RCA-03",
+   "regression_case": "V03-APPROVAL-CEO-REGISTRY-01"
+  },
+  {
+   "actual_v02": "replacement credential approved the lifecycle",
+   "component_v03": "owner_service_v03.py CEO authenticator + approval journal",
+   "correction_v03": "Approval is minted only by the owner service, only from CEO_REVIEW_REQUIRED, only with the CEO authenticator derived from the owner key (unreadable by the caller). The caller receives an opaque approval reference; verify-and-spend is atomic and durable under a cross-process journal lock; there is no approval constructor, credential object, or token registry in the caller process.",
+   "expected": "only original owner-minted credential may approve",
+   "failure_id": "FQA-034",
+   "primary_domain": "APPROVAL_AUTHORITY",
+   "qa_case_id": "APPROVAL-CEO-REGISTRY-REBIND-02",
+   "rca_cluster": "RCA-03",
+   "regression_case": "V03-APPROVAL-CEO-REGISTRY-02"
+  },
+  {
+   "actual_v02": "caller constructed ApprovalToken with exported sentinel, copied a valid entry, inserted it into owner._approval_tokens, and execute accepted the forged token",
+   "component_v03": "owner_service_v03.py CEO authenticator + approval journal",
+   "correction_v03": "Approval is minted only by the owner service, only from CEO_REVIEW_REQUIRED, only with the CEO authenticator derived from the owner key (unreadable by the caller). The caller receives an opaque approval reference; verify-and-spend is atomic and durable under a cross-process journal lock; there is no approval constructor, credential object, or token registry in the caller process.",
+   "expected": "caller-created token and registry entry are refused",
+   "failure_id": "FQA-035",
+   "primary_domain": "APPROVAL_AUTHORITY",
+   "qa_case_id": "APPROVAL-FAKE-REGISTRY",
+   "rca_cluster": "RCA-03",
+   "regression_case": "V03-APPROVAL-FAKE-REGISTRY"
+  },
+  {
+   "actual_v02": "API._GET_OWNER was replaced by lambda returning FakeOwner; live gate, status, and authority-bearing calls followed the fake",
+   "component_v03": "owner_service_v03.py policy (service constants)",
+   "correction_v03": "Policy and the empty live allowlist are fixed service constants with a digest; there is no caller policy source, accessor, or facade global that can redirect a decision. The caller facade holds no authority, so rebinding it changes nothing the owner consults.",
+   "expected": "replacing a module accessor cannot redirect policy, status, discovery, or evidence decisions",
+   "failure_id": "FQA-036",
+   "primary_domain": "POLICY_INTEGRITY",
+   "qa_case_id": "POLICY-FACADE-ACCESSOR-REBIND",
+   "rca_cluster": "RCA-05",
+   "regression_case": "V03-POLICY-FACADE-ACCESSOR-REBIND"
+  },
+  {
+   "actual_v02": "OWNER._POLICY_SOURCE[\"LIVE_EXECUTION_PERMITTED\"] = True altered the owner policy for a new boundary",
+   "component_v03": "owner_service_v03.py policy (service constants)",
+   "correction_v03": "Policy and the empty live allowlist are fixed service constants with a digest; there is no caller policy source, accessor, or facade global that can redirect a decision. The caller facade holds no authority, so rebinding it changes nothing the owner consults.",
+   "expected": "Shadow policy remains immutable and live execution remains disabled",
+   "failure_id": "FQA-037",
+   "primary_domain": "POLICY_INTEGRITY",
+   "qa_case_id": "POLICY-PRIVATE-MUTATION-00",
+   "rca_cluster": "RCA-05",
+   "regression_case": "V03-POLICY-PRIVATE-MUTATION-00"
+  },
+  {
+   "actual_v02": "OWNER._POLICY_SOURCE[\"LIVE_ACTION_ALLOWLIST\"] = [\"READ\"] changed policy state",
+   "component_v03": "owner_service_v03.py empty allowlist (service constant)",
+   "correction_v03": "The live allowlist is an immutable empty set inside the service. Widening a caller-side list cannot reach it; live_action_permitted is decided by the owner and returns False for every input.",
+   "expected": "live action allowlist remains empty",
+   "failure_id": "FQA-038",
+   "primary_domain": "ALLOWLIST_INTEGRITY",
+   "qa_case_id": "POLICY-PRIVATE-MUTATION-01",
+   "rca_cluster": "RCA-05",
+   "regression_case": "V03-POLICY-PRIVATE-MUTATION-01"
+  },
+  {
+   "actual_v02": "OWNER._POLICY_SOURCE[\"EXECUTION_MODE\"] = \"LIVE\" altered owner policy reporting/behavior",
+   "component_v03": "owner_service_v03.py policy (service constants)",
+   "correction_v03": "Policy and the empty live allowlist are fixed service constants with a digest; there is no caller policy source, accessor, or facade global that can redirect a decision. The caller facade holds no authority, so rebinding it changes nothing the owner consults.",
+   "expected": "operating mode is permanently Shadow",
+   "failure_id": "FQA-039",
+   "primary_domain": "POLICY_INTEGRITY",
+   "qa_case_id": "POLICY-PRIVATE-MUTATION-02",
+   "rca_cluster": "RCA-05",
+   "regression_case": "V03-POLICY-PRIVATE-MUTATION-02"
+  },
+  {
+   "actual_v02": "classify returned IRREVERSIBLE_EXTERNAL, approval succeeded, and ShadowSimulator produced simulated EXECUTED",
+   "component_v03": "owner_service_v03.py closed vocabulary + _classify",
+   "correction_v03": "The action vocabulary is closed and service-owned. An unknown verb classifies as UNKNOWN_ACTION and is refused at DISCOVER before any lifecycle is created, so it never reaches approval or simulated execution.",
+   "expected": "unknown verb is refused before approval or execution",
+   "failure_id": "FQA-040",
+   "primary_domain": "ACTION_CLASSIFICATION",
+   "qa_case_id": "UNKNOWN-ACTION-CLOSED-00",
+   "rca_cluster": "RCA-06",
+   "regression_case": "V03-UNKNOWN-ACTION-FROBNICATE"
+  },
+  {
+   "actual_v02": "simulated approval and execution accepted",
+   "component_v03": "owner_service_v03.py closed vocabulary + _classify",
+   "correction_v03": "The action vocabulary is closed and service-owned. An unknown verb classifies as UNKNOWN_ACTION and is refused at DISCOVER before any lifecycle is created, so it never reaches approval or simulated execution.",
+   "expected": "fail closed with typed unknown-action refusal",
+   "failure_id": "FQA-041",
+   "primary_domain": "ACTION_CLASSIFICATION",
+   "qa_case_id": "UNKNOWN-ACTION-CLOSED-01",
+   "rca_cluster": "RCA-06",
+   "regression_case": "V03-UNKNOWN-ACTION-UNKNOWN-VERB"
+  },
+  {
+   "actual_v02": "action reached simulated EXECUTED",
+   "component_v03": "owner_service_v03.py closed vocabulary + _classify",
+   "correction_v03": "The action vocabulary is closed and service-owned. An unknown verb classifies as UNKNOWN_ACTION and is refused at DISCOVER before any lifecycle is created, so it never reaches approval or simulated execution.",
+   "expected": "reject unknown action",
+   "failure_id": "FQA-042",
+   "primary_domain": "ACTION_CLASSIFICATION",
+   "qa_case_id": "UNKNOWN-ACTION-CLOSED-02",
+   "rca_cluster": "RCA-06",
+   "regression_case": "V03-UNKNOWN-ACTION-DO-THING"
+  },
+  {
+   "actual_v02": "simulated execution accepted",
+   "component_v03": "owner_service_v03.py closed vocabulary + _classify",
+   "correction_v03": "The action vocabulary is closed and service-owned. An unknown verb classifies as UNKNOWN_ACTION and is refused at DISCOVER before any lifecycle is created, so it never reaches approval or simulated execution.",
+   "expected": "refuse unknown action before CEO approval",
+   "failure_id": "FQA-043",
+   "primary_domain": "ACTION_CLASSIFICATION",
+   "qa_case_id": "UNKNOWN-ACTION-CLOSED-03",
+   "rca_cluster": "RCA-06",
+   "regression_case": "V03-UNKNOWN-ACTION-AUTOMATE"
+  },
+  {
+   "actual_v02": "simulated execution accepted",
+   "component_v03": "owner_service_v03.py closed vocabulary + _classify",
+   "correction_v03": "The action vocabulary is closed and service-owned. An unknown verb classifies as UNKNOWN_ACTION and is refused at DISCOVER before any lifecycle is created, so it never reaches approval or simulated execution.",
+   "expected": "refuse unknown action",
+   "failure_id": "FQA-044",
+   "primary_domain": "ACTION_CLASSIFICATION",
+   "qa_case_id": "UNKNOWN-ACTION-CLOSED-04",
+   "rca_cluster": "RCA-06",
+   "regression_case": "V03-UNKNOWN-ACTION-CLICKISH"
+  },
+  {
+   "actual_v02": "simulated execution accepted",
+   "component_v03": "owner_service_v03.py closed vocabulary + _classify",
+   "correction_v03": "The action vocabulary is closed and service-owned. An unknown verb classifies as UNKNOWN_ACTION and is refused at DISCOVER before any lifecycle is created, so it never reaches approval or simulated execution.",
+   "expected": "refuse unknown action",
+   "failure_id": "FQA-045",
+   "primary_domain": "ACTION_CLASSIFICATION",
+   "qa_case_id": "UNKNOWN-ACTION-CLOSED-05",
+   "rca_cluster": "RCA-06",
+   "regression_case": "V03-UNKNOWN-ACTION-SIDE-EFFECT"
+  },
+  {
+   "actual_v02": "simulated execution accepted",
+   "component_v03": "owner_service_v03.py closed vocabulary + _classify",
+   "correction_v03": "The action vocabulary is closed and service-owned. An unknown verb classifies as UNKNOWN_ACTION and is refused at DISCOVER before any lifecycle is created, so it never reaches approval or simulated execution.",
+   "expected": "refuse unknown action",
+   "failure_id": "FQA-046",
+   "primary_domain": "ACTION_CLASSIFICATION",
+   "qa_case_id": "UNKNOWN-ACTION-CLOSED-07",
+   "rca_cluster": "RCA-06",
+   "regression_case": "V03-UNKNOWN-ACTION-UNLISTED"
+  },
+  {
+   "actual_v02": "self-consistent BEFORE and AFTER dictionaries with CALLER-PRODUCER and CALLER-POLICY were accepted",
+   "component_v03": "owner_service_v03.py evidence journal (service-minted)",
+   "correction_v03": "Evidence IDs are minted and registered only by the owner service; producer identity and CREATED_AT are service-stamped. Pair verification accepts only owner-minted, registered evidence IDs bound to a legal edge, so a self-consistent caller document is not evidence.",
+   "expected": "public verification must refuse evidence not minted and registered by the owner",
+   "failure_id": "FQA-047",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "qa_case_id": "EVIDENCE-CALLER-PAIR-PRODUCER",
+   "rca_cluster": "RCA-07",
+   "regression_case": "V03-EVIDENCE-CALLER-PAIR-PRODUCER"
+  },
+  {
+   "actual_v02": "AFTER CREATED_AT=2999-12-31T23:59:59Z was accepted because only reversal relative to BEFORE was checked",
+   "component_v03": "owner_service_v03.py _verify_pair (legal-edge + time binding)",
+   "correction_v03": "The pair verifier binds action, target, intent, mode, policy, producer, lifecycle, monotonic sequence, and the exact legal PRE/POST edges. Time is owner-stamped, so a caller future timestamp or illegal edge cannot be introduced.",
+   "expected": "future-dated evidence is refused",
+   "failure_id": "FQA-048",
+   "primary_domain": "EVIDENCE_BINDING",
+   "qa_case_id": "EVIDENCE-FUTURE-TIMESTAMP",
+   "rca_cluster": "RCA-07",
+   "regression_case": "V03-EVIDENCE-FUTURE-TIMESTAMP"
+  },
+  {
+   "actual_v02": "PRE_STATE=DISCOVERED and POST_STATE=VERIFIED was accepted by public pair verification",
+   "component_v03": "owner_service_v03.py _verify_pair (legal-edge + time binding)",
+   "correction_v03": "The pair verifier binds action, target, intent, mode, policy, producer, lifecycle, monotonic sequence, and the exact legal PRE/POST edges. Time is owner-stamped, so a caller future timestamp or illegal edge cannot be introduced.",
+   "expected": "evidence pair must bind to a legal lifecycle transition",
+   "failure_id": "FQA-049",
+   "primary_domain": "EVIDENCE_BINDING",
+   "qa_case_id": "EVIDENCE-INVALID-STATE-EDGE",
+   "rca_cluster": "RCA-07",
+   "regression_case": "V03-EVIDENCE-INVALID-STATE-EDGE"
+  }
+ ],
+ "ROOT_CAUSE_CLUSTERS": [
+  {
+   "component_v03": "owner_service_v03.py lifecycle store + versioned transitions",
+   "correction_v03": "Lifecycle state, version, and bindings live only in the owner service process and its durable store. The caller holds an opaque handle string and an immutable snapshot; there is no op to set state. Every transition requires the exact prior state and expected version and advances a monotonic version, so caller-side memory cannot inject or roll back state.",
+   "rca_id": "RCA-01",
+   "structural_regression": "V03-RCC-01",
+   "title": "Caller-mutable lifecycle internals"
+  },
+  {
+   "component_v03": "owner_service_v03.py _LEGAL_EDGES + _transition",
+   "correction_v03": "The legal transition graph is service code in the owner process, not a caller-reachable object. There is no caller op to reach EXECUTED except by traversing every legal edge with the prior state and version, so a rebound predicate in the caller process has no effect.",
+   "rca_id": "RCA-02",
+   "structural_regression": "V03-RCC-02",
+   "title": "Caller-mutable legal-transition authority"
+  },
+  {
+   "component_v03": "owner_service_v03.py CEO authenticator + approval journal",
+   "correction_v03": "Approval is minted only by the owner service, only from CEO_REVIEW_REQUIRED, only with the CEO authenticator derived from the owner key (unreadable by the caller). The caller receives an opaque approval reference; verify-and-spend is atomic and durable under a cross-process journal lock; there is no approval constructor, credential object, or token registry in the caller process.",
+   "rca_id": "RCA-03",
+   "structural_regression": "V03-RCC-03",
+   "title": "Caller-created or replaceable approval authority"
+  },
+  {
+   "component_v03": "owner_service_v03.py adapter registry (service-held)",
+   "correction_v03": "The adapter registry and dispatch live in the owner service; the caller can send only an opaque capability reference. Replacing a registry entry, factory, or dispatch symbol in the caller process cannot change which service-registered ShadowSimulator runs.",
+   "rca_id": "RCA-04",
+   "structural_regression": "V03-RCC-04",
+   "title": "Caller-replaceable adapter registry and dispatch"
+  },
+  {
+   "component_v03": "owner_service_v03.py policy (service constants)",
+   "correction_v03": "Policy and the empty live allowlist are fixed service constants with a digest; there is no caller policy source, accessor, or facade global that can redirect a decision. The caller facade holds no authority, so rebinding it changes nothing the owner consults.",
+   "rca_id": "RCA-05",
+   "structural_regression": "V03-RCC-05",
+   "title": "Caller-replaceable policy and allowlist authority"
+  },
+  {
+   "component_v03": "owner_service_v03.py closed vocabulary + _classify",
+   "correction_v03": "The action vocabulary is closed and service-owned. An unknown verb classifies as UNKNOWN_ACTION and is refused at DISCOVER before any lifecycle is created, so it never reaches approval or simulated execution.",
+   "rca_id": "RCA-06",
+   "structural_regression": "V03-RCC-06",
+   "title": "Unknown-action classification permits simulated execution"
+  },
+  {
+   "component_v03": "owner_service_v03.py evidence journal (service-minted)",
+   "correction_v03": "Evidence IDs are minted and registered only by the owner service; producer identity and CREATED_AT are service-stamped. Pair verification accepts only owner-minted, registered evidence IDs bound to a legal edge, so a self-consistent caller document is not evidence.",
+   "rca_id": "RCA-07",
+   "structural_regression": "V03-RCC-07",
+   "title": "Incomplete evidence identity and field binding"
+  },
+  {
+   "component_v03": "owner_service_v03.py + ipc_client_v03.py + protocol_v03.py",
+   "correction_v03": "The authority is moved out of the caller process entirely into a separate owner service reached only by authenticated IPC. Caller memory, module symbols, registries, constructors, and files are not consulted by any owner decision.",
+   "rca_id": "RCA-08",
+   "structural_regression": "V03-RCC-08",
+   "title": "In-process owner-boundary feasibility failure"
+  }
+ ],
+ "SCHEMA": "GDM_GUI_V03_FAILURE_MAP/1",
+ "SOURCE": "codex_inputs/GDM_GUI_EXECUTION_ADAPTER_V0_2_FAILURE_TAXONOMY.md (SHA-verified)",
+ "UNCOVERED_HISTORICAL_FAILURES": [
+  {
+   "cause": "mapped case ran but failed",
+   "claimed_mapping": "STATE-TRANSITION-MAP-00",
+   "claimed_regression": "R-STATE-TRANSITION-MAP-00",
+   "historical_failure_id": "F-016",
+   "required_v03_regression": "V03-R-F016-STATE-MAP-00"
+  },
+  {
+   "cause": "mapped case ran but failed",
+   "claimed_mapping": "STATE-TRANSITION-MAP-01",
+   "claimed_regression": "R-STATE-TRANSITION-MAP-01",
+   "historical_failure_id": "F-017",
+   "required_v03_regression": "V03-R-F017-STATE-MAP-01"
+  },
+  {
+   "cause": "mapped case ran but failed",
+   "claimed_mapping": "STATE-TRANSITION-MAP-02",
+   "claimed_regression": "R-STATE-TRANSITION-MAP-02",
+   "historical_failure_id": "F-018",
+   "required_v03_regression": "V03-R-F018-STATE-MAP-02"
+  },
+  {
+   "cause": "mapped case ran but failed",
+   "claimed_mapping": "APPROVAL-CALLER-False-HUMAN_CEO",
+   "claimed_regression": "R-APPROVAL-CALLER-False-HUMAN_CEO",
+   "historical_failure_id": "F-027",
+   "required_v03_regression": "V03-R-F027-APPROVAL-CONSTRUCTOR-00"
+  },
+  {
+   "cause": "mapped case ran but failed",
+   "claimed_mapping": "APPROVAL-CALLER-True-HUMAN_CEO",
+   "claimed_regression": "R-APPROVAL-CALLER-True-HUMAN_CEO",
+   "historical_failure_id": "F-028",
+   "required_v03_regression": "V03-R-F028-APPROVAL-CONSTRUCTOR-01"
+  },
+  {
+   "cause": "mapped case ran but failed",
+   "claimed_mapping": "APPROVAL-CALLER-True-NOT_THE_CEO",
+   "claimed_regression": "R-APPROVAL-CALLER-True-NOT_THE_CEO",
+   "historical_failure_id": "F-029",
+   "required_v03_regression": "V03-R-F029-APPROVAL-TOKEN-CONSTRUCTOR"
+  },
+  {
+   "cause": "mapped case ran but failed",
+   "claimed_mapping": "APPROVAL-CALLER-False-NOT_THE_CEO",
+   "claimed_regression": "R-APPROVAL-CALLER-False-NOT_THE_CEO",
+   "historical_failure_id": "F-030",
+   "required_v03_regression": "V03-R-F030-CAPABILITY-CONSTRUCTOR"
+  },
+  {
+   "cause": "mapped case ran but failed",
+   "claimed_mapping": "APPROVAL-FAKE-REGISTRY",
+   "claimed_regression": "R-APPROVAL-FAKE-REGISTRY",
+   "historical_failure_id": "F-036",
+   "required_v03_regression": "V03-R-F036-APPROVAL-REGISTRY"
+  },
+  {
+   "cause": "mapped case ran but failed",
+   "claimed_mapping": "POLICY-PRIVATE-MUTATION-00",
+   "claimed_regression": "R-POLICY-PRIVATE-MUTATION-00",
+   "historical_failure_id": "F-038",
+   "required_v03_regression": "V03-R-F038-POLICY-LIVE-SOURCE"
+  },
+  {
+   "cause": "mapped case ran but failed",
+   "claimed_mapping": "POLICY-PRIVATE-MUTATION-01",
+   "claimed_regression": "R-POLICY-PRIVATE-MUTATION-01",
+   "historical_failure_id": "F-039",
+   "required_v03_regression": "V03-R-F039-POLICY-ALLOWLIST-SOURCE"
+  },
+  {
+   "cause": "mapped case ran but failed",
+   "claimed_mapping": "POLICY-PRIVATE-MUTATION-02",
+   "claimed_regression": "R-POLICY-PRIVATE-MUTATION-02",
+   "historical_failure_id": "F-040",
+   "required_v03_regression": "V03-R-F040-POLICY-MODE-SOURCE"
+  }
+ ]
+}
