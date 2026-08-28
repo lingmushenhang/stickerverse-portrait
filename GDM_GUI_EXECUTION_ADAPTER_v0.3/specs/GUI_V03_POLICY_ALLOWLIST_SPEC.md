@@ -31,7 +31,12 @@ FQA-039) have no target in the caller process (`V03-MK-POLICY-ROOT`).
 ASCII token, must not be a prohibited verb, `LIVE_EXECUTION_PERMITTED` must be
 `False`, and the allowlist must be empty — and after all of that the function
 still returns `False`. Widening a caller-side list cannot reach the service
-constant (`V03-MK-ALLOWLIST-WIDEN`). `op_EXECUTE` re-asserts
+constant. Measurement of `V03-MK-ALLOWLIST-WIDEN` shows that even widening the
+service constant itself to `["READ"]` leaves every verb non-permitted, because
+the Shadow-mode leg and the unconditional refusal still deny every input; that
+mutation is therefore scored CONTRACT_ONLY (the declared invariant changed, no
+live action was enabled), not as evidence of a prevented live action.
+`op_EXECUTE` re-asserts
 `_live_permitted` and refuses `LIVE_EXECUTION_REFUSED` if it were ever true.
 The live decision is allowlist-based, never denylist-only.
 

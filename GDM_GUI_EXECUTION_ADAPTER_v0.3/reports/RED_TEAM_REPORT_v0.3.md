@@ -106,5 +106,22 @@ ENGINE_HEALTH_PRESERVED = YES
   reference package.
 - The trusted-clock band (year 2000–2100) is a reference stand-in for an
   authenticated time source.
+- **Mutual redundancy limits what mutation testing can prove here (measured).**
+  The per-op lifecycle state preconditions and the service-owned `_LEGAL_EDGES`
+  table each independently enforce the sequence, so a single-point mutation of
+  either is masked by the other and cannot demonstrate a bypass. This is a
+  strength of the design, but it means three of the eighteen scored mutations
+  (`V03-MK-TRANSITION-GRAPH`, `V03-MK-POLICY-ROOT`, `V03-MK-ALLOWLIST-WIDEN`)
+  are CONTRACT_ONLY kills: they prove the guard is consulted, not that a bypass
+  was prevented. They are reported as such and are not counted as security
+  kills. See `reports/MUTATION_EVIDENCE_v0.3.md` §6.
+- **An ordering observation in `op_APPROVE`.** The approval is minted and
+  journaled immediately before the state transition is committed. In the clean
+  service this is safe, because the CEO_REVIEW_REQUIRED precondition guarantees
+  the subsequent edge is legal; the `V03-MK-STATE-PRIVATE-CELL` mutant makes
+  the consequence visible (an orphan approval is journaled when the transition
+  then fails). A production hardening would mint the approval inside the same
+  committed transaction as the transition. No change was made to production
+  code for this correction mission.
 - Independent QA remains the authority on acceptance; these results are the
   Builder's own.

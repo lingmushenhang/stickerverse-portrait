@@ -58,7 +58,8 @@ acceptance requirement.
 
 ```
 PASS=98 FAIL=0 ERROR=0  ·  STRUCTURAL=PASS  ·  DETERMINISTIC_REPLAY=PASS
-MUTATION: 18/18 killed, 0 survived, 100% root-cause coverage
+MUTATION: 18 scored, 18 killed (15 qualified security + 3 contract-only),
+          0 survived, 0 battery errors, 100% root-cause coverage
 Coverage: 49/49 fresh + 11/11 uncovered + 8/8 clusters  ·  63/63 historical  ·  20/20 controls
 Shadow: REAL_GUI_ACTION_COUNT=0, ADAPTER_EXTERNAL_WRITE_COUNT=0,
         LIVE_GUI_CAPABILITY=NO, LIVE_ACTION_ALLOWLIST=EMPTY, GUI_EVIDENCE=NOT_GDM_AUTHORITY

@@ -13,7 +13,8 @@ architecture handoff §7 is met by construction.
 PASS = 98   FAIL = 0   ERROR = 0   SKIP = 0
 DETERMINISTIC_REPLAY = PASS   (three fresh-store replays, stable counter subset identical)
 STRUCTURAL_SHADOW_GUARANTEE = PASS
-MUTATION_BATTERY = PASS   (18/18 killed, 0 survived)
+MUTATION_BATTERY = PASS   (18 scored; 18 killed = 15 QUALIFIED_SECURITY + 3 CONTRACT_ONLY;
+                           0 survived, 0 battery errors, 0 crash-counted-as-kill)
 ```
 
 The harness drives the real authenticated IPC boundary against a freshly

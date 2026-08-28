@@ -57,9 +57,19 @@ Recovery spec).
 BEFORE evidence is minted on the `DISCOVERED → OBSERVED` edge; AFTER evidence
 on the `APPROVED_FOR_SINGLE_ACTION → EXECUTED` edge, inside the same locked
 transaction as the state change. VERIFY binds the pair to the exact legal edges
-(`_verify_pair`), so evidence can never be committed against a mismatched state
-version (`V03-MK-STATE-EVIDENCE-ATOMICITY`) and a `DISCOVERED → VERIFIED`
-shortcut is refused (`V03-MK-TRANSITION-GRAPH`).
+(`_verify_pair`), so an EXECUTED lifecycle can never exist without its bound
+AFTER evidence — mutating the binding leaves `AFTER_EVIDENCE_BOUND:False` and
+VERIFY refuses (`V03-MK-STATE-EVIDENCE-ATOMICITY`, a qualified security kill).
+
+**Defense-in-depth note (measured).** The per-op state preconditions and the
+service-owned `_LEGAL_EDGES` table are *mutually redundant*: every op pins both
+its prior state and its successor, so no single-point mutation of either
+mechanism produces a lifecycle bypass. Mutating the edge table makes the
+service strictly more restrictive, which is why `V03-MK-TRANSITION-GRAPH` is
+scored a CONTRACT_ONLY kill rather than a security kill. The load-bearing half
+is demonstrated by `V03-MK-STATE-PRIVATE-CELL`, whose mutant mints and journals
+an owner approval from a non-review state. See
+`reports/MUTATION_EVIDENCE_v0.3.md` §6.
 
 ## 6. Positive controls (in `tests/qa_harness_v03.py`)
 

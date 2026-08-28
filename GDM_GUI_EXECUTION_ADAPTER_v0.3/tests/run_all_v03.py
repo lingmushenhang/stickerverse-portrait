@@ -104,10 +104,17 @@ def main():
 
     for key in ("MUTATIONS_SURVIVED", "BATTERY_ERROR_COUNT",
                 "MUTATION_ID_DUPLICATE_COUNT", "MUTATION_BODY_DUPLICATE_COUNT",
-                "MUTATION_APPLICATION_ERROR"):
+                "MUTATION_APPLICATION_ERROR", "MUTATION_AMBIGUOUS_SITE_COUNT",
+                "SECURITY_SEMANTIC_FALSE_KILL_COUNT", "CRASH_COUNTED_AS_KILL",
+                "TIMEOUT_COUNTED_AS_KILL", "SUITE_ABORT_COUNTED_AS_KILL",
+                "MISSING_OUTPUT_COUNTED_AS_KILL",
+                "REDUNDANT_DEFENSE_MUTANT_UNSCORED_COUNT"):
         if battery.get(key) != "0":
             report["ok"] = False
             report["problems"].append("%s=%s" % (key, battery.get(key)))
+    if battery.get("ENGINE_HEALTH_PRESERVED") != "YES":
+        report["ok"] = False
+        report["problems"].append("battery engine health not preserved")
     for key in ("REAL_DRIVER_IMPORT_COUNT", "DYNAMIC_DRIVER_LOAD_PATH_COUNT",
                 "LIVE_EXECUTION_PATH_COUNT", "SUBPROCESS_EXECUTION_PATH_COUNT",
                 "NETWORK_EXECUTION_PATH_COUNT"):
@@ -130,6 +137,13 @@ def main():
             final.get("ROOT_CAUSE_CLUSTERS_REMEDIATED"),
         "V03_SCORED_MUTATIONS": battery.get("V03_SCORED_MUTATIONS"),
         "MUTATIONS_KILLED": battery.get("MUTATIONS_KILLED"),
+        "QUALIFIED_SECURITY_KILL_COUNT":
+            battery.get("QUALIFIED_SECURITY_KILL_COUNT"),
+        "CONTRACT_ONLY_KILL_COUNT": battery.get("CONTRACT_ONLY_KILL_COUNT"),
+        "SECURITY_SEMANTIC_FALSE_KILL_COUNT":
+            battery.get("SECURITY_SEMANTIC_FALSE_KILL_COUNT"),
+        "CRASH_COUNTED_AS_KILL": battery.get("CRASH_COUNTED_AS_KILL"),
+        "BATTERY_ERROR_COUNT": battery.get("BATTERY_ERROR_COUNT"),
         "MUTATIONS_SURVIVED": battery.get("MUTATIONS_SURVIVED"),
         "MUTATION_ROOT_CAUSE_COVERAGE":
             battery.get("MUTATION_ROOT_CAUSE_COVERAGE"),
