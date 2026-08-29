@@ -103,18 +103,30 @@ QA should independently:
   outcomes and that contract-only kills are not counted as security coverage.
 - Keep transport evidence, GUI evidence and GDM authority as separate domains.
 
-## 5. Two results QA should look at closely
+## 5. Results QA should look at closely
 
-Both are places where this build reports something other than the number a
+Each is a place where this build reports something other than the number a
 reader might expect, and says so rather than manufacturing the expected value.
 
-1. **Kill-point dispositions.** The handoff's kill-point table — derived from
-   the v0.3 architecture — expects `QUARANTINE` and `RECONCILIATION_REQUIRED`
-   at four of the eight points. Those describe orphan and partially-applied
-   states, which v0.4 cannot produce. The measured dispositions are four
-   `ROLLBACK` and four `ROLL_FORWARD`, and the two missing dispositions are
-   proven separately by forcing the ambiguity directly. See
-   `specs/SPEC_09_RECOVERY_AND_RESTART.md`.
+1. **Kill-point dispositions, and the one disposition never exercised.** The
+   handoff's kill-point table — derived from the v0.3 architecture — expects
+   `QUARANTINE` and `RECONCILIATION_REQUIRED` at four of the eight points.
+   Those describe orphan and partially-applied states, which v0.4 cannot
+   produce. The measured dispositions are four `ROLLBACK` and four
+   `ROLL_FORWARD`; the two are proven separately by forcing the ambiguity
+   directly (`RT-WITNESS-DIVERGENCE`, `RT-CORRUPT-STORE-QUARANTINE`).
+   That accounts for four of the five dispositions. The fifth, `FATAL_STOP`,
+   is **specified and implemented but never exercised**:
+   `NATURALLY_REACHED_FATAL_STOP_COUNT = 0`, and nothing here — no harness
+   case and no mutation probe — drives a live owner *start* into either of its
+   two conditions (image mismatch, or a bootstrap epoch the witness did not
+   open).
+   `FT-030` calls `verify_release_image()` directly and shows it refusing a
+   replaced image; `RT-EXECUTABLE-IDENTITY` shows separately that a one-byte
+   edit anywhere in the pinned closure changes the release digest. Both prove
+   machinery underneath the condition, neither observes the disposition, and
+   neither is counted as if it did. No `FATAL_STOP` test was invented to close
+   the gap. See `specs/SPEC_09_RECOVERY_AND_RESTART.md`.
 2. **Two measured redundancies.** The service-owned edge table is masked on the
    lifecycle path by the per-operation state preconditions, and
    `require_healthy()` is masked by the external witness. Both mutants are
@@ -122,17 +134,71 @@ reader might expect, and says so rather than manufacturing the expected value.
    neither security coverage nor hidden survivors. See
    `reports/MUTATION_EVIDENCE_v0.4.md` §4.
 
-3. **One measured residual the witness cannot close.** A consistent snapshot
+3. **The same-UID residual, stated in full.** `SO_PEERCRED` validates the
+   **peer UID** of the connecting process, and nothing beyond it. In this
+   Shadow Reference environment the caller and the owner service run under the
+   **same OS UID** — measured by `CONTRACT-SAME-UID-RESIDUAL`, not assumed:
+
+   ```
+   SO_PEERCRED_VALIDATION_IMPLEMENTED  YES              measured
+   CALLER_AND_OWNER_SHARE_OS_UID       YES              measured
+   SAME_UID_AUTHORITY_OVERCLAIM        0                measured
+   SO_PEERCRED_PROVES                  PEER_UID_ONLY    declared
+   ```
+
+   The first three are measurements (source scan, live `peer_identity()` read
+   against `os.getuid()`, document scan). The fourth is a **declaration** and is
+   listed as one in `DECLARED_COUNTERS` — no code can measure what a kernel
+   mechanism cannot prove. QA should hold the distinction: this package reports
+   declarations as declarations, and a reviewer who reads all four as measured
+   would be crediting it with more than it claims.
+
+   **Same-UID peer credentials alone therefore do not provide production-grade
+   caller/owner separation.** A same-UID caller can reach the owner's files
+   directly, so the peer check is a hygiene and mis-wiring control here, not an
+   authority boundary. Neither does the rest of the architecture supply that
+   boundary: against an actor already holding this UID, supervisor key custody,
+   image and interpreter pinning, supervisor-owned endpoint binding and the
+   external witness are none of them authority boundaries either. Item 4
+   measures **one** instance of that and no more — a store-plus-witness
+   snapshot accepted on restore. `CONTRACT-FULL-SNAPSHOT-RESIDUAL` sets only
+   `FULL_SYSTEM_SNAPSHOT_RESTORE_REFUSED` and
+   `FULL_SYSTEM_SNAPSHOT_RESIDUAL_DOCUMENTED`; it probes neither key custody
+   nor image pinning nor endpoint binding, so the wider statement follows from
+   the same filesystem access rather than from a second measurement, and QA
+   should treat it as reasoning rather than as a measured result. What the rest
+   of the architecture does close is the v0.3 cluster in which the *caller*
+   chose the owner's identity; that is a real, measured improvement, and it is
+   not caller/owner separation.
+
+   Production Authority requires the separately ratified production isolation
+   boundary defined by the architecture handoff — owner under its own OS
+   account, witness as an external service. Both of the counters that record
+   this are declarations, not measurements:
+   `SEPARATE_OS_ACCOUNT_REQUIRED_FOR_PRODUCTION_AUTHORITY = YES` (an
+   architecture requirement) and `PRODUCTION_SEPARATE_ACCOUNT_RATIFIED = NO`
+   (a Human CEO status no code can observe). Until then:
+   `TARGET_MODE = SHADOW_REFERENCE_ONLY` (read back from a live owner
+   `STATUS`), `LIVE_GUI_CAPABILITY = NO` and `PRODUCTION_AUTHORITY = NO` (read
+   from the owner's policy by the structural guarantee), and
+   `CALLER_SPAWNED_PROCESS_IS_FINAL_AUTHORITY = NO` (neither of those —
+   derived by scanning `caller_v04.py` for any launch primitive, finding none).
+
+   QA should attack this directly rather than take it on trust: connect from
+   another UID, and confirm that nothing in the package claims `SO_PEERCRED`
+   proves more than the peer UID.
+
+4. **One measured residual the witness cannot close.** A consistent snapshot
    of the store AND the witness root, restored together, is accepted
    (`FULL_SYSTEM_SNAPSHOT_RESTORE_REFUSED = NO`, measured by
    `CONTRACT-FULL-SNAPSHOT-RESIDUAL`). It needs filesystem access to the
-   supervisor roots, so it is the same root cause as the same-UID residual and
-   is closed by the same production control (separate OS account), with
-   handoff §9D's external witness *service* closing it even against an
+   supervisor roots, so it is the same root cause as the same-UID residual in
+   item 3 and is closed by the same production control (separate OS account),
+   with handoff §9D's external witness *service* closing it even against an
    owner-privileged actor. QA should confirm this is reported and not
    contradicted anywhere in the package.
 
-4. **The pre-commit adversarial audit changed the code.** Ten independent
+5. **The pre-commit adversarial audit changed the code.** Ten independent
    skeptics were run against the built package before the commit; they found a
    blocking anti-rollback defect (a crafted durable prepare could roll a stale
    store forward), a blocking recovery-totality defect, and several overstated

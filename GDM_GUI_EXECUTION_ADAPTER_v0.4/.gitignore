@@ -1,0 +1,48 @@
+# GDM GUI Execution Adapter v0.4 — package-local ignore rules.
+#
+# Scope: runtime and test scratch that this package's own design can create
+# INSIDE the package directory. No rule may match a shipped artifact — no
+# source, spec, report, ledger, inventory, QA evidence or authority input.
+# Verified with `git check-ignore --no-index` over every committed package
+# file: zero matches.
+#
+# The set is drawn from the runtime scratch `tools/gen_ledger_v04.py` refuses
+# to ship (its RUNTIME_SCRATCH_PATTERNS / runtime_scratch() check), narrowed to
+# the names this design actually writes. Two deviations, stated rather than
+# glossed over:
+#
+#   * `*.py[cod]` also covers `.pyd`, which the ledger does not enumerate. It
+#     is kept because it is the standard bytecode/extension class and nothing
+#     shipped can match it.
+#   * the ledger's `.log`, `.pid`, `.swp` and `.DS_Store` patterns are omitted:
+#     nothing in this design writes them, and a rule that excludes nothing
+#     does not make the rule set narrower.
+
+# Cached bytecode. The suites set PYTHONDONTWRITEBYTECODE=1 for their own
+# children, but a direct `python3 tests/qa_harness_v04.py` does not, and this
+# is the only scratch ever observed inside the package.
+__pycache__/
+*.py[cod]
+
+# Temporary owner roots. tests/ and mutation/ create these with
+# tempfile.mkdtemp(prefix="gdm-v04-...") — prefixes qa, tx, mk, img, w,
+# battery — which land here if TMPDIR points into the package.
+gdm-v04-*/
+
+# Owner, supervisor and witness runtime state written inside an owner root
+# (impl/supervisor_v04.py, impl/store_v04.py, impl/witness_v04.py).
+# SQLite runs in WAL mode, hence the -wal/-shm companions.
+owner.db
+owner.db-wal
+owner.db-shm
+owner_key.bin
+witness_key.bin
+witness.json
+supervisor.json
+.witness.lock
+*.sock
+
+# The witness record is written atomically: impl/witness_v04.py:83 creates
+# `witness.json.tmp` and os.replace()s it into place, so a crash mid-write can
+# strand the temp file. The ledger rejects it via `.tmp`; so does this.
+witness.json.tmp

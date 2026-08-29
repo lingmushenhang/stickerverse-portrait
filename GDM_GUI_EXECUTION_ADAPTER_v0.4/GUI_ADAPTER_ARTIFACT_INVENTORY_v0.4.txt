@@ -16,13 +16,14 @@ DIRECTORY ROLES
   tests          QA harness, structural guarantee, release gate
   tools          generators (matrix, inventory, ledger, failure map)
 
-FILES (52, excluding this inventory and cached bytecode)
+FILES (53, excluding this inventory and cached bytecode)
 
 [(root)]
+  .gitignore                                                         2036 bytes
   CODEX_INPUT_ROLES_v0.4.txt                                          827 bytes
-  GDM_GUI_ADAPTER_V04_SHA256SUMS.txt                                 4991 bytes
-  GUI_ADAPTER_QA_HANDOFF_v0.4.md                                    10046 bytes
-  README_v0.4.md                                                     5121 bytes
+  GDM_GUI_ADAPTER_V04_SHA256SUMS.txt                                 5269 bytes
+  GUI_ADAPTER_QA_HANDOFF_v0.4.md                                    14200 bytes
+  README_v0.4.md                                                     8965 bytes
 [codex_inputs]
   codex_inputs/GDM_GUI_ADAPTER_V04_PORTABLE_SHA256SUMS.txt            366 bytes
   codex_inputs/GDM_GUI_EXECUTION_ADAPTER_V0_3_FAILURE_HANDOFF_SHA256SUMS.txt    16360 bytes
@@ -59,7 +60,7 @@ FILES (52, excluding this inventory and cached bytecode)
   specs/SPEC_06_LIFECYCLE_AND_APPROVAL.md                            2321 bytes
   specs/SPEC_07_ADAPTER_AND_POLICY.md                                1675 bytes
   specs/SPEC_08_EVIDENCE_IDENTITY_AND_BINDING.md                     2182 bytes
-  specs/SPEC_09_RECOVERY_AND_RESTART.md                              4878 bytes
+  specs/SPEC_09_RECOVERY_AND_RESTART.md                              8832 bytes
   specs/SPEC_10_SHADOW_BOUNDARY_AND_NON_AUTHORIZATION.md             2700 bytes
 [tests]
   tests/harness_support_v04.py                                      10334 bytes
