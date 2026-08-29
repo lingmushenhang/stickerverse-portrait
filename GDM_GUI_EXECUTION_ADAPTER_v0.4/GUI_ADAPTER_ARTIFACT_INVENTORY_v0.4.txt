@@ -1,0 +1,86 @@
+GDM GUI EXECUTION ADAPTER v0.4 - ARTIFACT INVENTORY
+PACKAGE: GDM_GUI_EXECUTION_ADAPTER_v0.4
+ARCHITECTURE_DECISION: COMBINED_PINNED_OWNER_SERVICE_ANTI_ROLLBACK_TRANSACTION_IPC_REDESIGN
+TARGET_MODE: SHADOW_REFERENCE_ONLY
+EXECUTION_MODE: SHADOW_MODE_ONLY
+STATUS: REFERENCE_PROCESS_ONLY
+PRODUCTION_AUTHORITY: NO
+LIVE_GUI_CAPABILITY: NO
+
+DIRECTORY ROLES
+  codex_inputs   SHA-verified authority inputs (read-only)
+  impl           implementation (owner service image, supervisor, caller)
+  mutation       mutation registry, probes and battery
+  reports        builder evidence reports
+  specs          architecture specifications
+  tests          QA harness, structural guarantee, release gate
+  tools          generators (matrix, inventory, ledger, failure map)
+
+FILES (52, excluding this inventory and cached bytecode)
+
+[(root)]
+  CODEX_INPUT_ROLES_v0.4.txt                                          827 bytes
+  GDM_GUI_ADAPTER_V04_SHA256SUMS.txt                                 4991 bytes
+  GUI_ADAPTER_QA_HANDOFF_v0.4.md                                    10046 bytes
+  README_v0.4.md                                                     5121 bytes
+[codex_inputs]
+  codex_inputs/GDM_GUI_ADAPTER_V04_PORTABLE_SHA256SUMS.txt            366 bytes
+  codex_inputs/GDM_GUI_EXECUTION_ADAPTER_V0_3_FAILURE_HANDOFF_SHA256SUMS.txt    16360 bytes
+  codex_inputs/GDM_GUI_EXECUTION_ADAPTER_V0_3_FAILURE_TAXONOMY.md    32931 bytes
+  codex_inputs/GDM_GUI_EXECUTION_ADAPTER_V0_4_ARCHITECTURE_HANDOFF.md    32995 bytes
+[(root)]
+  failure_map_v04.json                                              54278 bytes
+[impl]
+  impl/caller_v04.py                                                13446 bytes
+  impl/core_v04.py                                                  11419 bytes
+  impl/owner_service_v04.py                                         81720 bytes
+  impl/shadow_adapters_v04.py                                        3713 bytes
+  impl/store_v04.py                                                 12328 bytes
+  impl/supervisor_v04.py                                            18934 bytes
+  impl/wire_v04.py                                                  11051 bytes
+  impl/witness_v04.py                                               10043 bytes
+[mutation]
+  mutation/mutation_battery_v04.py                                  17961 bytes
+  mutation/mutation_probes_v04.py                                   50104 bytes
+  mutation/mutation_registry_v04.py                                 28491 bytes
+[reports]
+  reports/MUTATION_EVIDENCE_v0.4.md                                 11890 bytes
+  reports/PRECOMMIT_AUDIT_RECORD_v0.4.md                            13402 bytes
+  reports/QA_TEST_RESULTS_v0.4.md                                    8125 bytes
+  reports/RED_TEAM_REPORT_v0.4.md                                    8735 bytes
+  reports/REMEDIATION_MATRIX_v0.4.md                                11120 bytes
+  reports/STRUCTURAL_GUARANTEE_v0.4.md                               3455 bytes
+[specs]
+  specs/SPEC_01_PINNED_OWNER_SERVICE_IDENTITY.md                     3452 bytes
+  specs/SPEC_02_ANTI_ROLLBACK_WITNESS.md                             4281 bytes
+  specs/SPEC_03_ATOMIC_APPROVAL_TRANSACTION.md                       2907 bytes
+  specs/SPEC_04_CALLER_NO_FALLBACK_AUTHORITY.md                      2073 bytes
+  specs/SPEC_05_IPC_TOTALITY_AND_DEADLINES.md                        2464 bytes
+  specs/SPEC_06_LIFECYCLE_AND_APPROVAL.md                            2321 bytes
+  specs/SPEC_07_ADAPTER_AND_POLICY.md                                1675 bytes
+  specs/SPEC_08_EVIDENCE_IDENTITY_AND_BINDING.md                     2182 bytes
+  specs/SPEC_09_RECOVERY_AND_RESTART.md                              4878 bytes
+  specs/SPEC_10_SHADOW_BOUNDARY_AND_NON_AUTHORIZATION.md             2700 bytes
+[tests]
+  tests/harness_support_v04.py                                      10334 bytes
+  tests/qa_harness_v04.py                                            8593 bytes
+  tests/run_all_v04.py                                               5973 bytes
+  tests/section_clusters_v04.py                                     18060 bytes
+  tests/section_contract_v04.py                                     55982 bytes
+  tests/section_controls_v04.py                                     24670 bytes
+  tests/section_recovery_v04.py                                      5432 bytes
+  tests/section_redteam_v04.py                                      34097 bytes
+  tests/section_regressions_v04.py                                  33180 bytes
+  tests/structural_shadow_v04.py                                    20981 bytes
+[tools]
+  tools/gen_failure_map_v04.py                                       7990 bytes
+  tools/gen_inventory_v04.py                                         3161 bytes
+  tools/gen_ledger_v04.py                                            7196 bytes
+  tools/gen_matrix_v04.py                                            5941 bytes
+  tools/gen_reports_v04.py                                          18825 bytes
+  tools/verify_immutability_v04.py                                   9808 bytes
+
+This inventory does not list itself (its own size would change as it did so); its digest is in the ledger.
+The SHA-256 ledger `GDM_GUI_ADAPTER_V04_SHA256SUMS.txt` is generated LAST, after every other artifact is final, and covers every file in the package except itself.
+
+Stop for Human CEO.

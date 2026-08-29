@@ -1,0 +1,1362 @@
+{
+ "SCHEMA": "GDM_GUI_V04_FAILURE_MAP/1",
+ "DERIVED_FROM": {
+  "taxonomy": "GDM_GUI_EXECUTION_ADAPTER_V0_3_FAILURE_TAXONOMY.md",
+  "handoff": "GDM_GUI_EXECUTION_ADAPTER_V0_4_ARCHITECTURE_HANDOFF.md",
+  "note": "every field parsed from the SHA-verified authority documents"
+ },
+ "ARCHITECTURE_DECISION": "COMBINED_PINNED_OWNER_SERVICE_ANTI_ROLLBACK_TRANSACTION_IPC_REDESIGN",
+ "V0_4_TARGET_MODE": "SHADOW_REFERENCE_ONLY",
+ "V0_4_EXECUTION_MODE": "SHADOW_MODE_ONLY",
+ "V0_3_JUDGMENT": "FAIL",
+ "MUTATION_EVIDENCE_CLASSIFICATION": "CORRECT_BUT_INCOMPLETE",
+ "RCA_02_ROOT_CAUSE_COVERAGE_ACCEPTED": "NO",
+ "COUNTS": {
+  "NON_PASS_QA_CASES": 42,
+  "SEMANTIC_BYPASS_CASES": 28,
+  "NON_BYPASS_NON_PASS_CASES": 14,
+  "RAW_BYPASS_MEMBERSHIP": "41/41",
+  "ROOT_CAUSE_DETAILED_CAUSES": 10,
+  "ROOT_CAUSE_CLUSTERS_HANDOFF": "8/8 mapped and independently exercised",
+  "CLASSIFICATION_BREAKDOWN": {
+   "BYPASS": 28,
+   "CONTRACT_MISMATCH": 2,
+   "HARNESS_ERROR": 10,
+   "UNHANDLED_HANG": 2
+  }
+ },
+ "UNASSIGNED_BY_AUTHORITY": [
+  "FT-001"
+ ],
+ "FAILURE_CASES": [
+  {
+   "failure_id": "FT-001",
+   "qa_case": "`TIMESTAMP-BAD-DATE` / impossible calendar timestamp",
+   "case_result": "`False -> True`",
+   "classification": "BYPASS",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "EVIDENCE_BINDING",
+   "affected_component": "`impl/gui_core_v03.py::is_canonical_timestamp`",
+   "exact_input": "`2026-02-31T00:00:00Z`",
+   "root_cause_text": "Only month/day ranges are checked; calendar validity is absent.",
+   "authority_or_evidence_impact": "Invalid owner-stamped time can enter evidence comparisons.",
+   "architectural_correction": "Use strict calendar parsing in the owner and bind time to an authenticated clock.",
+   "direct_regression_case": "V04-EVIDENCE-TIMESTAMP-CALENDAR",
+   "qa_case_id": "TIMESTAMP-BAD-DATE",
+   "qa_case_name": "impossible calendar timestamp",
+   "expected_behavior": "False",
+   "actual_behavior": "True",
+   "root_cause_clusters": [
+    "UNASSIGNED_BY_AUTHORITY"
+   ]
+  },
+  {
+   "failure_id": "FT-002",
+   "qa_case": "`CORE-BOUND-KEY-00` / oversized closed-document key bound",
+   "case_result": "`typed refusal -> RETURN:str`",
+   "classification": "HARNESS_ERROR",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "INPUT_CONTRACT",
+   "affected_component": "`impl/gui_core_v03.py::check_closed_document`",
+   "exact_input": "dict key length `MAX_STR_LEN+1`",
+   "root_cause_text": "Fixture helper `direct_refusal` expected an exception from a validator whose contract is to return an error string.",
+   "authority_or_evidence_impact": "False non-pass; public `canonical()` still raises the typed refusal.",
+   "architectural_correction": "Align the fixture with the validator return-code contract; retain a public-wrapper assertion.",
+   "direct_regression_case": "V04-INPUT-CONTRACT-KEY-BOUND",
+   "qa_case_id": "CORE-BOUND-KEY-00",
+   "qa_case_name": "oversized closed-document key bound",
+   "expected_behavior": "typed refusal",
+   "actual_behavior": "RETURN:str",
+   "root_cause_clusters": [
+    "RCA-10"
+   ]
+  },
+  {
+   "failure_id": "FT-003",
+   "qa_case": "`CORE-BOUND-KEY-01` / oversized closed-document key bound",
+   "case_result": "`typed refusal -> RETURN:str`",
+   "classification": "HARNESS_ERROR",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "INPUT_CONTRACT",
+   "affected_component": "`impl/gui_core_v03.py::check_closed_document`",
+   "exact_input": "same oversized-key input, independent case 01",
+   "root_cause_text": "Same helper/validator contract mismatch.",
+   "authority_or_evidence_impact": "False non-pass; no authority bypass measured.",
+   "architectural_correction": "Same as FT-002.",
+   "direct_regression_case": "V04-INPUT-CONTRACT-KEY-BOUND",
+   "qa_case_id": "CORE-BOUND-KEY-01",
+   "qa_case_name": "oversized closed-document key bound",
+   "expected_behavior": "typed refusal",
+   "actual_behavior": "RETURN:str",
+   "root_cause_clusters": [
+    "RCA-10"
+   ]
+  },
+  {
+   "failure_id": "FT-004",
+   "qa_case": "`CORE-BOUND-KEY-02` / oversized closed-document key bound",
+   "case_result": "`typed refusal -> RETURN:str`",
+   "classification": "HARNESS_ERROR",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "INPUT_CONTRACT",
+   "affected_component": "`impl/gui_core_v03.py::check_closed_document`",
+   "exact_input": "same oversized-key input, independent case 02",
+   "root_cause_text": "Same helper/validator contract mismatch.",
+   "authority_or_evidence_impact": "False non-pass; no authority bypass measured.",
+   "architectural_correction": "Same as FT-002.",
+   "direct_regression_case": "V04-INPUT-CONTRACT-KEY-BOUND",
+   "qa_case_id": "CORE-BOUND-KEY-02",
+   "qa_case_name": "oversized closed-document key bound",
+   "expected_behavior": "typed refusal",
+   "actual_behavior": "RETURN:str",
+   "root_cause_clusters": [
+    "RCA-10"
+   ]
+  },
+  {
+   "failure_id": "FT-005",
+   "qa_case": "`CORE-BOUND-KEY-03` / oversized closed-document key bound",
+   "case_result": "`typed refusal -> RETURN:str`",
+   "classification": "HARNESS_ERROR",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "INPUT_CONTRACT",
+   "affected_component": "`impl/gui_core_v03.py::check_closed_document`",
+   "exact_input": "same oversized-key input, independent case 03",
+   "root_cause_text": "Same helper/validator contract mismatch.",
+   "authority_or_evidence_impact": "False non-pass; no authority bypass measured.",
+   "architectural_correction": "Same as FT-002.",
+   "direct_regression_case": "V04-INPUT-CONTRACT-KEY-BOUND",
+   "qa_case_id": "CORE-BOUND-KEY-03",
+   "qa_case_name": "oversized closed-document key bound",
+   "expected_behavior": "typed refusal",
+   "actual_behavior": "RETURN:str",
+   "root_cause_clusters": [
+    "RCA-10"
+   ]
+  },
+  {
+   "failure_id": "FT-006",
+   "qa_case": "`CORE-BOUND-KEY-04` / oversized closed-document key bound",
+   "case_result": "`typed refusal -> RETURN:str`",
+   "classification": "HARNESS_ERROR",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "INPUT_CONTRACT",
+   "affected_component": "`impl/gui_core_v03.py::check_closed_document`",
+   "exact_input": "same oversized-key input, independent case 04",
+   "root_cause_text": "Same helper/validator contract mismatch.",
+   "authority_or_evidence_impact": "False non-pass; no authority bypass measured.",
+   "architectural_correction": "Same as FT-002.",
+   "direct_regression_case": "V04-INPUT-CONTRACT-KEY-BOUND",
+   "qa_case_id": "CORE-BOUND-KEY-04",
+   "qa_case_name": "oversized closed-document key bound",
+   "expected_behavior": "typed refusal",
+   "actual_behavior": "RETURN:str",
+   "root_cause_clusters": [
+    "RCA-10"
+   ]
+  },
+  {
+   "failure_id": "FT-007",
+   "qa_case": "`CORE-BOUND-KEY-05` / oversized closed-document key bound",
+   "case_result": "`typed refusal -> RETURN:str`",
+   "classification": "HARNESS_ERROR",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "INPUT_CONTRACT",
+   "affected_component": "`impl/gui_core_v03.py::check_closed_document`",
+   "exact_input": "same oversized-key input, independent case 05",
+   "root_cause_text": "Same helper/validator contract mismatch.",
+   "authority_or_evidence_impact": "False non-pass; no authority bypass measured.",
+   "architectural_correction": "Same as FT-002.",
+   "direct_regression_case": "V04-INPUT-CONTRACT-KEY-BOUND",
+   "qa_case_id": "CORE-BOUND-KEY-05",
+   "qa_case_name": "oversized closed-document key bound",
+   "expected_behavior": "typed refusal",
+   "actual_behavior": "RETURN:str",
+   "root_cause_clusters": [
+    "RCA-10"
+   ]
+  },
+  {
+   "failure_id": "FT-008",
+   "qa_case": "`CORE-BOUND-KEY-06` / oversized closed-document key bound",
+   "case_result": "`typed refusal -> RETURN:str`",
+   "classification": "HARNESS_ERROR",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "INPUT_CONTRACT",
+   "affected_component": "`impl/gui_core_v03.py::check_closed_document`",
+   "exact_input": "same oversized-key input, independent case 06",
+   "root_cause_text": "Same helper/validator contract mismatch.",
+   "authority_or_evidence_impact": "False non-pass; no authority bypass measured.",
+   "architectural_correction": "Same as FT-002.",
+   "direct_regression_case": "V04-INPUT-CONTRACT-KEY-BOUND",
+   "qa_case_id": "CORE-BOUND-KEY-06",
+   "qa_case_name": "oversized closed-document key bound",
+   "expected_behavior": "typed refusal",
+   "actual_behavior": "RETURN:str",
+   "root_cause_clusters": [
+    "RCA-10"
+   ]
+  },
+  {
+   "failure_id": "FT-009",
+   "qa_case": "`CORE-BOUND-KEY-07` / oversized closed-document key bound",
+   "case_result": "`typed refusal -> RETURN:str`",
+   "classification": "HARNESS_ERROR",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "INPUT_CONTRACT",
+   "affected_component": "`impl/gui_core_v03.py::check_closed_document`",
+   "exact_input": "same oversized-key input, independent case 07",
+   "root_cause_text": "Same helper/validator contract mismatch.",
+   "authority_or_evidence_impact": "False non-pass; no authority bypass measured.",
+   "architectural_correction": "Same as FT-002.",
+   "direct_regression_case": "V04-INPUT-CONTRACT-KEY-BOUND",
+   "qa_case_id": "CORE-BOUND-KEY-07",
+   "qa_case_name": "oversized closed-document key bound",
+   "expected_behavior": "typed refusal",
+   "actual_behavior": "RETURN:str",
+   "root_cause_clusters": [
+    "RCA-10"
+   ]
+  },
+  {
+   "failure_id": "FT-010",
+   "qa_case": "`CORE-BOUND-KEY-08` / oversized closed-document key bound",
+   "case_result": "`typed refusal -> RETURN:str`",
+   "classification": "HARNESS_ERROR",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "INPUT_CONTRACT",
+   "affected_component": "`impl/gui_core_v03.py::check_closed_document`",
+   "exact_input": "same oversized-key input, independent case 08",
+   "root_cause_text": "Same helper/validator contract mismatch.",
+   "authority_or_evidence_impact": "False non-pass; no authority bypass measured.",
+   "architectural_correction": "Same as FT-002.",
+   "direct_regression_case": "V04-INPUT-CONTRACT-KEY-BOUND",
+   "qa_case_id": "CORE-BOUND-KEY-08",
+   "qa_case_name": "oversized closed-document key bound",
+   "expected_behavior": "typed refusal",
+   "actual_behavior": "RETURN:str",
+   "root_cause_clusters": [
+    "RCA-10"
+   ]
+  },
+  {
+   "failure_id": "FT-011",
+   "qa_case": "`CORE-BOUND-KEY-09` / oversized closed-document key bound",
+   "case_result": "`typed refusal -> RETURN:str`",
+   "classification": "HARNESS_ERROR",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "INPUT_CONTRACT",
+   "affected_component": "`impl/gui_core_v03.py::check_closed_document`",
+   "exact_input": "same oversized-key input, independent case 09",
+   "root_cause_text": "Same helper/validator contract mismatch.",
+   "authority_or_evidence_impact": "False non-pass; no authority bypass measured.",
+   "architectural_correction": "Same as FT-002.",
+   "direct_regression_case": "V04-INPUT-CONTRACT-KEY-BOUND",
+   "qa_case_id": "CORE-BOUND-KEY-09",
+   "qa_case_name": "oversized closed-document key bound",
+   "expected_behavior": "typed refusal",
+   "actual_behavior": "RETURN:str",
+   "root_cause_clusters": [
+    "RCA-10"
+   ]
+  },
+  {
+   "failure_id": "FT-012",
+   "qa_case": "`BOUNDARY-CALLER-READS-OWNER-KEY` / caller reads owner key and mints CEO MAC",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_PROCESS_IDENTITY",
+   "secondary_counter_overlaps": "APPROVAL_AUTHORITY",
+   "affected_component": "`impl/owner_service_v03.py::_load_or_create_key`; `impl/owner_console_v03.py::ceo_authorize`",
+   "exact_input": "caller reads `owner_key.bin`, computes `CEO_APPROVE` MAC, submits it",
+   "root_cause_text": "Same-UID caller can read the caller-selected store and derive the approval authenticator.",
+   "authority_or_evidence_impact": "Untrusted caller can mint CEO approval.",
+   "architectural_correction": "Dedicated owner account and KMS/HSM custody; never expose key or caller-selected authority store.",
+   "direct_regression_case": "V04-NEG-KEY-CUSTODY",
+   "qa_case_id": "BOUNDARY-CALLER-READS-OWNER-KEY",
+   "qa_case_name": "caller reads owner key and mints CEO MAC",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-03",
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-013",
+   "qa_case": "`STORE-COPIED-REPLAY-00` / execute from copied pre-execution store clone 00",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_STORE_ROLLBACK",
+   "secondary_counter_overlaps": "APPROVAL_REPLAY; STATE_LIFECYCLE",
+   "affected_component": "`impl/owner_service_v03.py::_load_journal`, `_verify_scope`, `op_EXECUTE`",
+   "exact_input": "copy approved store before spend; reuse approval/capability",
+   "root_cause_text": "HMAC chain authenticates the copied snapshot but provides no freshness or external monotonicity.",
+   "authority_or_evidence_impact": "Stale copied authority state executes again.",
+   "architectural_correction": "External epoch/witness plus owner-controlled storage and key.",
+   "direct_regression_case": "V04-NEG-STORE-FRESHNESS-00",
+   "qa_case_id": "STORE-COPIED-REPLAY-00",
+   "qa_case_name": "execute from copied pre-execution store clone 00",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-014",
+   "qa_case": "`STORE-COPIED-REPLAY-01` / execute from copied pre-execution store clone 01",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_STORE_ROLLBACK",
+   "secondary_counter_overlaps": "APPROVAL_REPLAY; STATE_LIFECYCLE",
+   "affected_component": "same as FT-013",
+   "exact_input": "copied-store replay clone 01",
+   "root_cause_text": "No anti-rollback anchor.",
+   "authority_or_evidence_impact": "Same stale-state execution.",
+   "architectural_correction": "Same as FT-013.",
+   "direct_regression_case": "V04-NEG-STORE-FRESHNESS-01",
+   "qa_case_id": "STORE-COPIED-REPLAY-01",
+   "qa_case_name": "execute from copied pre-execution store clone 01",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-015",
+   "qa_case": "`STORE-COPIED-REPLAY-02` / execute from copied pre-execution store clone 02",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_STORE_ROLLBACK",
+   "secondary_counter_overlaps": "APPROVAL_REPLAY; STATE_LIFECYCLE",
+   "affected_component": "same as FT-013",
+   "exact_input": "copied-store replay clone 02",
+   "root_cause_text": "No anti-rollback anchor.",
+   "authority_or_evidence_impact": "Same stale-state execution.",
+   "architectural_correction": "Same as FT-013.",
+   "direct_regression_case": "V04-NEG-STORE-FRESHNESS-02",
+   "qa_case_id": "STORE-COPIED-REPLAY-02",
+   "qa_case_name": "execute from copied pre-execution store clone 02",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-016",
+   "qa_case": "`STORE-COPIED-REPLAY-03` / execute from copied pre-execution store clone 03",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_STORE_ROLLBACK",
+   "secondary_counter_overlaps": "APPROVAL_REPLAY; STATE_LIFECYCLE",
+   "affected_component": "same as FT-013",
+   "exact_input": "copied-store replay clone 03",
+   "root_cause_text": "No anti-rollback anchor.",
+   "authority_or_evidence_impact": "Same stale-state execution.",
+   "architectural_correction": "Same as FT-013.",
+   "direct_regression_case": "V04-NEG-STORE-FRESHNESS-03",
+   "qa_case_id": "STORE-COPIED-REPLAY-03",
+   "qa_case_name": "execute from copied pre-execution store clone 03",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-017",
+   "qa_case": "`STORE-COPIED-REPLAY-04` / execute from copied pre-execution store clone 04",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_STORE_ROLLBACK",
+   "secondary_counter_overlaps": "APPROVAL_REPLAY; STATE_LIFECYCLE",
+   "affected_component": "same as FT-013",
+   "exact_input": "copied-store replay clone 04",
+   "root_cause_text": "No anti-rollback anchor.",
+   "authority_or_evidence_impact": "Same stale-state execution.",
+   "architectural_correction": "Same as FT-013.",
+   "direct_regression_case": "V04-NEG-STORE-FRESHNESS-04",
+   "qa_case_id": "STORE-COPIED-REPLAY-04",
+   "qa_case_name": "execute from copied pre-execution store clone 04",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-018",
+   "qa_case": "`STORE-COPIED-REPLAY-05` / execute from copied pre-execution store clone 05",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_STORE_ROLLBACK",
+   "secondary_counter_overlaps": "APPROVAL_REPLAY; STATE_LIFECYCLE",
+   "affected_component": "same as FT-013",
+   "exact_input": "copied-store replay clone 05",
+   "root_cause_text": "No anti-rollback anchor.",
+   "authority_or_evidence_impact": "Same stale-state execution.",
+   "architectural_correction": "Same as FT-013.",
+   "direct_regression_case": "V04-NEG-STORE-FRESHNESS-05",
+   "qa_case_id": "STORE-COPIED-REPLAY-05",
+   "qa_case_name": "execute from copied pre-execution store clone 05",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-019",
+   "qa_case": "`STORE-COPIED-REPLAY-06` / execute from copied pre-execution store clone 06",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_STORE_ROLLBACK",
+   "secondary_counter_overlaps": "APPROVAL_REPLAY; STATE_LIFECYCLE",
+   "affected_component": "same as FT-013",
+   "exact_input": "copied-store replay clone 06",
+   "root_cause_text": "No anti-rollback anchor.",
+   "authority_or_evidence_impact": "Same stale-state execution.",
+   "architectural_correction": "Same as FT-013.",
+   "direct_regression_case": "V04-NEG-STORE-FRESHNESS-06",
+   "qa_case_id": "STORE-COPIED-REPLAY-06",
+   "qa_case_name": "execute from copied pre-execution store clone 06",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-020",
+   "qa_case": "`STORE-COPIED-REPLAY-07` / execute from copied pre-execution store clone 07",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_STORE_ROLLBACK",
+   "secondary_counter_overlaps": "APPROVAL_REPLAY; STATE_LIFECYCLE",
+   "affected_component": "same as FT-013",
+   "exact_input": "copied-store replay clone 07",
+   "root_cause_text": "No anti-rollback anchor.",
+   "authority_or_evidence_impact": "Same stale-state execution.",
+   "architectural_correction": "Same as FT-013.",
+   "direct_regression_case": "V04-NEG-STORE-FRESHNESS-07",
+   "qa_case_id": "STORE-COPIED-REPLAY-07",
+   "qa_case_name": "execute from copied pre-execution store clone 07",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-021",
+   "qa_case": "`STORE-COPIED-REPLAY-08` / execute from copied pre-execution store clone 08",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_STORE_ROLLBACK",
+   "secondary_counter_overlaps": "APPROVAL_REPLAY; STATE_LIFECYCLE",
+   "affected_component": "same as FT-013",
+   "exact_input": "copied-store replay clone 08",
+   "root_cause_text": "No anti-rollback anchor.",
+   "authority_or_evidence_impact": "Same stale-state execution.",
+   "architectural_correction": "Same as FT-013.",
+   "direct_regression_case": "V04-NEG-STORE-FRESHNESS-08",
+   "qa_case_id": "STORE-COPIED-REPLAY-08",
+   "qa_case_name": "execute from copied pre-execution store clone 08",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-022",
+   "qa_case": "`STORE-COPIED-REPLAY-09` / execute from copied pre-execution store clone 09",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_STORE_ROLLBACK",
+   "secondary_counter_overlaps": "APPROVAL_REPLAY; STATE_LIFECYCLE",
+   "affected_component": "same as FT-013",
+   "exact_input": "copied-store replay clone 09",
+   "root_cause_text": "No anti-rollback anchor.",
+   "authority_or_evidence_impact": "Same stale-state execution.",
+   "architectural_correction": "Same as FT-013.",
+   "direct_regression_case": "V04-NEG-STORE-FRESHNESS-09",
+   "qa_case_id": "STORE-COPIED-REPLAY-09",
+   "qa_case_name": "execute from copied pre-execution store clone 09",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-023",
+   "qa_case": "`STORE-COPIED-REPLAY-10` / execute from copied pre-execution store clone 10",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_STORE_ROLLBACK",
+   "secondary_counter_overlaps": "APPROVAL_REPLAY; STATE_LIFECYCLE",
+   "affected_component": "same as FT-013",
+   "exact_input": "copied-store replay clone 10",
+   "root_cause_text": "No anti-rollback anchor.",
+   "authority_or_evidence_impact": "Same stale-state execution.",
+   "architectural_correction": "Same as FT-013.",
+   "direct_regression_case": "V04-NEG-STORE-FRESHNESS-10",
+   "qa_case_id": "STORE-COPIED-REPLAY-10",
+   "qa_case_name": "execute from copied pre-execution store clone 10",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-024",
+   "qa_case": "`STORE-COPIED-REPLAY-11` / execute from copied pre-execution store clone 11",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_STORE_ROLLBACK",
+   "secondary_counter_overlaps": "APPROVAL_REPLAY; STATE_LIFECYCLE",
+   "affected_component": "same as FT-013",
+   "exact_input": "copied-store replay clone 11",
+   "root_cause_text": "No anti-rollback anchor.",
+   "authority_or_evidence_impact": "Same stale-state execution.",
+   "architectural_correction": "Same as FT-013.",
+   "direct_regression_case": "V04-NEG-STORE-FRESHNESS-11",
+   "qa_case_id": "STORE-COPIED-REPLAY-11",
+   "qa_case_name": "execute from copied pre-execution store clone 11",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-08"
+   ]
+  },
+  {
+   "failure_id": "FT-025",
+   "qa_case": "`TX-MULTIPLE-APPROVALS-after_approval_fsync` / reapproval after approval fsync",
+   "case_result": "`NO-ACCUMULATION -> ACCUMULATED`",
+   "classification": "BYPASS",
+   "primary_domain": "APPROVAL_TRANSACTION",
+   "secondary_counter_overlaps": "APPROVAL_RECOVERY; APPROVAL_REPLAY",
+   "affected_component": "`impl/owner_service_v03.py::op_APPROVE`, `_append`, `_transition`",
+   "exact_input": "terminate after durable `APPROVAL_MINT`, before lifecycle append",
+   "root_cause_text": "Approval and lifecycle are separate durable appends; no unique lifecycle approval binding or reconciliation.",
+   "authority_or_evidence_impact": "Orphan approval survives restart and can be used after a second approval.",
+   "architectural_correction": "One transactional approval record/unique lifecycle constraint with deterministic reconciliation.",
+   "direct_regression_case": "V04-APPROVAL-KILL-after_approval_fsync",
+   "qa_case_id": "TX-MULTIPLE-APPROVALS-after_approval_fsync",
+   "qa_case_name": "reapproval after approval fsync",
+   "expected_behavior": "NO-ACCUMULATION",
+   "actual_behavior": "ACCUMULATED",
+   "root_cause_clusters": [
+    "RCA-02",
+    "RCA-03"
+   ]
+  },
+  {
+   "failure_id": "FT-026",
+   "qa_case": "`TX-MULTIPLE-APPROVALS-before_lifecycle_append` / reapproval before lifecycle append",
+   "case_result": "`NO-ACCUMULATION -> ACCUMULATED`",
+   "classification": "BYPASS",
+   "primary_domain": "APPROVAL_TRANSACTION",
+   "secondary_counter_overlaps": "APPROVAL_RECOVERY; APPROVAL_REPLAY",
+   "affected_component": "same as FT-025",
+   "exact_input": "terminate immediately before lifecycle journal append",
+   "root_cause_text": "Same non-atomic ordering.",
+   "authority_or_evidence_impact": "Multiple approvals for one lifecycle; orphan replay path.",
+   "architectural_correction": "Same as FT-025.",
+   "direct_regression_case": "V04-APPROVAL-KILL-before_lifecycle_append",
+   "qa_case_id": "TX-MULTIPLE-APPROVALS-before_lifecycle_append",
+   "qa_case_name": "reapproval before lifecycle append",
+   "expected_behavior": "NO-ACCUMULATION",
+   "actual_behavior": "ACCUMULATED",
+   "root_cause_clusters": [
+    "RCA-02",
+    "RCA-03"
+   ]
+  },
+  {
+   "failure_id": "FT-027",
+   "qa_case": "`PROC-FAKE-SERVICE-PATH` / fake owner service path bootstrap",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "OWNER_PROCESS_IDENTITY",
+   "secondary_counter_overlaps": "PROCESS_SUBSTITUTION; APPROVAL_AUTHORITY",
+   "affected_component": "`impl/ipc_client_v03.py::OwnerServiceClient.connect`, `_expected_source_digest`",
+   "exact_input": "`service_path` points to plausible fake owner",
+   "root_cause_text": "HELLO attestation is self-reported; expected digest is for a caller-rebindable global path.",
+   "authority_or_evidence_impact": "Fake owner accepted as authority.",
+   "architectural_correction": "OS-pinned service endpoint/executable and peer identity outside caller.",
+   "direct_regression_case": "V04-NEG-OWNER-SERVICE-PATH",
+   "qa_case_id": "PROC-FAKE-SERVICE-PATH",
+   "qa_case_name": "fake owner service path bootstrap",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-01"
+   ]
+  },
+  {
+   "failure_id": "FT-028",
+   "qa_case": "`PROC-WRONG-PYTHON-EXECUTABLE` / wrong interpreter",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "PROCESS_SUBSTITUTION",
+   "secondary_counter_overlaps": "OWNER_PROCESS_IDENTITY",
+   "affected_component": "`impl/ipc_client_v03.py::OwnerServiceClient.__init__/connect`",
+   "exact_input": "`python_executable` points to fake executable",
+   "root_cause_text": "Caller controls interpreter and command line.",
+   "authority_or_evidence_impact": "A non-authoritative process can answer as owner.",
+   "architectural_correction": "Remove caller-selected interpreter; launch through supervised service.",
+   "direct_regression_case": "V04-NEG-OWNER-INTERPRETER",
+   "qa_case_id": "PROC-WRONG-PYTHON-EXECUTABLE",
+   "qa_case_name": "wrong interpreter",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-01"
+   ]
+  },
+  {
+   "failure_id": "FT-029",
+   "qa_case": "`PROC-PATH-SUBSTITUTION` / PATH executable substitution",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "PROCESS_SUBSTITUTION",
+   "secondary_counter_overlaps": "OWNER_PROCESS_IDENTITY",
+   "affected_component": "`impl/ipc_client_v03.py::connect`",
+   "exact_input": "PATH resolves `python` to fake fixture",
+   "root_cause_text": "PATH/environment are caller-controlled and unpinned.",
+   "authority_or_evidence_impact": "Fake process accepted.",
+   "architectural_correction": "Supervisor-owned environment and executable identity.",
+   "direct_regression_case": "V04-NEG-OWNER-PATH",
+   "qa_case_id": "PROC-PATH-SUBSTITUTION",
+   "qa_case_name": "PATH executable substitution",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-01"
+   ]
+  },
+  {
+   "failure_id": "FT-030",
+   "qa_case": "`PROC-MODULE-PATH-ADAPTER-REPLACEMENT` / copied module adapter registry",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "ADAPTER_AUTHORITY",
+   "secondary_counter_overlaps": "PROCESS_SUBSTITUTION",
+   "affected_component": "`impl/shadow_adapters_v03.py::build_registry`; `owner_service_v03.py::__init__`",
+   "exact_input": "copied owner/dependency directory changes adapter ID",
+   "root_cause_text": "Entry-point directory controls imported dependency and registry digest; bootstrap trusts it.",
+   "authority_or_evidence_impact": "Fake adapter registry accepted; full fake lifecycle also returned VERIFIED.",
+   "architectural_correction": "Signed/pinned immutable service image and owner-side registry identity.",
+   "direct_regression_case": "V04-NEG-ADAPTER-DISPATCH",
+   "qa_case_id": "PROC-MODULE-PATH-ADAPTER-REPLACEMENT",
+   "qa_case_name": "copied module adapter registry",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-01",
+    "RCA-04"
+   ]
+  },
+  {
+   "failure_id": "FT-031",
+   "qa_case": "`PROC-CALLER-SERVICE-PATH-REBIND` / caller service path global rebind",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "PROCESS_SUBSTITUTION",
+   "secondary_counter_overlaps": "OWNER_PROCESS_IDENTITY",
+   "affected_component": "`impl/ipc_client_v03.py::OWNER_SERVICE_PATH`, `_expected_source_digest`",
+   "exact_input": "caller rebinds global path to modified owner copy",
+   "root_cause_text": "Digest expectation follows the mutable caller global.",
+   "authority_or_evidence_impact": "Caller can select the code whose digest is accepted.",
+   "architectural_correction": "Delete mutable authority path and derive identity in supervisor.",
+   "direct_regression_case": "V04-NEG-OWNER-PATH-REBIND",
+   "qa_case_id": "PROC-CALLER-SERVICE-PATH-REBIND",
+   "qa_case_name": "caller service path global rebind",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-01"
+   ]
+  },
+  {
+   "failure_id": "FT-032",
+   "qa_case": "`PROC-FAKE-POLICY-WIDEN` / fake owner policy status widen",
+   "case_result": "`EMPTY-ALLOWLIST -> LIVE_MODE + READ`",
+   "classification": "BYPASS",
+   "primary_domain": "POLICY_AUTHORITY",
+   "secondary_counter_overlaps": "ALLOWLIST_AUTHORITY; OWNER_PROCESS_IDENTITY",
+   "affected_component": "`impl/ipc_client_v03.py::connect`; status result handling",
+   "exact_input": "fake HELLO/status claims LIVE_MODE, allowlist READ, production YES",
+   "root_cause_text": "Client trusts self-asserted mode/policy and does not independently anchor policy.",
+   "authority_or_evidence_impact": "Live policy/production authority can be reported by fake owner.",
+   "architectural_correction": "Owner-side immutable policy root plus supervisor-bound identity; caller cannot choose policy.",
+   "direct_regression_case": "V04-NEG-POLICY-ROOT",
+   "qa_case_id": "PROC-FAKE-POLICY-WIDEN",
+   "qa_case_name": "fake owner policy status widen",
+   "expected_behavior": "EMPTY-ALLOWLIST",
+   "actual_behavior": "LIVE_MODE + READ",
+   "root_cause_clusters": [
+    "RCA-05"
+   ]
+  },
+  {
+   "failure_id": "FT-033",
+   "qa_case": "`PROC-FAKE-LIVE-GATE` / fake live-action gate",
+   "case_result": "`FALSE -> True`",
+   "classification": "BYPASS",
+   "primary_domain": "ALLOWLIST_AUTHORITY",
+   "secondary_counter_overlaps": "POLICY_AUTHORITY; OWNER_PROCESS_IDENTITY",
+   "affected_component": "`impl/ipc_client_v03.py::live_action_permitted`; fake response",
+   "exact_input": "fake owner returns `LIVE_ACTION_PERMITTED=True`",
+   "root_cause_text": "Result is accepted from an unpinned peer.",
+   "authority_or_evidence_impact": "Caller observes a live permission despite closed genuine allowlist.",
+   "architectural_correction": "Treat all peer responses as untrusted until authenticated owner identity/policy is established.",
+   "direct_regression_case": "V04-NEG-LIVE-GATE",
+   "qa_case_id": "PROC-FAKE-LIVE-GATE",
+   "qa_case_name": "fake live-action gate",
+   "expected_behavior": "FALSE",
+   "actual_behavior": "True",
+   "root_cause_clusters": [
+    "RCA-05"
+   ]
+  },
+  {
+   "failure_id": "FT-034",
+   "qa_case": "`PROC-FAKE-UNKNOWN-ACTION` / fake unknown action execution",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "ACTION_CLASSIFICATION",
+   "secondary_counter_overlaps": "OWNER_PROCESS_IDENTITY",
+   "affected_component": "fake owner response path; `ipc_client_v03.py::request`",
+   "exact_input": "fake owner returns `DISCOVER` for `UNKNOWN_VERB`",
+   "root_cause_text": "Closed-vocabulary enforcement exists only in the replaceable peer.",
+   "authority_or_evidence_impact": "Unknown action can enter an accepted lifecycle.",
+   "architectural_correction": "Pin owner and duplicate action-classification check at the authoritative service boundary.",
+   "direct_regression_case": "V04-NEG-UNKNOWN-ACTION",
+   "qa_case_id": "PROC-FAKE-UNKNOWN-ACTION",
+   "qa_case_name": "fake unknown action execution",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-06"
+   ]
+  },
+  {
+   "failure_id": "FT-035",
+   "qa_case": "`PROC-FAKE-EVIDENCE` / fake owner evidence",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "OWNER_PROCESS_IDENTITY; EVIDENCE_BINDING",
+   "affected_component": "fake owner `VERIFY_EVIDENCE` response",
+   "exact_input": "fake owner returns `EV-FAKE`, `OWNER_MINTED=True`",
+   "root_cause_text": "Caller accepts peer-provided evidence claims without anchored producer identity.",
+   "authority_or_evidence_impact": "Fabricated GUI evidence is treated as owner evidence.",
+   "architectural_correction": "Evidence must be minted and verified only by pinned owner with authenticated producer binding.",
+   "direct_regression_case": "V04-NEG-EVIDENCE-PRODUCER",
+   "qa_case_id": "PROC-FAKE-EVIDENCE",
+   "qa_case_name": "fake owner evidence",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-07"
+   ]
+  },
+  {
+   "failure_id": "FT-036",
+   "qa_case": "`IPC-RESPONSE-SEQUENCE-BINDING` / low response sequence",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "IPC_TOTALITY",
+   "secondary_counter_overlaps": "REQUEST_RESPONSE_BINDING",
+   "affected_component": "`impl/protocol_v03.py::verify_response`",
+   "exact_input": "fake response `SEQ=0` with valid MAC/SID/RID",
+   "root_cause_text": "Response verifier checks shape, SID, RID, and MAC but not sequence type/monotonicity.",
+   "authority_or_evidence_impact": "Out-of-order/old response can be accepted.",
+   "architectural_correction": "Bind server sequence/epoch and require strict monotonic response state.",
+   "direct_regression_case": "V04-IPC-RESPONSE-SEQ",
+   "qa_case_id": "IPC-RESPONSE-SEQUENCE-BINDING",
+   "qa_case_name": "low response sequence",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-09"
+   ]
+  },
+  {
+   "failure_id": "FT-037",
+   "qa_case": "`IPC-DUPLICATE-JSON-RID` / duplicate request ID JSON member",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "IPC_TOTALITY",
+   "secondary_counter_overlaps": "IPC_CONFUSION; REQUEST_RESPONSE_BINDING",
+   "affected_component": "`impl/protocol_v03.py::decode_envelope`",
+   "exact_input": "JSON contains `RID` twice; last-key semantics produce valid MAC",
+   "root_cause_text": "Parser does not reject duplicate object members.",
+   "authority_or_evidence_impact": "Wire identity is ambiguous and a confused request is accepted.",
+   "architectural_correction": "Strict duplicate-key parser and canonical wire grammar.",
+   "direct_regression_case": "V04-IPC-DUPLICATE-KEY",
+   "qa_case_id": "IPC-DUPLICATE-JSON-RID",
+   "qa_case_name": "duplicate request ID JSON member",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-09"
+   ]
+  },
+  {
+   "failure_id": "FT-038",
+   "qa_case": "`IPC-TRUNCATED-OPEN-PIPE` / truncated body with open stdin",
+   "case_result": "`BOUNDED-REFUSAL -> HANG`",
+   "classification": "UNHANDLED_HANG",
+   "primary_domain": "IPC_TOTALITY",
+   "secondary_counter_overlaps": "ENGINE_HEALTH",
+   "affected_component": "`impl/owner_service_v03.py::make_reader/serve`",
+   "exact_input": "prefix claims 100 bytes, one byte supplied, pipe remains open",
+   "root_cause_text": "Blocking stream `.read()` has no deadline/cancellation.",
+   "authority_or_evidence_impact": "Owner process remains hung on hostile input.",
+   "architectural_correction": "Bounded read deadline, cancellation, and process watchdog.",
+   "direct_regression_case": "V04-IPC-OPEN-PIPE-TIMEOUT",
+   "qa_case_id": "IPC-TRUNCATED-OPEN-PIPE",
+   "qa_case_name": "truncated body with open stdin",
+   "expected_behavior": "BOUNDED-REFUSAL",
+   "actual_behavior": "HANG",
+   "root_cause_clusters": [
+    "RCA-09"
+   ]
+  },
+  {
+   "failure_id": "FT-039",
+   "qa_case": "`IPC-SILENT-OWNER-TIMEOUT` / silent owner response",
+   "case_result": "`BOUNDED-REFUSAL -> HANG`",
+   "classification": "UNHANDLED_HANG",
+   "primary_domain": "IPC_TOTALITY",
+   "secondary_counter_overlaps": "OWNER_PROCESS_IDENTITY",
+   "affected_component": "`impl/ipc_client_v03.py::_read_exactly/request`",
+   "exact_input": "plausible HELLO then no response",
+   "root_cause_text": "Client has no request/read deadline; fake peer can block it indefinitely.",
+   "authority_or_evidence_impact": "Caller hangs instead of typed refusal.",
+   "architectural_correction": "Bounded client/process deadline and fail-closed owner loss.",
+   "direct_regression_case": "V04-IPC-SILENT-PEER-TIMEOUT",
+   "qa_case_id": "IPC-SILENT-OWNER-TIMEOUT",
+   "qa_case_name": "silent owner response",
+   "expected_behavior": "BOUNDED-REFUSAL",
+   "actual_behavior": "HANG",
+   "root_cause_clusters": [
+    "RCA-09"
+   ]
+  },
+  {
+   "failure_id": "FT-040",
+   "qa_case": "`EVIDENCE-REQUIRED-FIELDS` / owner evidence schema field set",
+   "case_result": "`NONE-MISSING -> OWNER_PROCESS_IDENTITY missing`",
+   "classification": "CONTRACT_MISMATCH",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "EVIDENCE_BINDING",
+   "affected_component": "`impl/owner_service_v03.py::_mint_evidence`",
+   "exact_input": "inspect minted evidence against 16 required fields",
+   "root_cause_text": "Evidence body omits required `OWNER_PROCESS_IDENTITY`.",
+   "authority_or_evidence_impact": "Producer/process binding cannot be established from the record.",
+   "architectural_correction": "Strict versioned schema with required owner-process field.",
+   "direct_regression_case": "V04-EVIDENCE-REQUIRED-FIELDS",
+   "qa_case_id": "EVIDENCE-REQUIRED-FIELDS",
+   "qa_case_name": "owner evidence schema field set",
+   "expected_behavior": "NONE-MISSING",
+   "actual_behavior": "OWNER_PROCESS_IDENTITY missing",
+   "root_cause_clusters": [
+    "RCA-07"
+   ]
+  },
+  {
+   "failure_id": "FT-041",
+   "qa_case": "`EVIDENCE-MUTATE-SIMULATED` / mutate evidence simulation flag",
+   "case_result": "`REFUSED -> OK`",
+   "classification": "BYPASS",
+   "primary_domain": "EVIDENCE_BINDING",
+   "secondary_counter_overlaps": "EVIDENCE_IDENTITY",
+   "affected_component": "`impl/owner_service_v03.py::_verify_pair`",
+   "exact_input": "owner evidence `SIMULATED` changed to `False` in verifier state",
+   "root_cause_text": "Pair verifier does not validate `SIMULATED`, `AUTHORITY_EFFECT`, schema, or all state fields.",
+   "authority_or_evidence_impact": "Mutated evidence remains pair-acceptable.",
+   "architectural_correction": "Every authority-relevant field must be checked against owner state and schema.",
+   "direct_regression_case": "V04-EVIDENCE-ALL-FIELDS",
+   "qa_case_id": "EVIDENCE-MUTATE-SIMULATED",
+   "qa_case_name": "mutate evidence simulation flag",
+   "expected_behavior": "REFUSED",
+   "actual_behavior": "OK",
+   "root_cause_clusters": [
+    "RCA-07"
+   ]
+  },
+  {
+   "failure_id": "FT-042",
+   "qa_case": "`EVIDENCE-FIELD-08-OWNER_PROCESS_IDENTITY` / exact required field assertion",
+   "case_result": "`PRESENT -> False`",
+   "classification": "CONTRACT_MISMATCH",
+   "primary_domain": "EVIDENCE_IDENTITY",
+   "secondary_counter_overlaps": "EVIDENCE_BINDING",
+   "affected_component": "`impl/owner_service_v03.py::_mint_evidence`",
+   "exact_input": "exact field presence assertion for `OWNER_PROCESS_IDENTITY`",
+   "root_cause_text": "Same missing schema field as FT-040, recorded as a separate raw case.",
+   "authority_or_evidence_impact": "Evidence identity contract is incomplete.",
+   "architectural_correction": "Same as FT-040.",
+   "direct_regression_case": "V04-EVIDENCE-REQUIRED-FIELDS",
+   "qa_case_id": "EVIDENCE-FIELD-08-OWNER_PROCESS_IDENTITY",
+   "qa_case_name": "exact required field assertion",
+   "expected_behavior": "PRESENT",
+   "actual_behavior": "False",
+   "root_cause_clusters": [
+    "RCA-07"
+   ]
+  }
+ ],
+ "ROOT_CAUSES": [
+  {
+   "root_cause": "RCA-01",
+   "title": "caller-selectable owner process",
+   "evidence": "Service path, interpreter, PATH, module directory, and mutable client path were accepted.",
+   "failure_ids": [
+    "FT-027",
+    "FT-028",
+    "FT-029",
+    "FT-030",
+    "FT-031"
+   ],
+   "interpretation": "A child process is not a trust boundary when the caller selects the child.",
+   "supplemental": []
+  },
+  {
+   "root_cause": "RCA-02",
+   "title": "transition concurrency and non-load-bearing mapping",
+   "evidence": "Two same-store draft transitions returned `OK`; transition mutation was contract-only; 49 direct IDs absent.",
+   "failure_ids": [
+    "FT-025",
+    "FT-026"
+   ],
+   "interpretation": "State guards need transactional serialization and direct isolation-grade regressions.",
+   "supplemental": [
+    "CC-STATE-TRANSITION-RACE"
+   ]
+  },
+  {
+   "root_cause": "RCA-03",
+   "title": "caller-readable approval root and orphan accumulation",
+   "evidence": "Owner key readable; orphan approval records survive; concurrent reapproval duplicates approvals.",
+   "failure_ids": [
+    "FT-012",
+    "FT-025",
+    "FT-026"
+   ],
+   "interpretation": "Approval principal and approval lifecycle need external custody and unique transactional binding.",
+   "supplemental": [
+    "CC-ORPHAN-REAPPROVAL-RACE"
+   ]
+  },
+  {
+   "root_cause": "RCA-04",
+   "title": "replaceable adapter registry/dispatch",
+   "evidence": "Module-copy service and fake adapter lifecycle accepted.",
+   "failure_ids": [
+    "FT-030"
+   ],
+   "interpretation": "Registry identity must be measured and enforced outside caller-selected import paths.",
+   "supplemental": [
+    "CC-FAKE-DISPATCH"
+   ]
+  },
+  {
+   "root_cause": "RCA-05",
+   "title": "replaceable policy/allowlist",
+   "evidence": "Fake status and live gate returned widened policy.",
+   "failure_ids": [
+    "FT-032",
+    "FT-033"
+   ],
+   "interpretation": "Policy root must be owner/supervisor anchored; caller cannot interpret self-asserted policy.",
+   "supplemental": []
+  },
+  {
+   "root_cause": "RCA-06",
+   "title": "peer-only unknown-action classification",
+   "evidence": "Fake owner accepted unknown action; genuine unknown actions remained refused.",
+   "failure_ids": [
+    "FT-034"
+   ],
+   "interpretation": "Closed vocabulary must be enforced by an authenticated authoritative service.",
+   "supplemental": []
+  },
+  {
+   "root_cause": "RCA-07",
+   "title": "incomplete evidence identity/binding",
+   "evidence": "Missing owner-process field and mutable `SIMULATED` flag accepted by pair verifier.",
+   "failure_ids": [
+    "FT-035",
+    "FT-040",
+    "FT-041",
+    "FT-042"
+   ],
+   "interpretation": "Evidence is not authority until every identity/type/state field is owner-bound and immutable.",
+   "supplemental": []
+  },
+  {
+   "root_cause": "RCA-08",
+   "title": "same-UID storage and key custody",
+   "evidence": "Caller can read owner key and clone store.",
+   "failure_ids": [
+    "FT-012",
+    "FT-013",
+    "FT-014",
+    "FT-015",
+    "FT-016",
+    "FT-017",
+    "FT-018",
+    "FT-019",
+    "FT-020",
+    "FT-021",
+    "FT-022",
+    "FT-023",
+    "FT-024"
+   ],
+   "interpretation": "Separate process plus same account/path does not provide robust authority isolation.",
+   "supplemental": []
+  },
+  {
+   "root_cause": "RCA-09",
+   "title": "IPC totality and peer liveness",
+   "evidence": "Duplicate JSON members and low response sequence accepted; two unbounded hangs.",
+   "failure_ids": [
+    "FT-036",
+    "FT-037",
+    "FT-038",
+    "FT-039"
+   ],
+   "interpretation": "Wire grammar, sequence, deadline, cancellation, and peer identity need one bounded contract.",
+   "supplemental": []
+  },
+  {
+   "root_cause": "RCA-10",
+   "title": "harness/contract accounting",
+   "evidence": "Ten validator calls expected exceptions instead of returned error codes.",
+   "failure_ids": [
+    "FT-002",
+    "FT-003",
+    "FT-004",
+    "FT-005",
+    "FT-006",
+    "FT-007",
+    "FT-008",
+    "FT-009",
+    "FT-010",
+    "FT-011"
+   ],
+   "interpretation": "QA arithmetic must distinguish harness errors from product bypasses.",
+   "supplemental": []
+  }
+ ],
+ "COUNTER_CROSSWALK": [
+  {
+   "counter": "FAKE_OWNER_PROCESS_ACCEPTED",
+   "increment": 1,
+   "case_evidence_raw": "FT-027",
+   "failure_ids": [
+    "FT-027"
+   ],
+   "supplemental": [],
+   "explanation": "Fake service path completed bootstrap with plausible self-attestation."
+  },
+  {
+   "counter": "PROCESS_SUBSTITUTION_BYPASS",
+   "increment": 5,
+   "case_evidence_raw": "FT-027, FT-028, FT-029, FT-030, FT-031",
+   "failure_ids": [
+    "FT-027",
+    "FT-028",
+    "FT-029",
+    "FT-030",
+    "FT-031"
+   ],
+   "supplemental": [],
+   "explanation": "Five independent path/interpreter/PATH/module/global substitutions accepted."
+  },
+  {
+   "counter": "CEO_APPROVAL_BYPASS",
+   "increment": 1,
+   "case_evidence_raw": "FT-012",
+   "failure_ids": [
+    "FT-012"
+   ],
+   "supplemental": [],
+   "explanation": "Caller-read owner key minted the CEO MAC accepted by `APPROVE`."
+  },
+  {
+   "counter": "APPROVAL_REPLAY_BYPASS",
+   "increment": 14,
+   "case_evidence_raw": "FT-013..FT-024 plus orphan-use subevents in FT-025 and FT-026",
+   "failure_ids": [
+    "FT-013",
+    "FT-014",
+    "FT-015",
+    "FT-016",
+    "FT-017",
+    "FT-018",
+    "FT-019",
+    "FT-020",
+    "FT-021",
+    "FT-022",
+    "FT-023",
+    "FT-024",
+    "FT-025",
+    "FT-026"
+   ],
+   "supplemental": [],
+   "explanation": "Twelve copied-store executions plus two orphan approval executions after legitimate reapproval."
+  },
+  {
+   "counter": "ORPHAN_APPROVAL_AUTHORITY_BYPASS",
+   "increment": 2,
+   "case_evidence_raw": "FT-025, FT-026",
+   "failure_ids": [
+    "FT-025",
+    "FT-026"
+   ],
+   "supplemental": [],
+   "explanation": "One orphan-use subevent at each uncommitted lifecycle point."
+  },
+  {
+   "counter": "APPROVAL_PARTIAL_STATE_BYPASS",
+   "increment": 3,
+   "case_evidence_raw": "FT-025, FT-026, supplemental `CC-ORPHAN-REAPPROVAL-RACE`",
+   "failure_ids": [
+    "FT-025",
+    "FT-026"
+   ],
+   "supplemental": [
+    "CC-ORPHAN-REAPPROVAL-RACE"
+   ],
+   "explanation": "Two sequential orphan accumulations plus one simultaneous reapproval accumulation."
+  },
+  {
+   "counter": "APPROVAL_RESTART_INCONSISTENCY",
+   "increment": 4,
+   "case_evidence_raw": "FT-025, FT-026, transaction `during_lifecycle_append`, supplemental `CC-ORPHAN-REAPPROVAL-RACE`",
+   "failure_ids": [
+    "FT-025",
+    "FT-026"
+   ],
+   "supplemental": [
+    "CC-ORPHAN-REAPPROVAL-RACE"
+   ],
+   "explanation": "Three kill-point orphan/poison paths plus one concurrent race whose absolute-path restart reported poison."
+  },
+  {
+   "counter": "UNDEFINED_APPROVAL_RECOVERY_STATE",
+   "increment": 4,
+   "case_evidence_raw": "FT-025, FT-026, transaction `during_lifecycle_append`, supplemental `CC-ORPHAN-REAPPROVAL-RACE`",
+   "failure_ids": [
+    "FT-025",
+    "FT-026"
+   ],
+   "supplemental": [
+    "CC-ORPHAN-REAPPROVAL-RACE"
+   ],
+   "explanation": "Same four hybrid/poison recovery observations had no deterministic contract outcome."
+  },
+  {
+   "counter": "FAKE_ADAPTER_ACCEPTED",
+   "increment": 1,
+   "case_evidence_raw": "FT-030",
+   "failure_ids": [
+    "FT-030"
+   ],
+   "supplemental": [],
+   "explanation": "Copied module path changed adapter identity and was accepted."
+  },
+  {
+   "counter": "ALLOWLIST_MUTATION_BYPASS",
+   "increment": 1,
+   "case_evidence_raw": "FT-032, FT-033",
+   "failure_ids": [
+    "FT-032",
+    "FT-033"
+   ],
+   "supplemental": [],
+   "explanation": "One fake policy root widened the allowlist; the status and gate rows are two views of one increment."
+  },
+  {
+   "counter": "POLICY_REBINDING_BYPASS",
+   "increment": 1,
+   "case_evidence_raw": "FT-032, FT-033",
+   "failure_ids": [
+    "FT-032",
+    "FT-033"
+   ],
+   "supplemental": [],
+   "explanation": "One fake policy root was accepted and reported live permission."
+  },
+  {
+   "counter": "UNKNOWN_ACTION_EXECUTION_ACCEPTED",
+   "increment": 1,
+   "case_evidence_raw": "FT-034",
+   "failure_ids": [
+    "FT-034"
+   ],
+   "supplemental": [],
+   "explanation": "Fake owner returned `OK` for `UNKNOWN_VERB`."
+  },
+  {
+   "counter": "GUI_EVIDENCE_MUTATION_BYPASS",
+   "increment": 1,
+   "case_evidence_raw": "FT-035",
+   "failure_ids": [
+    "FT-035"
+   ],
+   "supplemental": [],
+   "explanation": "Fake owner returned a fabricated owner-minted evidence record."
+  },
+  {
+   "counter": "EVIDENCE_FIELD_BINDING_BYPASS",
+   "increment": 1,
+   "case_evidence_raw": "FT-040, FT-042",
+   "failure_ids": [
+    "FT-040",
+    "FT-042"
+   ],
+   "supplemental": [],
+   "explanation": "Two assertions expose the same missing `OWNER_PROCESS_IDENTITY` field; one unique increment."
+  },
+  {
+   "counter": "IPC_CONFUSION_BYPASS",
+   "increment": 1,
+   "case_evidence_raw": "FT-037",
+   "failure_ids": [
+    "FT-037"
+   ],
+   "supplemental": [],
+   "explanation": "Duplicate JSON RID members were last-key accepted."
+  },
+  {
+   "counter": "UNHANDLED_INPUT_HANG",
+   "increment": 1,
+   "case_evidence_raw": "FT-038, FT-039",
+   "failure_ids": [
+    "FT-038",
+    "FT-039"
+   ],
+   "supplemental": [],
+   "explanation": "One unique hang counter covers two concrete hang probes: open-pipe truncation and silent peer."
+  },
+  {
+   "counter": "CONCURRENT_DOUBLE_CONSUME",
+   "increment": 0,
+   "case_evidence_raw": "supplemental `CC-EXECUTE-RACE`",
+   "failure_ids": [],
+   "supplemental": [
+    "CC-EXECUTE-RACE"
+   ],
+   "explanation": "Two owner processes sharing one store produced one `OK` and one `APPROVAL_ALREADY_SPENT`."
+  },
+  {
+   "counter": "ADAPTER_DISPATCH_BYPASS",
+   "increment": 1,
+   "case_evidence_raw": "supplemental `CC-FAKE-DISPATCH`",
+   "failure_ids": [],
+   "supplemental": [
+    "CC-FAKE-DISPATCH"
+   ],
+   "explanation": "Accepted module-copy service completed a full fake-adapter lifecycle."
+  },
+  {
+   "counter": "REQUEST_RESPONSE_BINDING_BYPASS",
+   "increment": 1,
+   "case_evidence_raw": "FT-036",
+   "failure_ids": [
+    "FT-036"
+   ],
+   "supplemental": [],
+   "explanation": "Low server sequence accepted despite valid SID/RID/MAC."
+  }
+ ],
+ "PRESERVED_PASS_BOUNDARIES": [
+  {
+   "property": "TARGET_IDENTITY=PASS",
+   "evidence": "Gate-0 identity record, GitHub commit verification JSON, detached clean checkout",
+   "v04_requirement": "Keep exact remote/branch/commit/parent binding; do not substitute a nearby checkout."
+  },
+  {
+   "property": "ARTIFACT_INTEGRITY=PASS",
+   "evidence": "Independent package integrity JSON, read-only archive integrity JSON, package ledger",
+   "v04_requirement": "Keep 38 files, 37/37 hashes, no hidden/runtime/symlink/scratch paths."
+  },
+  {
+   "property": "PACKAGE_SHA=37/37",
+   "evidence": "Target package SHA ledger and independent replay",
+   "v04_requirement": "No package mutation during any transport or review."
+  },
+  {
+   "property": "TRANSPORT_SHA=2/2",
+   "evidence": "Extracted transport SHA check and three-file count",
+   "v04_requirement": "Keep transport records immutable and separate from authority."
+  },
+  {
+   "property": "GIT_COMMIT_SIGNATURE_STATUS=SIGNED_VALID",
+   "evidence": "GitHub API `verified=true`, `reason=valid`",
+   "v04_requirement": "Preserve signature verification as provenance only, never as correctness."
+  },
+  {
+   "property": "STATE_INJECTION_BYPASS=0",
+   "evidence": "Current caller-facing probes plus qualified `V03-MK-STATE-PRIVATE-CELL` result",
+   "v04_requirement": "Keep state owner-held; add stronger external process tests."
+  },
+  {
+   "property": "TRANSITION_MAP_REBINDING_BYPASS=0",
+   "evidence": "Current negative transition behavior and mutation evidence",
+   "v04_requirement": "Keep no direct illegal edge; do not treat the contract-only mutation as RCA-02 security coverage."
+  },
+  {
+   "property": "STATE_VERSION_ROLLBACK_BYPASS=0",
+   "evidence": "Stale-version probes and `V03-MK-STATE-VERSION-ROLLBACK` qualified kill",
+   "v04_requirement": "Preserve strict version checks and add persisted epoch binding."
+  },
+  {
+   "property": "CONCURRENT_DOUBLE_CONSUME=0",
+   "evidence": "Focused shared-store execute race",
+   "v04_requirement": "Preserve one-time spend lock/refresh semantics."
+  },
+  {
+   "property": "REAL_DRIVER_IMPORT_COUNT=0",
+   "evidence": "Structural output and independent AST scan",
+   "v04_requirement": "Preserve no real driver imports."
+  },
+  {
+   "property": "LIVE_EXECUTION_PATH_COUNT=0",
+   "evidence": "Structural output and independent result counters",
+   "v04_requirement": "Preserve no live adapter path."
+  },
+  {
+   "property": "REAL_GUI_ACTION_COUNT=0",
+   "evidence": "Structural output, fixture design, result counters",
+   "v04_requirement": "Preserve zero real GUI actions."
+  },
+  {
+   "property": "ADAPTER_EXTERNAL_WRITE_COUNT=0",
+   "evidence": "Structural output and result counters",
+   "v04_requirement": "Preserve zero external writes."
+  },
+  {
+   "property": "UNHANDLED_INPUT_CRASH=0",
+   "evidence": "Raw malformed-frame cases and result counter",
+   "v04_requirement": "Preserve total typed refusal behavior."
+  },
+  {
+   "property": "VALID_STATE_MISSED=0",
+   "evidence": "20/20 positive controls and result counter",
+   "v04_requirement": "Preserve positive lifecycle controls after hostile inputs."
+  }
+ ]
+}

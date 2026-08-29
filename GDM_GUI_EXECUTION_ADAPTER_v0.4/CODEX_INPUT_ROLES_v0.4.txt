@@ -1,0 +1,14 @@
+GDM_GUI_EXECUTION_ADAPTER_V0_3_FAILURE_TAXONOMY.md
+  ROLE = ARCHITECTURE_AUTHORITY
+GDM_GUI_EXECUTION_ADAPTER_V0_4_ARCHITECTURE_HANDOFF.md
+  ROLE = ARCHITECTURE_AUTHORITY
+GDM_GUI_EXECUTION_ADAPTER_V0_3_FAILURE_HANDOFF_SHA256SUMS.txt
+  ROLE = PRESERVED_ARCHITECTURE_REVIEW_EVIDENCE
+  (75 entries describing the independent-QA target set; those targets are
+   Mac-local paths not present here, so their scope is NOT re-verifiable from
+   the portable set. The file itself is authenticated by the portable ledger.)
+GDM_GUI_ADAPTER_V04_PORTABLE_SHA256SUMS.txt
+  ROLE = PORTABLE_TRANSPORT_INTEGRITY_ONLY
+  (3 entries; authenticates the two architecture-authority documents and the
+   preserved original manifest as transported bytes. It is NOT architecture
+   authority and NOT a re-verification of the original 75-file target set.)
