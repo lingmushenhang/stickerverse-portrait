@@ -147,7 +147,8 @@ UNHANDLED_INPUT_HANG = 0   ENGINE_HEALTH_PRESERVED = YES
   refuse it, because the anchor was captured with the thing it anchors.
   It requires filesystem access to the supervisor-owned roots, so under handoff
   §3D's separate OS account it is unavailable to the caller — making it the
-  SAME root cause as the same-UID residual below, closed by the same control.
+  SAME root cause as the **Same-UID residual** bullet of this section, closed
+  by the same control.
   Against an owner-privileged actor the control is §9D's external monotonic
   witness *service*. Reported here because omitting it would be exactly the
   overclaim this package is meant to avoid. What the witness as built DOES

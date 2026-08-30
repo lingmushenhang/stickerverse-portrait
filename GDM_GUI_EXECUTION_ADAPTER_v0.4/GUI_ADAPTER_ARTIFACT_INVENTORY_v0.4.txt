@@ -47,8 +47,8 @@ FILES (53, excluding this inventory and cached bytecode)
 [reports]
   reports/MUTATION_EVIDENCE_v0.4.md                                 11890 bytes
   reports/PRECOMMIT_AUDIT_RECORD_v0.4.md                            13402 bytes
-  reports/QA_TEST_RESULTS_v0.4.md                                    8125 bytes
-  reports/RED_TEAM_REPORT_v0.4.md                                    8735 bytes
+  reports/QA_TEST_RESULTS_v0.4.md                                    8432 bytes
+  reports/RED_TEAM_REPORT_v0.4.md                                    8758 bytes
   reports/REMEDIATION_MATRIX_v0.4.md                                11120 bytes
   reports/STRUCTURAL_GUARANTEE_v0.4.md                               3455 bytes
 [specs]
@@ -78,7 +78,7 @@ FILES (53, excluding this inventory and cached bytecode)
   tools/gen_inventory_v04.py                                         3161 bytes
   tools/gen_ledger_v04.py                                            7196 bytes
   tools/gen_matrix_v04.py                                            5941 bytes
-  tools/gen_reports_v04.py                                          18825 bytes
+  tools/gen_reports_v04.py                                          20318 bytes
   tools/verify_immutability_v04.py                                   9808 bytes
 
 This inventory does not list itself (its own size would change as it did so); its digest is in the ledger.

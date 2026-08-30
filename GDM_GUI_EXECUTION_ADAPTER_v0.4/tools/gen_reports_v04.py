@@ -141,6 +141,9 @@ def qa_results(gate):
     out.append("| Section | Cases | Meaning |")
     out.append("|---|---:|---|")
     meanings = {
+        "ARCHITECTURE_CONTRACT": "handoff acceptance-contract measurements "
+                                 "against the running build (crosswalk, "
+                                 "counters, transaction window, residuals)",
         "DIRECT_REGRESSION": "one named regression per taxonomy failure "
                              "`FT-001`..`FT-042`",
         "ROOT_CAUSE_CLUSTER": "`RCA-01`..`RCA-10` exercised independently of "
@@ -153,14 +156,34 @@ def qa_results(gate):
         "KILL_POINT": "all eight approval kill points, restarted and measured",
         "STRUCTURAL": "static + reachability Shadow guarantee",
     }
+    # The table is driven by the MEASURED section ledger, not by the meanings
+    # dict: iterating the dict is exactly how ARCHITECTURE_CONTRACT was once
+    # silently dropped while the eight listed rows summed to 494 against a
+    # 514 headline. A measured section with no description, or a described
+    # section the run never produced, is a defect in this generator and
+    # refuses loudly instead of shipping a table that cannot sum.
     sections = gate["REPLAYS"][0].get("SECTIONS") or {}
-    if not sections:
-        sections = {}
-    for section in sorted(meanings):
-        count = sections.get(section, {}).get("PASS", "-")
+    undescribed = sorted(set(sections) - set(meanings))
+    unmeasured = sorted(set(meanings) - set(sections))
+    if undescribed or unmeasured:
+        raise SystemExit("SECTION_TABLE_INCOMPLETE: undescribed=%s "
+                         "unmeasured=%s" % (undescribed, unmeasured))
+    section_sum = 0
+    for section in sorted(sections):
+        row = sections[section]
+        count = row["PASS"] + row["FAIL"] + row["ERROR"]
+        section_sum += count
         out.append("| `%s` | %s | %s |" % (section, count, meanings[section]))
+    out.append("| **Total** | **%d** | sum of the rows above |" % section_sum)
     out.append("")
-    out.append("(Section counts come from the harness's own ledger; run "
+    for entry in gate["REPLAYS"]:
+        if section_sum != entry["TOTAL"]:
+            raise SystemExit("SECTION_SUM_MISMATCH: rows sum to %d but "
+                             "replay %d reports TOTAL=%d"
+                             % (section_sum, entry["RUN"], entry["TOTAL"]))
+    out.append("(Section counts come from the harness's own ledger and sum "
+               "to the headline total by construction — this generator "
+               "refuses to write a table that does not. Run "
                "`python3 tests/qa_harness_v04.py --json` for the per-case "
                "detail.)")
     out.append("")

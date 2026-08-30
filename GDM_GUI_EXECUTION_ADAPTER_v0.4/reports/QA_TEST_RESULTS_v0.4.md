@@ -24,6 +24,7 @@ Three clean-state runs, each in its own process against its own freshly provisio
 
 | Section | Cases | Meaning |
 |---|---:|---|
+| `ARCHITECTURE_CONTRACT` | 20 | handoff acceptance-contract measurements against the running build (crosswalk, counters, transaction window, residuals) |
 | `DIRECT_REGRESSION` | 42 | one named regression per taxonomy failure `FT-001`..`FT-042` |
 | `FRESH_QA` | 345 | fresh hostile-input matrix (totality, not blanket refusal) |
 | `KILL_POINT` | 8 | all eight approval kill points, restarted and measured |
@@ -32,8 +33,9 @@ Three clean-state runs, each in its own process against its own freshly provisio
 | `RED_TEAM` | 18 | adversarial probes at the real process boundary |
 | `ROOT_CAUSE_CLUSTER` | 10 | `RCA-01`..`RCA-10` exercised independently of their member cases |
 | `STRUCTURAL` | 1 | static + reachability Shadow guarantee |
+| **Total** | **514** | sum of the rows above |
 
-(Section counts come from the harness's own ledger; run `python3 tests/qa_harness_v04.py --json` for the per-case detail.)
+(Section counts come from the harness's own ledger and sum to the headline total by construction — this generator refuses to write a table that does not. Run `python3 tests/qa_harness_v04.py --json` for the per-case detail.)
 
 ## 3. Authority-boundary counters
 
