@@ -1,0 +1,80 @@
+name: GDM GUI adapter v0.4 Ubuntu independent QA
+
+on:
+  push:
+    branches:
+      - qa/gdm-gui-v04-linux-runtime-01
+
+permissions:
+  contents: read
+
+jobs:
+  independent-qa:
+    name: Independent QA on GitHub-hosted Ubuntu
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: read
+    steps:
+      - name: Verify immutable trigger contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${GITHUB_REF}" = "refs/heads/qa/gdm-gui-v04-linux-runtime-01"
+          test "${GITHUB_EVENT_NAME}" = "push"
+          test "${GITHUB_RUN_ATTEMPT}" = "1"
+
+      - name: Checkout QA orchestration commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Verify checked-out QA orchestration target
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C "${GITHUB_WORKSPACE}" rev-parse HEAD)" = "${GITHUB_SHA}"
+          test "$(git -C "${GITHUB_WORKSPACE}" rev-parse HEAD^)" = "21888033d8e997241a4cc9f0cbc747a3a7be6f45"
+          test "$(git -C "${GITHUB_WORKSPACE}" rev-list --count 21888033d8e997241a4cc9f0cbc747a3a7be6f45..HEAD)" = "1"
+          status_output="$(git -C "${GITHUB_WORKSPACE}" status --porcelain)"
+          test -z "${status_output}"
+          test -f "${GITHUB_WORKSPACE}/QA_GDM_GUI_V04_LINUX_INDEPENDENT_v0.1/run_qa.py"
+
+      - name: Execute independent QA
+        shell: bash
+        run: |
+          set +e
+          output_root="${RUNNER_TEMP}/gdm-v04-qa-result"
+          log_path="${RUNNER_TEMP}/gdm-v04-qa-driver.log"
+          status_path="${RUNNER_TEMP}/gdm-v04-qa-status"
+          python3 "${GITHUB_WORKSPACE}/QA_GDM_GUI_V04_LINUX_INDEPENDENT_v0.1/run_qa.py" \
+            --orchestration-root "${GITHUB_WORKSPACE}" \
+            --output-root "${output_root}" \
+            >"${log_path}" 2>&1
+          qa_status=$?
+          printf '%s\n' "${qa_status}" >"${status_path}"
+          exit 0
+
+      - name: Upload one redacted QA artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: GDM_GUI_V04_LINUX_INDEPENDENT_QA_RESULT
+          path: ${{ runner.temp }}/gdm-v04-qa-result/GDM_GUI_V04_LINUX_INDEPENDENT_QA_RESULT.tar.gz
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Return QA classification status
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          status_path="${RUNNER_TEMP}/gdm-v04-qa-status"
+          test -s "${status_path}"
+          qa_status="$(tr -d '\n' <"${status_path}")"
+          if [ "${qa_status}" = "0" ]; then
+            exit 0
+          fi
+          exit 1
